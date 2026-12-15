@@ -95,19 +95,65 @@
   transform-style: preserve-3d; transition: transform .55s cubic-bezier(.22,1,.36,1);
 }
 .fcard.flipped .fcardin { transform: rotateY(180deg); }
+/* ---- 高级牌面：深蓝金箔牌背 + 象牙白牌面 ---- */
 .ffront, .fback {
-  position: absolute; width: 100%; height: 100%; border-radius: 20rpx;
+  position: absolute; width: 100%; height: 100%; border-radius: 22rpx;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  backface-visibility: hidden;
+  backface-visibility: hidden; overflow: hidden;
 }
 .ffront {
-  background: linear-gradient(150deg, #1C4ED8, #34C759);
-  font-size: 56rpx; box-shadow: 0 6rpx 18rpx rgba(0,0,0,.18);
-  border: 6rpx solid #fff;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(212,175,55,.28), transparent 62%),
+    repeating-linear-gradient(45deg, rgba(212,175,55,.09) 0 2rpx, transparent 2rpx 16rpx),
+    repeating-linear-gradient(-45deg, rgba(212,175,55,.09) 0 2rpx, transparent 2rpx 16rpx),
+    linear-gradient(160deg, #16264d 0%, #0a1226 55%, #050914 100%);
+  border: 3rpx solid #d4af37;
+  box-shadow: inset 0 0 0 8rpx #0a1226, inset 0 0 0 10rpx rgba(212,175,55,.65),
+    0 14rpx 30rpx rgba(5,9,20,.45);
 }
-.fback { transform: rotateY(180deg); color: #fff; border: 6rpx solid #fff; box-shadow: 0 6rpx 18rpx rgba(0,0,0,.18); }
-.fletter { font-size: 72rpx; font-weight: 800; }
-.fname { font-size: 28rpx; margin-top: 6rpx; }
+.emblem {
+  width: 92rpx; height: 92rpx; border-radius: 50%;
+  border: 3rpx solid #d4af37;
+  box-shadow: 0 0 0 6rpx rgba(212,175,55,.18), inset 0 0 24rpx rgba(212,175,55,.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.emblemicon { font-size: 48rpx; }
+.brand {
+  margin-top: 18rpx; font-size: 22rpx; letter-spacing: 8rpx;
+  color: #d4af37; font-weight: 600;
+}
+.fback {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(circle at 50% 38%, #ffffff 0%, #f7f1e0 68%, #eadfc4 100%);
+  border: 3rpx solid #d4af37;
+  box-shadow: inset 0 0 0 8rpx #f7f1e0, inset 0 0 0 10rpx rgba(212,175,55,.55),
+    0 14rpx 30rpx rgba(5,9,20,.35);
+}
+.letterring {
+  width: 108rpx; height: 108rpx; border-radius: 50%;
+  border: 4rpx solid #d4af37;
+  box-shadow: 0 0 0 7rpx rgba(212,175,55,.16), inset 0 0 20rpx rgba(0,0,0,.06);
+  display: flex; align-items: center; justify-content: center;
+}
+.fletter {
+  font-size: 76rpx; font-weight: 800; line-height: 1;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.corner {
+  position: absolute; font-size: 30rpx; font-weight: 800;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.corner.tl { top: 14rpx; left: 18rpx; }
+.corner.br { bottom: 14rpx; right: 18rpx; transform: rotate(180deg); }
+.shine {
+  position: absolute; top: -60%; left: -90%; width: 55%; height: 220%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: rotate(18deg);
+  animation: shine 1.1s ease .25s both;
+}
+@keyframes shine { to { left: 140%; } }
+.fcard { width: 156rpx; height: 224rpx; }
 .matches { margin-top: 30rpx; }
 .match {
   background: #fff; border-radius: 24rpx; padding: 28rpx; margin-bottom: 20rpx;

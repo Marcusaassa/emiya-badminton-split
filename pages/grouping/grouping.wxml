@@ -102,9 +102,17 @@
       <view class="fcard {{item.dealt ? 'dealt' : ''}} {{item.flipped ? 'flipped' : ''}}"
         wx:for="{{deck}}" wx:key="id" data-id="{{item.id}}" bindtap="flipCard">
         <view class="fcardin">
-          <view class="ffront">🏸</view>
-          <view class="fback" style="background: {{item.color}};">
-            <text class="fletter">{{item.letter}}</text>
+          <view class="ffront">
+            <view class="emblem"><text class="emblemicon">🏸</text></view>
+            <text class="brand">EMIYA</text>
+          </view>
+          <view class="fback">
+            <text class="corner tl" style="color: {{item.color}};">{{item.letter}}</text>
+            <text class="corner br" style="color: {{item.color}};">{{item.letter}}</text>
+            <view class="letterring" style="border-color: {{item.color}};">
+              <text class="fletter" style="color: {{item.color}};">{{item.letter}}</text>
+            </view>
+            <view class="shine"></view>
           </view>
         </view>
       </view>

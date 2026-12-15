@@ -18,8 +18,9 @@ Page({
     /* 翻牌模式 */
     mode: 'balance',
     deck: [],
-    turn: 0,
-    turnName: '',
+    flipCount: 8,
+    flippedCount: 0,
+    dealing: false,
     matches: [],
     bye: null
   },
@@ -28,58 +29,67 @@ Page({
     this.setData({ mode: e.currentTarget.dataset.m, groups: [], deck: [], matches: [], bye: null })
   },
 
-  /* 开始翻牌：每种字母两张，同字母为搭档，奇数一人轮空 */
-  startFlip() {
-    const picked = grouping.shuffle(this.data.players.filter(p => p.on))
-    if (picked.length < 4) {
-      wx.showToast({ title: '至少选 4 人', icon: 'none' })
-      return
-    }
-    const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
-    const cards = []
-    const pairCount = Math.floor(picked.length / 2)
-    for (let i = 0; i < pairCount; i += 1) {
-      cards.push(letters[i], letters[i])
-    }
-    if (picked.length % 2) cards.push('★')
-    const deck = grouping.shuffle(cards).map((letter, i) => ({
-      id: i, letter, flipped: false, player: null, color: COLORS[letters.indexOf(letter) % COLORS.length] || '#FF9500'
-    }))
-    this._flipPlayers = picked
-    this.setData({ deck, turn: 0, turnName: picked[0].name, matches: [], bye: null, groups: [] })
+  /* 翻牌：先定人数 */
+  stepFlip(e) {
+    const d = Number(e.currentTarget.dataset.d) || 0
+    this.setData({ flipCount: Math.max(4, Math.min(24, this.data.flipCount + d)) })
   },
 
+  /* 动画随机出牌：洗牌后逐张发到桌上（背面朝上） */
+  startFlip() {
+    const n = this.data.flipCount
+    const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
+    const cards = []
+    const pairCount = Math.floor(n / 2)
+    for (let i = 0; i < pairCount; i += 1) cards.push(letters[i], letters[i])
+    if (n % 2) cards.push('★')
+    const deck = grouping.shuffle(cards).map((letter, i) => ({
+      id: i,
+      letter,
+      flipped: false,
+      dealt: false,
+      color: letter === '★' ? '#FF9500' : COLORS[letters.indexOf(letter) % COLORS.length]
+    }))
+    this.setData({ deck, flippedCount: 0, matches: [], bye: null, groups: [], dealing: true })
+    /* 逐张发牌动画 */
+    deck.forEach((c, i) => {
+      setTimeout(() => {
+        const d = this.data.deck.slice()
+        if (!d[i]) return
+        d[i] = Object.assign({}, d[i], { dealt: true })
+        this.setData({ deck: d, dealing: i < deck.length - 1 })
+      }, 90 * i)
+    })
+  },
+
+  /* 每人自己点一张翻开，全部翻完才匹配 */
   flipCard(e) {
+    if (this.data.dealing) return
     const id = Number(e.currentTarget.dataset.id)
     const deck = this.data.deck.slice()
     const card = deck[id]
     if (!card || card.flipped) return
-    const player = this._flipPlayers[this.data.turn]
-    deck[id] = Object.assign({}, card, { flipped: true, player })
-    const turn = this.data.turn + 1
+    deck[id] = Object.assign({}, card, { flipped: true })
+    const flippedCount = deck.filter(c => c.flipped).length
     wx.vibrateShort && wx.vibrateShort({ type: 'light' })
-    if (turn >= this._flipPlayers.length) {
-      this.setData({ deck, turn, turnName: '' })
-      this.matchPairs(deck)
-    } else {
-      this.setData({ deck, turn, turnName: this._flipPlayers[turn].name })
+    this.setData({ deck, flippedCount })
+    if (flippedCount >= deck.length) {
+      setTimeout(() => this.matchPairs(deck), 600)
     }
   },
 
   /* 同字母成搭档，搭档之间随机配对手 */
   matchPairs(deck) {
-    const byLetter = {}
-    let bye = null
+    const letters = []
+    let bye = false
     deck.forEach(c => {
-      if (c.letter === '★') { bye = c.player; return }
-      if (!byLetter[c.letter]) byLetter[c.letter] = []
-      byLetter[c.letter].push(c.player)
+      if (c.letter === '★') { bye = true; return }
+      if (letters.indexOf(c.letter) < 0) letters.push(c.letter)
     })
-    const pairs = grouping.shuffle(Object.keys(byLetter).map(letter => ({
+    const pairs = grouping.shuffle(letters).map(letter => ({
       letter,
-      color: COLORS['ABCDEFGHJKLMNPQRSTUVWXYZ'.indexOf(letter) % COLORS.length],
-      members: byLetter[letter].map(p => Object.assign({}, p, { icon: p.gender === 'M' ? '♂' : '♀' }))
-    })))
+      color: COLORS['ABCDEFGHJKLMNPQRSTUVWXYZ'.indexOf(letter) % COLORS.length]
+    }))
     const matches = []
     for (let i = 0; i + 1 < pairs.length; i += 2) {
       matches.push({ left: pairs[i], right: pairs[i + 1], delay: (matches.length * 0.15) + 's' })
@@ -93,26 +103,15 @@ Page({
 
   copyMatches() {
     if (!this.data.matches.length) return
-    const fmt = pair => pair.letter + '组 ' + pair.members.map(m => m.name).join('+')
     let text = '🏸 翻牌对阵\n' + this.data.matches
-      .map((m, i) => '第' + (i + 1) + '场：' + fmt(m.left) + (m.right ? ' VS ' + fmt(m.right) : '（待定）'))
+      .map((m, i) => '第' + (i + 1) + '场：' + m.left.letter + '组' +
+        (m.right ? ' VS ' + m.right.letter + '组' : '（待定）'))
       .join('\n')
-    if (this.data.bye) text += '\n轮空：' + this.data.bye.name
+    if (this.data.bye) text += '\n★ 轮空一位'
     wx.setClipboardData({
       data: text,
       success: () => wx.showToast({ title: '已复制，发群里吧', icon: 'none' })
     })
-  },
-
-  onLoad() {
-    let players = []
-    try { players = wx.getStorageSync(PLAYERS_KEY) || [] } catch (e) {}
-    this.setData({ players, selCount: players.filter(p => p.on).length })
-  },
-
-  save() {
-    try { wx.setStorageSync(PLAYERS_KEY, this.data.players) } catch (e) {}
-    this.setData({ selCount: this.data.players.filter(p => p.on).length })
   },
 
   /* ---------------- 预设名单 ---------------- */

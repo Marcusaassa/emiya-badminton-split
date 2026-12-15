@@ -9,8 +9,8 @@
     <view class="seg {{mode === 'flip' ? 'on' : ''}}" data-m="flip" bindtap="onMode">🃏 翻牌抽签</view>
   </view>
 
-  <!-- 预设名单 -->
-  <view class="card">
+  <!-- 预设名单（均衡模式） -->
+  <view class="card" wx:if="{{mode === 'balance'}}">
     <view class="cardhead">
       <text class="cardtitle">预设名单</text>
       <text class="allbtn" wx:if="{{players.length}}" bindtap="selectAll">全选/全不选</text>
@@ -78,42 +78,53 @@
   </view>
   </block>
 
-  <!-- 翻牌模式 -->
+  <!-- 翻牌模式：先问人数 -> 动画发牌 -> 每人点一张 -> 全部翻完再匹配 -->
   <block wx:if="{{mode === 'flip'}}">
-    <view class="flipinfo">
-      <text wx:if="{{!deck.length}}">出场 {{selCount}} 人 · 同字母是搭档，再随机配对手</text>
-      <text wx:elif="{{turnName}}">👉 {{turnName}} 翻一张牌</text>
-      <text wx:else>翻牌完成，对阵如下</text>
+    <view class="card flipsetup">
+      <text class="cardtitle">有多少人？</text>
+      <view class="stepper big">
+        <text class="stepbtn" data-d="-1" bindtap="stepFlip">−</text>
+        <text class="flipnum">{{flipCount}}</text>
+        <text class="stepbtn" data-d="1" bindtap="stepFlip">＋</text>
+        <text class="steplab">人</text>
+      </view>
+      <text class="hint">同字母是搭档，翻完后随机配对手{{flipCount % 2 ? '，奇数有一人轮空 ★' : ''}}</text>
     </view>
-    <view class="draw" bindtap="startFlip">{{deck.length ? '重新洗牌' : '开始翻牌'}}</view>
+
+    <view class="draw" bindtap="startFlip">{{deck.length ? '重新洗牌发牌' : '洗牌发牌'}}</view>
+
+    <view class="flipinfo" wx:if="{{deck.length && !matches.length}}">
+      <text wx:if="{{dealing}}">发牌中…</text>
+      <text wx:else>每人点一张翻开（已翻 {{flippedCount}}/{{deck.length}}）</text>
+    </view>
 
     <view class="deck" wx:if="{{deck.length}}">
-      <view class="fcard {{item.flipped ? 'flipped' : ''}}" wx:for="{{deck}}" wx:key="id"
-        data-id="{{item.id}}" bindtap="flipCard">
+      <view class="fcard {{item.dealt ? 'dealt' : ''}} {{item.flipped ? 'flipped' : ''}}"
+        wx:for="{{deck}}" wx:key="id" data-id="{{item.id}}" bindtap="flipCard">
         <view class="fcardin">
           <view class="ffront">🏸</view>
           <view class="fback" style="background: {{item.color}};">
             <text class="fletter">{{item.letter}}</text>
-            <text class="fname" wx:if="{{item.player}}">{{item.player.name}}</text>
           </view>
         </view>
       </view>
     </view>
 
     <view class="matches" wx:if="{{matches.length}}">
+      <view class="matchtitle">对阵</view>
       <view class="match" wx:for="{{matches}}" wx:key="index" style="animation-delay: {{item.delay}};">
         <view class="side">
           <text class="pairletter" style="color: {{item.left.color}};">{{item.left.letter}}</text>
-          <text class="pairnames">{{item.left.members[0].name}} + {{item.left.members[1].name}}</text>
+          <text class="pairnames">{{item.left.letter}} 组搭档</text>
         </view>
         <text class="vs">VS</text>
         <view class="side" wx:if="{{item.right}}">
           <text class="pairletter" style="color: {{item.right.color}};">{{item.right.letter}}</text>
-          <text class="pairnames">{{item.right.members[0].name}} + {{item.right.members[1].name}}</text>
+          <text class="pairnames">{{item.right.letter}} 组搭档</text>
         </view>
         <view class="side" wx:else><text class="pairnames">待定</text></view>
       </view>
-      <view class="bye" wx:if="{{bye}}">★ 轮空：{{bye.name}}，下一轮优先上</view>
+      <view class="bye" wx:if="{{bye}}">★ 轮空一位，下一轮优先上</view>
       <view class="copy" bindtap="copyMatches">复制对阵发群里</view>
     </view>
   </block>

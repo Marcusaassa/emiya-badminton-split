@@ -2,6 +2,7 @@ const bill = require('../../utils/bill.js')
 const sync = require('../../utils/sync.js')
 const account = require('../../utils/account.js')
 const perm = require('../../utils/perm.js')
+const jielong = require('../../utils/jielong.js')
 const KEY = 'emiya_split_v2'
 
 const DURATION_MIN = 1
@@ -94,7 +95,9 @@ Page({
     focusField: '',
     restored: false,
     dollMsg: '',
-    dollPop: false
+    dollPop: false,
+    participants: [],
+    participantsText: ''
   }),
 
   onLoad() {
@@ -331,7 +334,8 @@ Page({
           waterEach,
           water: waterCents,
           total: grand,
-          groups: recGroups
+          groups: recGroups,
+          participants: (this.data.participants || []).slice()
         }
       : null
 
@@ -345,6 +349,36 @@ Page({
       hint,
       hintShow
     })
+  },
+
+  /* 粘贴群接龙 → 自动填人数和名单 */
+  importJielong() {
+    wx.showModal({
+      title: '粘贴接龙',
+      editable: true,
+      placeholderText: '把群里的接龙整段粘贴到这里',
+      confirmText: '导入',
+      success: res => {
+        if (!res.confirm) return
+        const names = jielong.parseJielong(res.content)
+        if (!names.length) {
+          wx.showToast({ title: '没认出名单，检查接龙格式', icon: 'none' })
+          return
+        }
+        this.setData({
+          people: String(names.length),
+          participants: names,
+          participantsText: names.join('、')
+        })
+        this.compute()
+        wx.showToast({ title: '已导入 ' + names.length + ' 人', icon: 'none' })
+      }
+    })
+  },
+
+  clearParticipants() {
+    this.setData({ participants: [], participantsText: '' })
+    this.compute()
   },
 
   /* ---------------- 生成账单：存下来 + 跳到明细页 ---------------- */

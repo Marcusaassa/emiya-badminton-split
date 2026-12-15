@@ -24,6 +24,7 @@ const cloud = require('./cloud.js')
 const LAST_SYNC_KEY = 'emiya_last_sync'
 const DELETED_KEY = 'emiya_deleted_ts'
 const KNOWN_CLOUD_KEY = 'emiya_known_cloud_ts'
+const PENDING_PATCH_KEY = 'emiya_pending_patches'
 const DELETED_KEEP_MS = 30 * 24 * 3600 * 1000
 
 function lastSyncAt() {
@@ -96,6 +97,35 @@ function saveKnownCloud(tsList) {
   } catch (e) {}
 }
 
+/** 待重试的云端修改 { ts字符串: { patch, at } }，如改日期云端保存失败时留底 */
+function loadPendingPatches() {
+  try {
+    const raw = wx.getStorageSync(PENDING_PATCH_KEY)
+    if (raw && typeof raw === 'object') return raw
+  } catch (e) {}
+  return {}
+}
+
+function savePendingPatches(map) {
+  try {
+    wx.setStorageSync(PENDING_PATCH_KEY, map)
+  } catch (e) {}
+}
+
+function markPendingPatch(ts, patch) {
+  const map = loadPendingPatches()
+  map[String(ts)] = { patch: patch || {}, at: Date.now() }
+  savePendingPatches(map)
+}
+
+function clearPendingPatch(ts) {
+  const map = loadPendingPatches()
+  if (map[String(ts)]) {
+    delete map[String(ts)]
+    savePendingPatches(map)
+  }
+}
+
 /** 合并两边，返回 { merged, toPush }；命中墓碑的一律丢弃、不回推 */
 function merge(local, remote, deletedMap, knownCloudMap) {
   const deleted = deletedMap || loadDeleted()
@@ -119,7 +149,12 @@ function merge(local, remote, deletedMap, knownCloudMap) {
       return
     }
     const k = String(l.ts)
-    if (byTs[k]) return          /* 云端已有，以云端为准 */
+    if (byTs[k]) {               /* 云端已有，以云端为准 */
+      if (l.participants && l.participants.length && !byTs[k].participants) {
+        byTs[k].participants = l.participants
+      }
+      return
+    }
     if (knownCloud[k]) return    /* 上次同步云端有、这次没了：已被别人在别的设备删掉，本地跟着删 */
     merged.push(l)
     toPush.push(l)
@@ -156,7 +191,23 @@ function sync() {
       ? Promise.all(stale.map(b => cloud.deleteBill(b.ts)))
       : Promise.resolve([])
 
-    return retryDelete.then(() => {
+    /* 改日期等修改云端没存上 → 重试；重试前先把修改盖到云端副本上，
+       免得合并时以云端旧值为准把本地改动冲掉 */
+    const pending = loadPendingPatches()
+    const pendingTs = Object.keys(pending).filter(ts => !deleted[ts])
+    pendingTs.forEach(ts => {
+      const row = remote.filter(b => String(b.ts) === ts)[0]
+      if (row) Object.assign(row, pending[ts].patch)
+      else clearPendingPatch(ts)   /* 云端已无此单（被删），待修改作废 */
+    })
+    const retryPatch = pendingTs.length
+      ? Promise.all(pendingTs.map(ts =>
+          cloud.updateBill(ts, pending[ts].patch).then(r => {
+            if (r && r.ok) clearPendingPatch(ts)
+          })))
+      : Promise.resolve([])
+
+    return Promise.all([retryDelete, retryPatch]).then(() => {
       const { merged, toPush } = merge(local, remote, deleted)
       const pulled = merged.length - local.length + toPush.length
       const aliveTs = remote
@@ -209,10 +260,14 @@ function removeOne(ts) {
   return cloud.deleteBill(ts)
 }
 
-/** 改日期后同步改云端 */
+/** 改日期后同步改云端：先留底再发请求，失败下次同步自动重试且不被旧值覆盖 */
 function patchOne(ts, patch) {
-  if (!cloud.ready()) return Promise.resolve({ ok: false, code: 'NO_CONFIG' })
-  return cloud.updateBill(ts, patch)
+  markPendingPatch(ts, patch)
+  if (!cloud.ready()) return Promise.resolve({ ok: true, skipped: true })
+  return cloud.updateBill(ts, patch).then(r => {
+    if (r && r.ok) clearPendingPatch(ts)
+    return r
+  })
 }
 
 /** 清空：本地 + 云端（先给本地所有单立墓碑，防云端清空失败后全部拉回来） */
@@ -235,5 +290,6 @@ module.exports = {
   markDeleted,
   isDeleted,
   loadDeleted,
+  loadPendingPatches,
   merge
 }

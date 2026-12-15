@@ -523,10 +523,14 @@ Page({
     }
     const time = this.data.editDate + ' ' + this.data.editTime
     bill.updateBill(rec.ts, { time })
-    sync.patchOne(rec.ts, { time })
     this.setData({ editIndex: -1 })
     this.refresh()
-    wx.showToast({ title: '日期已改', icon: 'none' })
+    sync.patchOne(rec.ts, { time }).then(r => {
+      wx.showToast({
+        title: r && r.ok ? '日期已改' : '本地已改，云端稍后自动重试',
+        icon: 'none'
+      })
+    })
   },
 
   closeEdit() {

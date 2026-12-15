@@ -3,7 +3,8 @@
  */
 
 const BILL_KEY = 'emiya_bills'
-const MAX_BILLS = 50
+/* 与云端 listBills 的 limit=500 对齐；单条账单很小，500 条远低于 storage 10MB 上限 */
+const MAX_BILLS = 500
 
 /* tabBar 上「账单」的位置 */
 const BILL_TAB_INDEX = 1

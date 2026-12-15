@@ -28,6 +28,7 @@ Page({
         people: rec.people,
         durationText: (rec.duration || 2) + ' 小时',
         place: rec.place || '',
+        participantsText: (rec.participants || []).join('、'),
         courtText: bill.money(rec.court),
         ballText: rec.ballCount + ' 个 × ' + bill.money(rec.ballPrice) + ' = ' + bill.money(rec.ball),
         waterText: bill.money(rec.waterEach) + ' × ' + rec.people + ' 人 = ' + bill.money(rec.water),

@@ -20,6 +20,16 @@
         <text class="u">人</text>
       </view>
     </view>
+    <view class="row">
+      <text class="k">接龙名单</text>
+      <view class="val">
+        <text class="jielongbtn" bindtap="importJielong">粘贴接龙导入</text>
+      </view>
+    </view>
+    <view class="row" wx:if="{{participantsText}}">
+      <text class="names">{{participantsText}}</text>
+      <text class="jielongclear" bindtap="clearParticipants">清除</text>
+    </view>
 
     <!-- 场地费：片数（1–9 步进）为主，小时和单价为辅 -->
     <view class="eqwrap">

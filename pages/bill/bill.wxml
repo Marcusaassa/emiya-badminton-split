@@ -18,6 +18,10 @@
       <text class="k">地点</text>
       <text class="v">{{view.place}}</text>
     </view>
+    <view class="row" wx:if="{{view.participantsText}}">
+      <text class="k">参赛</text>
+      <text class="v">{{view.participantsText}}</text>
+    </view>
     <view class="row">
       <image class="ic" src="/images/ic-time.png" mode="aspectFit" />
       <text class="k">打球时长</text>

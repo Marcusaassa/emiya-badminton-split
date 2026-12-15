@@ -40,15 +40,65 @@
       <view class="fbtn" bindtap="saveMatch">记这一场</view>
     </view>
 
-    <block wx:if="{{wins.length > 0}}">
-      <view class="sheader">胜场</view>
-      <view class="winline">
-        <view class="wchip" wx:for="{{wins}}" wx:key="name">
-          <text class="wname">{{item.name}}</text>
-          <text class="wval">{{item.wins}}</text>
+    <!-- 领奖台 -->
+    <view class="podium" wx:if="{{podium.length}}">
+      <view class="pod pod{{index}}" wx:for="{{podium}}" wx:key="name" data-name="{{item.name}}" bindtap="selectPlayer">
+        <text class="crown" wx:if="{{index === 0}}">👑</text>
+        <view class="pavatar" data-name="{{item.name}}" catchtap="uploadAvatar">
+          <image wx:if="{{item.avatar}}" class="pavatarimg" src="{{item.avatar}}" mode="aspectFill" />
+          <text wx:else>{{item.initial}}</text>
+          <text class="cam">📷</text>
+        </view>
+        <text class="podname">{{item.medal}} {{item.name}}</text>
+        <text class="podtitle">{{item.title}}</text>
+        <text class="podelo">{{item.elo}}</text>
+        <view class="podbase"></view>
+      </view>
+    </view>
+
+    <!-- K线 -->
+    <view class="card kcard" wx:if="{{selPlayer}}">
+      <view class="khead">
+        <view class="pavatar sm2" data-name="{{selPlayer.name}}" catchtap="uploadAvatar">
+          <image wx:if="{{selPlayer.avatar}}" class="pavatarimg" src="{{selPlayer.avatar}}" mode="aspectFill" />
+          <text wx:else>{{selPlayer.initial}}</text>
+        </view>
+        <view class="kinfo">
+          <text class="kname">{{selPlayer.name}} <text class="ktitle">{{selPlayer.title}}</text></text>
+          <text class="ksub">{{selPlayer.games}}场 {{selPlayer.wins}}胜 · 胜率{{selPlayer.winRate}}% · 最高{{selPlayer.peak}} {{selPlayer.streakText}}</text>
+        </view>
+        <view class="kprice">
+          <text class="kelo {{selPlayer.deltaCls}}">{{selPlayer.elo}}</text>
+          <text class="kdelta {{selPlayer.deltaCls}}">{{selPlayer.deltaText}}</text>
         </view>
       </view>
-    </block>
+      <view class="formdots">
+        <text class="fdot {{item === 'W' ? 'w' : item === 'L' ? 'l' : 'd'}}" wx:for="{{selPlayer.form5}}" wx:key="index">{{item}}</text>
+        <text class="klegend">近5场 · 红涨绿跌 · 橙线MA5 · 柱=总分</text>
+      </view>
+      <canvas type="2d" id="kline" class="kline"></canvas>
+    </view>
+
+    <!-- 段位榜 -->
+    <view class="sheader" wx:if="{{board.length}}">段位榜 · 点人看K线 · 点头像换头像</view>
+    <view class="card" wx:if="{{board.length}}">
+      <view class="brow {{item.name === selected ? 'sel' : ''}}" wx:for="{{board}}" wx:key="name"
+        data-name="{{item.name}}" bindtap="selectPlayer">
+        <text class="brank">{{item.medal || item.rank}}</text>
+        <view class="pavatar sm2" data-name="{{item.name}}" catchtap="uploadAvatar">
+          <image wx:if="{{item.avatar}}" class="pavatarimg" src="{{item.avatar}}" mode="aspectFill" />
+          <text wx:else>{{item.initial}}</text>
+        </view>
+        <view class="bmain">
+          <text class="bname">{{item.name}} <text class="btitle">{{item.title}}</text></text>
+          <text class="bsub">{{item.wins}}胜{{item.losses}}负 · 胜率{{item.winRate}}% {{item.streakText}}</text>
+        </view>
+        <view class="bright">
+          <text class="belo">{{item.elo}}</text>
+          <text class="bdelta {{item.deltaCls}}">{{item.deltaText}}</text>
+        </view>
+      </view>
+    </view>
 
     <view class="sheader">比赛记录</view>
     <view class="empty" wx:if="{{matches.length === 0}}">
@@ -60,13 +110,23 @@
       <view class="mrow" wx:for="{{matches}}" wx:key="id" data-id="{{item.id}}" bindtap="delMatch">
         <view class="mdate">{{item.dateText}}</view>
         <view class="mmain">
-          <view class="mside {{item.win === 'a' ? 'won' : ''}}">{{item.a}}</view>
+          <view class="mside {{item.win === 'a' ? 'won' : ''}}">
+            <view class="pavatar xs" data-name="{{item.a}}" catchtap="uploadAvatar">
+              <image wx:if="{{item.avatarA}}" class="pavatarimg" src="{{item.avatarA}}" mode="aspectFill" />
+              <text wx:else>{{item.initialA}}</text>
+            </view>{{item.a}}
+          </view>
           <view class="mscore">
             <text class="{{item.win === 'a' ? 'wintxt' : ''}}">{{item.aScore}}</text>
             <text class="msep">:</text>
             <text class="{{item.win === 'b' ? 'wintxt' : ''}}">{{item.bScore}}</text>
           </view>
-          <view class="mside right {{item.win === 'b' ? 'won' : ''}}">{{item.b}}</view>
+          <view class="mside right {{item.win === 'b' ? 'won' : ''}}">{{item.b}}
+            <view class="pavatar xs" data-name="{{item.b}}" catchtap="uploadAvatar">
+              <image wx:if="{{item.avatarB}}" class="pavatarimg" src="{{item.avatarB}}" mode="aspectFill" />
+              <text wx:else>{{item.initialB}}</text>
+            </view>
+          </view>
         </view>
       </view>
     </view>
@@ -94,7 +154,10 @@
     <view class="card" wx:else>
       <view class="prow" wx:for="{{pigeons}}" wx:key="id">
         <view class="pno">{{index + 1}}</view>
-        <view class="avatar sm">{{item.initial}}</view>
+        <view class="pavatar sm2" data-name="{{item.name}}" catchtap="uploadAvatar">
+          <image wx:if="{{item.avatar}}" class="pavatarimg" src="{{item.avatar}}" mode="aspectFill" />
+          <text wx:else>{{item.initial}}</text>
+        </view>
         <text class="pname">{{item.name}}</text>
         <view class="pcount">{{item.count}} 次</view>
         <view class="pbtn" data-id="{{item.id}}" data-d="-1" catchtap="bump">−</view>

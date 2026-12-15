@@ -127,6 +127,22 @@ async function main() {
   }
   console.log('随机分组 ok')
 
+  /* Elo + K线 */
+  const elo = require('../utils/elo.js')
+  const ms = []
+  for (let i = 0; i < 10; i += 1) {
+    ms.push({ a: '强者', aScore: 21, b: '弱者', bScore: 10, playedAt: 1000 + i })
+  }
+  const { board } = elo.compute(ms)
+  assert.strictEqual(board[0].name, '强者')
+  assert.ok(board[0].elo > 1500 && board[1].elo < 1500)
+  assert.strictEqual(board[0].candles.length, 10)
+  assert.strictEqual(board[0].candles[0].open, 1500)
+  assert.ok(board[0].candles[9].close > board[0].candles[0].close)
+  assert.strictEqual(board[0].streak, 10)
+  assert.ok(elo.titleOf(1850).includes('羽神'))
+  console.log('Elo K线 ok')
+
   console.log('全部通过')
 }
 

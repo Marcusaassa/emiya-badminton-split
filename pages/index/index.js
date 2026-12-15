@@ -347,6 +347,10 @@ Page({
     })
   },
 
+  openGrouping() {
+    wx.navigateTo({ url: '/pages/grouping/grouping' })
+  },
+
   /* ---------------- 生成账单：存下来 + 跳到明细页 ---------------- */
   genBill() {
     if (!this.lastRecord) {

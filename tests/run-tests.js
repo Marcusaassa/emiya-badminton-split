@@ -102,6 +102,14 @@ async function main() {
   assert.deepStrictEqual(report.allTrend(bills).map(x => x.label), ['2026'])
   console.log('月度报表 ok')
 
+  /* 随机分组 */
+  const grouping = require('../utils/grouping.js')
+  assert.deepStrictEqual(grouping.parseNames('张三\n李四,王五、张三 赵六'), ['张三', '李四', '王五', '赵六'])
+  const gs = grouping.splitGroups(['a','b','c','d','e','f','g'], 3, () => 0.5)
+  assert.deepStrictEqual(gs.map(g => g.length).sort(), [2, 2, 3])
+  assert.strictEqual(gs.flat().length, 7)
+  console.log('随机分组 ok')
+
   console.log('全部通过')
 }
 

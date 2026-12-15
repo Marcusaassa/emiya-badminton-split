@@ -184,6 +184,7 @@
   </view>
 
   <view class="foot">记到「{{teamLabel}}」</view>
+  <view class="groupentry" bindtap="openGrouping">🎲 随机分组抽签 ›</view>
 </view>
 
 <!-- 底部：合计 + 复制 + 生成账单 -->

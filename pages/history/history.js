@@ -6,6 +6,7 @@ const sync = require('../../utils/sync.js')
 const perm = require('../../utils/perm.js')
 const account = require('../../utils/account.js')
 const expire = require('../../utils/expire.js')
+const report = require('../../utils/report.js')
 
 function pad(n) {
   return (n < 10 ? '0' : '') + n
@@ -78,7 +79,11 @@ Page({
     showImport: false,
     importText: '',
     /* 左滑删除：当前展开的那一单（ts，'' 表示都没展开） */
-    openTs: ''
+    openTs: '',
+    /* 月度报表 */
+    reportYm: '',
+    report: null,
+    trend: []
   },
 
   onShow() {
@@ -251,10 +256,14 @@ Page({
     })
 
     const sum = store.summary(this.data.mode)
+    const ym = this.data.reportYm || report.currentYm()
     this.setData({
       bills,
       sum,
-      quip: sum.count > 0 ? quip.pick(sum, this.data.mode) : ''
+      quip: sum.count > 0 ? quip.pick(sum, this.data.mode) : '',
+      reportYm: ym,
+      report: report.monthlyReport(raw, ym),
+      trend: report.trend(raw, 6, ym)
     })
     this.rawList = raw
     bill.syncBadge()
@@ -265,6 +274,62 @@ Page({
     if (mode === this.data.mode) return
     const sum = store.summary(mode)
     this.setData({ mode, sum, quip: sum.count > 0 ? quip.pick(sum, mode) : '' })
+  },
+
+  /* ---------------- 月度报表 ---------------- */
+  shiftReport(e) {
+    const d = Number(e.currentTarget.dataset.d) || 0
+    const ym = report.shiftYm(this.data.reportYm || report.currentYm(), d)
+    if (ym > report.currentYm()) return
+    this.setData({ reportYm: ym })
+    this.refresh()
+  },
+
+  copyReport() {
+    if (!this.data.report || !this.data.report.count) {
+      wx.showToast({ title: '这个月还没有账单', icon: 'none' })
+      return
+    }
+    wx.setClipboardData({
+      data: report.reportText(this.data.report),
+      success: () => wx.showToast({ title: '月报已复制', icon: 'none' })
+    })
+  },
+
+  /* 导出当月 CSV：写临时文件分享，失败退回复制到剪贴板 */
+  exportCsv() {
+    const ym = this.data.reportYm || report.currentYm()
+    const list = (this.rawList || []).filter(b => report.ymOf(b.time) === ym)
+    if (!list.length) {
+      wx.showToast({ title: '这个月还没有账单', icon: 'none' })
+      return
+    }
+    const csv = report.toCSV(list)
+    const copyFallback = () => {
+      wx.setClipboardData({
+        data: csv,
+        success: () => wx.showToast({ title: 'CSV 已复制，粘到 Excel 即可', icon: 'none' })
+      })
+    }
+    try {
+      const fs = wx.getFileSystemManager()
+      const path = wx.env.USER_DATA_PATH + '/emiya-' + ym + '.csv'
+      fs.writeFile({
+        filePath: path,
+        data: csv,
+        encoding: 'utf8',
+        success: () => {
+          if (wx.shareFileMessage) {
+            wx.shareFileMessage({ filePath: path, fileName: 'emiya-' + ym + '.csv', fail: copyFallback })
+          } else {
+            copyFallback()
+          }
+        },
+        fail: copyFallback
+      })
+    } catch (e) {
+      copyFallback()
+    }
   },
 
   /* 点一下换一句 */

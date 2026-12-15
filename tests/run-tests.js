@@ -96,6 +96,29 @@ async function main() {
   assert.deepStrictEqual(bill.loadBills()[0].participants, ['张三', '李四', '王五'])
   console.log('接龙名单保留 ok')
 
+  /* 场景5：月度报表与 CSV */
+  const report = require('../utils/report.js')
+  const bills = [
+    { ts: 1, time: '2026-12-01 19:00', place: '洛克公园', people: 4, duration: 2, court: 12000, ballCount: 3, ball: 1800, water: 1200, total: 15000, participants: ['张三', '李四'] },
+    { ts: 2, time: '2026-12-08 19:00', place: '洛克公园', people: 6, duration: 2, court: 12000, ballCount: 4, ball: 2400, water: 1800, total: 16200 },
+    { ts: 3, time: '2026-11-20 19:00', place: '体育中心', people: 4, duration: 2, court: 10000, ballCount: 3, ball: 1800, water: 1200, total: 13000 }
+  ]
+  const r = report.monthlyReport(bills, '2026-12')
+  assert.strictEqual(r.count, 2)
+  assert.strictEqual(r.total, 31200)
+  assert.strictEqual(r.people, 10)
+  assert.strictEqual(r.perCapita, 3120)
+  assert.strictEqual(r.topPlace, '洛克公园')
+  assert.strictEqual(report.shiftYm('2026-12', 1), '2027-01')
+  assert.strictEqual(report.shiftYm('2026-01', -1), '2025-12')
+  const tr = report.trend(bills, 2, '2026-12')
+  assert.deepStrictEqual(tr.map(x => x.total), [13000, 31200])
+  assert.strictEqual(tr[1].pct, 100)
+  const csv = report.toCSV(bills.filter(b => report.ymOf(b.time) === '2026-12'))
+  assert.ok(csv.includes('2026-12-01 19:00,洛克公园,4,2,120.00,3,18.00,12.00,150.00,37.50,张三、李四'))
+  assert.ok(report.reportText(r).includes('2026-12 羽毛球月报'))
+  console.log('月度报表 ok')
+
   console.log('全部通过')
 }
 

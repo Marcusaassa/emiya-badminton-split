@@ -506,3 +506,13 @@
   color: #0062CE;
   font-weight: 600;
 }
+
+.report .rtitle { flex: 1; text-align: center; font-weight: 600; font-size: 30rpx; }
+.rshift { color: #007AFF; font-size: 40rpx; padding: 0 24rpx; }
+.trend { display: flex; align-items: flex-end; padding: 16rpx 24rpx 4rpx; }
+.tcol { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.tbarwrap { height: 120rpx; width: 36rpx; display: flex; align-items: flex-end; }
+.tbar { width: 100%; min-height: 4rpx; background: #007AFF; border-radius: 6rpx 6rpx 0 0; }
+.tlabel { font-size: 22rpx; color: rgba(60,60,67,.6); margin-top: 6rpx; }
+.ractions { justify-content: space-around; }
+.rbtn { color: #007AFF; font-size: 28rpx; padding: 8rpx 24rpx; }

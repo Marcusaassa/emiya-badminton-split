@@ -47,6 +47,29 @@
     {{sum.count}} 场 · 每人次 {{sum.perCapitaText}} · 用球 {{sum.ballCountText}} 个
   </view>
 
+  <!-- 月度报表 -->
+  <view class="group report" wx:if="{{report}}">
+    <view class="grow">
+      <text class="rshift" data-d="-1" bindtap="shiftReport">‹</text>
+      <text class="rtitle">{{reportYm}} 月报</text>
+      <text class="rshift" data-d="1" bindtap="shiftReport">›</text>
+    </view>
+    <view class="grow"><text class="glabel">场次 / 人次</text><text class="gval">{{report.count}} 场 · {{report.people}} 人次</text></view>
+    <view class="grow"><text class="glabel">总支出 / 每人次</text><text class="gval">{{report.totalText}} · {{report.perCapitaText}}</text></view>
+    <view class="grow"><text class="glabel">场地 / 球 / 水</text><text class="gval">{{report.courtText}} / {{report.ballText}} / {{report.waterText}}</text></view>
+    <view class="grow" wx:if="{{report.topPlace}}"><text class="glabel">常去</text><text class="gval">{{report.topPlace}}</text></view>
+    <view class="trend">
+      <view class="tcol" wx:for="{{trend}}" wx:key="ym">
+        <view class="tbarwrap"><view class="tbar" style="height: {{item.pct}}%;"></view></view>
+        <text class="tlabel">{{item.label}}</text>
+      </view>
+    </view>
+    <view class="grow ractions">
+      <text class="rbtn" bindtap="copyReport">复制月报</text>
+      <text class="rbtn" bindtap="exportCsv">导出 CSV</text>
+    </view>
+  </view>
+
   <view class="quip" wx:if="{{quip}}" bindtap="onQuip">
     <text class="qtext">🏸 {{quip}}</text>
   </view>

@@ -11,6 +11,26 @@
     <view class="sub">{{view.time}} · {{view.people}} 人</view>
   </view>
 
+  <!-- 日期可改：记录晚了往前调 -->
+  <view class="card datecard">
+    <view class="row">
+      <image class="ic" src="/images/ic-time.png" mode="aspectFit" />
+      <text class="k">打球日期</text>
+      <picker mode="date" value="{{editDate}}" bindchange="onEditDate">
+        <view class="dateval">{{editDate}} ✏️</view>
+      </picker>
+      <picker mode="time" value="{{editTime}}" bindchange="onEditTime">
+        <view class="dateval">{{editTime}}</view>
+      </picker>
+    </view>
+    <view class="shiftrow">
+      <view class="shiftbtn" data-d="-7" bindtap="shiftDay">−7天</view>
+      <view class="shiftbtn" data-d="-1" bindtap="shiftDay">−1天</view>
+      <view class="shiftbtn" data-d="1" bindtap="shiftDay">+1天</view>
+      <text class="shifthint">记晚了就往前调</text>
+    </view>
+  </view>
+
   <!-- 费用构成 -->
   <view class="card">
     <view class="row" wx:if="{{view.place}}">

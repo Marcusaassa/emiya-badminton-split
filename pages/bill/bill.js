@@ -7,6 +7,8 @@ const perm = require('../../utils/perm.js')
 Page({
   data: {
     view: null,
+    editDate: '',
+    editTime: '',
     billLine: '不知道俺算的对不对',
     billPop: false
   },
@@ -21,7 +23,10 @@ Page({
     }
 
     this.record = rec
+    const parts = String(rec.time || '').split(' ')
     this.setData({
+      editDate: parts[0] || '',
+      editTime: parts[1] || '20:00',
       billLine: '不知道俺算的对不对',
       view: {
         time: rec.time,
@@ -67,6 +72,45 @@ Page({
     const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
     return Number(m[2]) + '月' + Number(m[3]) + '日 ' + (WEEK[d.getDay()] || '') +
       ' ' + m[4] + ':' + m[5]
+  },
+
+  /* 改日期/时间：记录晚了可以往前调，同步云端 */
+  onEditDate(e) {
+    this.applyTime(e.detail.value, this.data.editTime)
+  },
+
+  onEditTime(e) {
+    this.applyTime(this.data.editDate, e.detail.value)
+  },
+
+  /* 快捷：往前推一天/一周 */
+  shiftDay(e) {
+    const days = Number(e.currentTarget.dataset.d) || 0
+    const base = this.data.editDate
+      ? new Date(this.data.editDate.replace(/-/g, '/'))
+      : new Date()
+    base.setDate(base.getDate() + days)
+    const pad = n => (n < 10 ? '0' : '') + n
+    const date = base.getFullYear() + '-' + pad(base.getMonth() + 1) + '-' + pad(base.getDate())
+    this.applyTime(date, this.data.editTime)
+  },
+
+  applyTime(date, time) {
+    const rec = this.record
+    if (!rec || !date) return
+    if (rec.teamCode && !perm.canEdit('修改日期')) return
+    const newTime = date + ' ' + (time || '20:00')
+    if (newTime === rec.time) return
+    bill.updateBill(rec.ts, { time: newTime })
+    rec.time = newTime
+    const view = Object.assign({}, this.data.view, { time: newTime })
+    this.setData({ editDate: date, editTime: time || '20:00', view })
+    sync.patchOne(rec.ts, { time: newTime }).then(r => {
+      wx.showToast({
+        title: r && r.ok ? '日期已改' : '本地已改，云端稍后自动重试',
+        icon: 'none'
+      })
+    })
   },
 
   copyDetail() {

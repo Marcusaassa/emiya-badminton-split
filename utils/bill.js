@@ -124,7 +124,11 @@ function replaceBills(list) {
 
 /* 把单数显示成 tabBar 角标；非 tabBar 页面调用会失败，忽略即可 */
 function syncBadge() {
-  const n = loadBills().length
+  /* 角标只数当前空间（我的/当前团队）的账单，和列表口径一致，
+     否则角标 25、列表 1 条，看着像丢账 */
+  let team = ''
+  try { team = require('./account.js').currentTeam() || '' } catch (e) {}
+  const n = loadBills().filter(b => (b.teamCode || '') === team).length
   try {
     if (n > 0) {
       wx.setTabBarBadge({

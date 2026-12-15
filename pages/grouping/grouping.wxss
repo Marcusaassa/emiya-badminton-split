@@ -83,3 +83,40 @@
   text-align: center; padding: 26rpx 0; background: #fff; border-radius: 24rpx;
   color: #007AFF; font-size: 30rpx; font-weight: 600;
 }
+
+.segbar { display: flex; background: #E9E9EE; border-radius: 16rpx; padding: 6rpx; margin-bottom: 20rpx; }
+.seg { flex: 1; text-align: center; padding: 16rpx 0; font-size: 29rpx; color: rgba(60,60,67,.7); border-radius: 12rpx; }
+.seg.on { background: #fff; color: #000; font-weight: 600; box-shadow: 0 2rpx 8rpx rgba(0,0,0,.08); }
+.flipinfo { text-align: center; font-size: 30rpx; font-weight: 600; margin-top: 26rpx; }
+.deck { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 28rpx; }
+.fcard { width: 150rpx; height: 210rpx; margin: 10rpx; perspective: 600rpx; }
+.fcardin {
+  width: 100%; height: 100%; position: relative;
+  transform-style: preserve-3d; transition: transform .55s cubic-bezier(.22,1,.36,1);
+}
+.fcard.flipped .fcardin { transform: rotateY(180deg); }
+.ffront, .fback {
+  position: absolute; width: 100%; height: 100%; border-radius: 20rpx;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  backface-visibility: hidden;
+}
+.ffront {
+  background: linear-gradient(150deg, #1C4ED8, #34C759);
+  font-size: 56rpx; box-shadow: 0 6rpx 18rpx rgba(0,0,0,.18);
+  border: 6rpx solid #fff;
+}
+.fback { transform: rotateY(180deg); color: #fff; border: 6rpx solid #fff; box-shadow: 0 6rpx 18rpx rgba(0,0,0,.18); }
+.fletter { font-size: 72rpx; font-weight: 800; }
+.fname { font-size: 28rpx; margin-top: 6rpx; }
+.matches { margin-top: 30rpx; }
+.match {
+  background: #fff; border-radius: 24rpx; padding: 28rpx; margin-bottom: 20rpx;
+  display: flex; align-items: center;
+  opacity: 0; transform: translateY(30rpx);
+  animation: pop .45s cubic-bezier(.22,1.4,.36,1) forwards;
+}
+.side { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.pairletter { font-size: 52rpx; font-weight: 800; }
+.pairnames { font-size: 30rpx; margin-top: 6rpx; text-align: center; }
+.vs { font-size: 34rpx; font-weight: 800; color: #FF2D55; padding: 0 16rpx; }
+.bye { text-align: center; color: rgba(60,60,67,.65); font-size: 27rpx; margin-bottom: 20rpx; }

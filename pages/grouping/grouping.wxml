@@ -4,6 +4,11 @@
     <text class="sub">预设名单点选出场，混双优先 · 评分接近</text>
   </view>
 
+  <view class="segbar">
+    <view class="seg {{mode === 'balance' ? 'on' : ''}}" data-m="balance" bindtap="onMode">均衡分组</view>
+    <view class="seg {{mode === 'flip' ? 'on' : ''}}" data-m="flip" bindtap="onMode">🃏 翻牌抽签</view>
+  </view>
+
   <!-- 预设名单 -->
   <view class="card">
     <view class="cardhead">
@@ -38,6 +43,7 @@
     </view>
   </view>
 
+  <block wx:if="{{mode === 'balance'}}">
   <view class="countrow">
     <text class="count">出场 {{selCount}} 人</text>
     <view class="stepper">
@@ -70,4 +76,45 @@
     </view>
     <view class="copy" bindtap="copyResult">复制结果发群里</view>
   </view>
+  </block>
+
+  <!-- 翻牌模式 -->
+  <block wx:if="{{mode === 'flip'}}">
+    <view class="flipinfo">
+      <text wx:if="{{!deck.length}}">出场 {{selCount}} 人 · 同字母是搭档，再随机配对手</text>
+      <text wx:elif="{{turnName}}">👉 {{turnName}} 翻一张牌</text>
+      <text wx:else>翻牌完成，对阵如下</text>
+    </view>
+    <view class="draw" bindtap="startFlip">{{deck.length ? '重新洗牌' : '开始翻牌'}}</view>
+
+    <view class="deck" wx:if="{{deck.length}}">
+      <view class="fcard {{item.flipped ? 'flipped' : ''}}" wx:for="{{deck}}" wx:key="id"
+        data-id="{{item.id}}" bindtap="flipCard">
+        <view class="fcardin">
+          <view class="ffront">🏸</view>
+          <view class="fback" style="background: {{item.color}};">
+            <text class="fletter">{{item.letter}}</text>
+            <text class="fname" wx:if="{{item.player}}">{{item.player.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="matches" wx:if="{{matches.length}}">
+      <view class="match" wx:for="{{matches}}" wx:key="index" style="animation-delay: {{item.delay}};">
+        <view class="side">
+          <text class="pairletter" style="color: {{item.left.color}};">{{item.left.letter}}</text>
+          <text class="pairnames">{{item.left.members[0].name}} + {{item.left.members[1].name}}</text>
+        </view>
+        <text class="vs">VS</text>
+        <view class="side" wx:if="{{item.right}}">
+          <text class="pairletter" style="color: {{item.right.color}};">{{item.right.letter}}</text>
+          <text class="pairnames">{{item.right.members[0].name}} + {{item.right.members[1].name}}</text>
+        </view>
+        <view class="side" wx:else><text class="pairnames">待定</text></view>
+      </view>
+      <view class="bye" wx:if="{{bye}}">★ 轮空：{{bye.name}}，下一轮优先上</view>
+      <view class="copy" bindtap="copyMatches">复制对阵发群里</view>
+    </view>
+  </block>
 </view>

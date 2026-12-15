@@ -108,6 +108,23 @@ async function main() {
   const gs = grouping.splitGroups(['a','b','c','d','e','f','g'], 3, () => 0.5)
   assert.deepStrictEqual(gs.map(g => g.length).sort(), [2, 2, 3])
   assert.strictEqual(gs.flat().length, 7)
+  /* 评分+性别均衡分组：8人(4男4女)分2组，应混双且总分接近 */
+  const players = [
+    { name: 'm1', gender: 'M', rating: 9 }, { name: 'm2', gender: 'M', rating: 7 },
+    { name: 'm3', gender: 'M', rating: 5 }, { name: 'm4', gender: 'M', rating: 3 },
+    { name: 'f1', gender: 'F', rating: 8 }, { name: 'f2', gender: 'F', rating: 6 },
+    { name: 'f3', gender: 'F', rating: 4 }, { name: 'f4', gender: 'F', rating: 2 }
+  ]
+  for (let k = 0; k < 20; k += 1) {
+    const bg = grouping.balancedGroups(players, 2)
+    assert.strictEqual(bg.flat().length, 8)
+    bg.forEach(g => {
+      assert.strictEqual(g.filter(p => p.gender === 'M').length, 2)
+      assert.strictEqual(g.filter(p => p.gender === 'F').length, 2)
+    })
+    const sums = bg.map(g => g.reduce((s, p) => s + p.rating, 0))
+    assert.ok(Math.abs(sums[0] - sums[1]) <= 2, '总分接近: ' + sums)
+  }
   console.log('随机分组 ok')
 
   console.log('全部通过')

@@ -1,20 +1,51 @@
 <view class="page">
   <view class="head">
     <text class="title">🎲 随机分组</text>
-    <text class="sub">名字粘进来，抽签分组，谁也别扯皮</text>
+    <text class="sub">预设名单点选出场，混双优先 · 评分接近</text>
   </view>
 
+  <!-- 预设名单 -->
   <view class="card">
-    <textarea class="input" placeholder="每行一个名字，也可用空格/逗号分隔&#10;张三&#10;李四&#10;王五&#10;赵六" value="{{text}}" bindinput="onText" maxlength="500" auto-height />
-    <view class="countrow">
-      <text class="count">已识别 {{count}} 人</text>
-      <view class="stepper">
-        <text class="steplab">分</text>
-        <text class="stepbtn" data-d="-1" bindtap="step">−</text>
-        <text class="stepnum">{{groupCount}}</text>
-        <text class="stepbtn" data-d="1" bindtap="step">＋</text>
-        <text class="steplab">组</text>
+    <view class="cardhead">
+      <text class="cardtitle">预设名单</text>
+      <text class="allbtn" wx:if="{{players.length}}" bindtap="selectAll">全选/全不选</text>
+    </view>
+    <view class="empty" wx:if="{{!players.length}}">还没有球员，在下面添加一次，以后抽签直接点选</view>
+    <view class="chips">
+      <view class="chip {{item.on ? 'on' : ''}} {{item.gender === 'F' ? 'female' : ''}}"
+        wx:for="{{players}}" wx:key="name" data-i="{{index}}"
+        bindtap="togglePlayer" bindlongpress="removePlayer">
+        <text>{{item.gender === 'M' ? '♂' : '♀'}} {{item.name}}</text>
+        <text class="chipscore">{{item.rating}}</text>
       </view>
+    </view>
+    <view class="hint" wx:if="{{players.length}}">点选 = 今天出场 · 长按删除</view>
+
+    <!-- 添加球员 -->
+    <view class="addrow">
+      <input class="nameinput" placeholder="名字" value="{{formName}}" bindinput="onFormName" maxlength="12" />
+      <view class="genderpick">
+        <text class="gbtn {{formGender === 'M' ? 'on' : ''}}" data-g="M" bindtap="onFormGender">♂ 男</text>
+        <text class="gbtn {{formGender === 'F' ? 'on' : ''}}" data-g="F" bindtap="onFormGender">♀ 女</text>
+      </view>
+    </view>
+    <view class="ratingrow">
+      <text class="ratinglab">评分</text>
+      <slider class="ratingslider" min="1" max="10" step="1" value="{{formRating}}"
+        bindchange="onFormRating" activeColor="#007AFF" block-size="22" />
+      <text class="ratingnum">{{formRating}}</text>
+      <text class="addbtn" bindtap="addPlayer">添加</text>
+    </view>
+  </view>
+
+  <view class="countrow">
+    <text class="count">出场 {{selCount}} 人</text>
+    <view class="stepper">
+      <text class="steplab">分</text>
+      <text class="stepbtn" data-d="-1" bindtap="step">−</text>
+      <text class="stepnum">{{groupCount}}</text>
+      <text class="stepbtn" data-d="1" bindtap="step">＋</text>
+      <text class="steplab">组</text>
     </view>
   </view>
 
@@ -27,10 +58,14 @@
       <view class="ghead">
         <view class="dot" style="background: {{item.color}};"></view>
         <text class="gtitle">{{item.title}}</text>
-        <text class="gcount">{{item.members.length}} 人</text>
+        <text class="gmeta">均分 {{item.avg}} · {{item.mix}}</text>
       </view>
       <view class="members">
-        <text class="member" wx:for="{{item.members}}" wx:for-item="m" wx:key="*this">{{m}}</text>
+        <view class="member {{m.gender === 'F' ? 'female' : ''}}" wx:for="{{item.members}}" wx:for-item="m" wx:key="name">
+          <text>{{m.icon}} {{m.name}}</text>
+          <text class="mstars">{{m.stars}}</text>
+          <text class="mscore">{{m.rating}}</text>
+        </view>
       </view>
     </view>
     <view class="copy" bindtap="copyResult">复制结果发群里</view>

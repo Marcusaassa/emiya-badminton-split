@@ -4,27 +4,59 @@
 .sub { font-size: 26rpx; color: rgba(60,60,67,.6); margin-top: 8rpx; }
 
 .card { background: #fff; border-radius: 24rpx; padding: 28rpx; }
-.input { width: 100%; min-height: 220rpx; font-size: 30rpx; line-height: 1.6; }
-.countrow { display: flex; align-items: center; justify-content: space-between; margin-top: 16rpx; }
-.count { font-size: 26rpx; color: rgba(60,60,67,.65); }
+.cardhead { display: flex; align-items: center; justify-content: space-between; }
+.cardtitle { font-size: 30rpx; font-weight: 600; }
+.allbtn { color: #007AFF; font-size: 26rpx; }
+.empty { color: rgba(60,60,67,.55); font-size: 26rpx; padding: 20rpx 0 4rpx; }
+.chips { display: flex; flex-wrap: wrap; margin-top: 18rpx; }
+.chip {
+  display: flex; align-items: center; gap: 10rpx;
+  background: #F2F2F7; color: rgba(60,60,67,.55);
+  border-radius: 999rpx; padding: 14rpx 24rpx; font-size: 29rpx;
+  margin: 0 14rpx 14rpx 0; border: 2rpx solid transparent;
+}
+.chip.on { background: #E3F0FF; color: #0055CC; border-color: #007AFF; }
+.chip.female.on { background: #FFE8F1; color: #C2185B; border-color: #FF2D55; }
+.chipscore {
+  background: rgba(0,0,0,.08); border-radius: 999rpx;
+  padding: 2rpx 14rpx; font-size: 24rpx; font-weight: 700;
+}
+.hint { font-size: 22rpx; color: rgba(60,60,67,.45); margin-top: 2rpx; }
+
+.addrow { display: flex; align-items: center; gap: 18rpx; margin-top: 24rpx; }
+.nameinput {
+  flex: 1; background: #F2F2F7; border-radius: 16rpx;
+  padding: 18rpx 22rpx; font-size: 30rpx;
+}
+.genderpick { display: flex; background: #F2F2F7; border-radius: 16rpx; padding: 6rpx; }
+.gbtn { padding: 12rpx 22rpx; font-size: 27rpx; color: rgba(60,60,67,.65); border-radius: 12rpx; }
+.gbtn.on { background: #fff; color: #000; font-weight: 600; }
+.ratingrow { display: flex; align-items: center; margin-top: 18rpx; }
+.ratinglab { font-size: 28rpx; color: rgba(60,60,67,.7); }
+.ratingslider { flex: 1; margin: 0 10rpx; }
+.ratingnum { font-size: 36rpx; font-weight: 800; color: #007AFF; min-width: 48rpx; text-align: center; }
+.addbtn {
+  background: #007AFF; color: #fff; font-size: 28rpx; font-weight: 600;
+  padding: 14rpx 30rpx; border-radius: 999rpx; margin-left: 14rpx;
+}
+
+.countrow { display: flex; align-items: center; justify-content: space-between; margin-top: 24rpx; padding: 0 6rpx; }
+.count { font-size: 28rpx; color: rgba(60,60,67,.7); }
 .stepper { display: flex; align-items: center; }
 .steplab { font-size: 28rpx; color: rgba(60,60,67,.65); }
 .stepbtn {
   width: 56rpx; height: 56rpx; line-height: 52rpx; text-align: center;
-  background: #F2F2F7; border-radius: 50%; font-size: 36rpx; margin: 0 12rpx;
+  background: #fff; border-radius: 50%; font-size: 36rpx; margin: 0 12rpx;
 }
 .stepnum { font-size: 36rpx; font-weight: 700; min-width: 44rpx; text-align: center; }
 
 .draw {
-  margin-top: 28rpx; padding: 34rpx 0; text-align: center;
+  margin-top: 24rpx; padding: 34rpx 0; text-align: center;
   background: linear-gradient(135deg, #007AFF, #34C759);
   color: #fff; font-size: 38rpx; font-weight: 700; border-radius: 28rpx;
 }
 .draw.rolling { animation: pulse .3s ease-in-out infinite alternate; }
-@keyframes pulse {
-  from { transform: scale(1); }
-  to { transform: scale(1.03); }
-}
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.03); } }
 
 .groups { margin-top: 28rpx; }
 .group {
@@ -32,18 +64,21 @@
   opacity: 0; transform: translateY(36rpx) scale(.97);
   animation: pop .45s cubic-bezier(.22,1.4,.36,1) forwards;
 }
-@keyframes pop {
-  to { opacity: 1; transform: none; }
-}
+@keyframes pop { to { opacity: 1; transform: none; } }
 .ghead { display: flex; align-items: center; }
 .dot { width: 20rpx; height: 20rpx; border-radius: 50%; margin-right: 14rpx; }
 .gtitle { font-size: 32rpx; font-weight: 700; flex: 1; }
-.gcount { font-size: 24rpx; color: rgba(60,60,67,.55); }
+.gmeta { font-size: 24rpx; color: rgba(60,60,67,.55); }
 .members { display: flex; flex-wrap: wrap; margin-top: 18rpx; }
 .member {
-  background: #F2F2F7; border-radius: 999rpx; padding: 12rpx 26rpx;
-  font-size: 30rpx; margin: 0 14rpx 14rpx 0;
+  display: flex; align-items: center; gap: 10rpx;
+  background: #E3F0FF; color: #0055CC;
+  border-radius: 999rpx; padding: 12rpx 24rpx; font-size: 30rpx;
+  margin: 0 14rpx 14rpx 0;
 }
+.member.female { background: #FFE8F1; color: #C2185B; }
+.mstars { color: #FF9500; font-size: 22rpx; }
+.mscore { font-weight: 800; }
 .copy {
   text-align: center; padding: 26rpx 0; background: #fff; border-radius: 24rpx;
   color: #007AFF; font-size: 30rpx; font-weight: 600;

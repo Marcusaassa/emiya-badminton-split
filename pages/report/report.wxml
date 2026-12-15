@@ -1,17 +1,22 @@
 <view class="page" wx:if="{{r}}">
-  <!-- 月份切换 -->
+  <!-- 月度 / 年度 / 历史全部 -->
+  <view class="segbar">
+    <view class="seg {{mode === 'month' ? 'on' : ''}}" data-m="month" bindtap="onMode">月度</view>
+    <view class="seg {{mode === 'year' ? 'on' : ''}}" data-m="year" bindtap="onMode">年度</view>
+    <view class="seg {{mode === 'all' ? 'on' : ''}}" data-m="all" bindtap="onMode">历史全部</view>
+  </view>
   <view class="monthbar">
-    <text class="shift" data-d="-1" bindtap="shift">‹</text>
+    <text class="shift {{mode === 'all' ? 'off' : ''}}" data-d="-1" bindtap="shift">‹</text>
     <view class="monthmid">
-      <text class="month">{{ym}}</text>
-      <text class="monthsub">羽毛球月报 🏸</text>
+      <text class="month">{{title}}</text>
+      <text class="monthsub">羽毛球报表统计 🏸</text>
     </view>
-    <text class="shift" data-d="1" bindtap="shift">›</text>
+    <text class="shift {{mode === 'all' ? 'off' : ''}}" data-d="1" bindtap="shift">›</text>
   </view>
 
   <!-- 总支出大数字 -->
   <view class="hero {{animated ? 'in' : ''}}">
-    <text class="herolabel">本月总支出</text>
+    <text class="herolabel">总支出</text>
     <text class="heroamt">{{totalShown}}</text>
     <text class="herosub">{{r.count}} 场 · 每人次 {{r.perCapitaText}}</text>
   </view>
@@ -64,7 +69,7 @@
 
   <!-- 近6月趋势柱状图 -->
   <view class="card">
-    <view class="cardtitle">近 6 个月</view>
+    <view class="cardtitle">{{trendTitle}}</view>
     <view class="trend">
       <view class="tcol" wx:for="{{trend}}" wx:key="ym">
         <text class="tval" wx:if="{{item.total}}">{{item.totalText}}</text>
@@ -85,7 +90,7 @@
   </view>
 
   <view class="actions">
-    <view class="btn primary" bindtap="copyReport">复制月报</view>
+    <view class="btn primary" bindtap="copyReport">复制报表</view>
     <view class="btn" bindtap="exportCsv">导出 CSV</view>
   </view>
 </view>

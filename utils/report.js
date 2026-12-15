@@ -28,11 +28,10 @@ function money(c) {
   return '¥' + ((Number(c) || 0) / 100).toFixed(2)
 }
 
-/** 某月汇总 */
-function monthlyReport(bills, ym) {
-  const list = (bills || []).filter(b => ymOf(b.time) === ym)
+/** 通用汇总 */
+function aggregate(list, label) {
   const r = {
-    ym,
+    ym: label,
     count: list.length,
     total: 0, court: 0, ball: 0, water: 0,
     people: 0, balls: 0, hours: 0,
@@ -58,6 +57,50 @@ function monthlyReport(bills, ym) {
   r.waterText = money(r.water)
   r.perCapitaText = money(r.perCapita)
   return r
+}
+
+/** 某月汇总 */
+function monthlyReport(bills, ym) {
+  return aggregate((bills || []).filter(b => ymOf(b.time) === ym), ym)
+}
+
+/** 某年汇总 */
+function yearlyReport(bills, year) {
+  return aggregate((bills || []).filter(b => String(b.time || '').slice(0, 4) === String(year)), String(year))
+}
+
+/** 历史全部汇总 */
+function allReport(bills) {
+  return aggregate(bills || [], '全部')
+}
+
+/** 某年 12 个月趋势 */
+function yearTrend(bills, year) {
+  const out = []
+  for (let m = 1; m <= 12; m += 1) {
+    const ym = year + '-' + pad(m)
+    const r = monthlyReport(bills, ym)
+    out.push({ ym, label: m + '月', total: r.total, count: r.count, totalText: r.totalText })
+  }
+  const max = Math.max.apply(null, out.map(x => x.total).concat([1]))
+  out.forEach(x => { x.pct = Math.round((x.total / max) * 100) })
+  return out
+}
+
+/** 按年趋势（历史全部） */
+function allTrend(bills) {
+  const years = {}
+  ;(bills || []).forEach(b => {
+    const y = String(b.time || '').slice(0, 4)
+    if (/^\d{4}$/.test(y)) years[y] = true
+  })
+  const out = Object.keys(years).sort().map(y => {
+    const r = yearlyReport(bills, y)
+    return { ym: y, label: y, total: r.total, count: r.count, totalText: r.totalText }
+  })
+  const max = Math.max.apply(null, out.map(x => x.total).concat([1]))
+  out.forEach(x => { x.pct = Math.round((x.total / max) * 100) })
+  return out
 }
 
 /** 近 months 个月趋势（含当月），带柱状图百分比 */
@@ -103,7 +146,7 @@ function toCSV(bills) {
 /** 可复制发群的报表文本 */
 function reportText(r) {
   const lines = [
-    '🏸 ' + r.ym + ' 羽毛球月报',
+    '🏸 ' + r.ym + ' 羽毛球报表',
     '共 ' + r.count + ' 场 · 总支出 ' + r.totalText + ' · 每人次 ' + r.perCapitaText,
     '场地 ' + r.courtText + ' · 球 ' + r.ballText + '（' + r.balls + ' 个）· 水 ' + r.waterText,
     '累计 ' + r.people + ' 人次 · 场均 ' + r.avgPeople + ' 人 · 打了 ' + r.hours + ' 小时'
@@ -112,4 +155,4 @@ function reportText(r) {
   return lines.join('\n')
 }
 
-module.exports = { ymOf, currentYm, shiftYm, monthlyReport, trend, toCSV, reportText }
+module.exports = { ymOf, currentYm, shiftYm, aggregate, monthlyReport, yearlyReport, allReport, trend, yearTrend, allTrend, toCSV, reportText }

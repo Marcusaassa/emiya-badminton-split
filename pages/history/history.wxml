@@ -47,12 +47,12 @@
     {{sum.count}} 场 · 每人次 {{sum.perCapitaText}} · 用球 {{sum.ballCountText}} 个
   </view>
 
-  <!-- 月度报表入口：点进去看可视化看板 -->
+  <!-- 报表统计入口：点进去看可视化看板 -->
   <view class="group reportentry" bindtap="openReport">
     <view class="grow">
       <text class="reicon">📊</text>
       <view class="retext">
-        <text class="retitle">月度报表</text>
+        <text class="retitle">报表统计</text>
         <text class="resub">{{reportYm}} · {{report.count}} 场 · {{report.totalText}}</text>
       </view>
       <text class="rearrow">›</text>

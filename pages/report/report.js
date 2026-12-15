@@ -4,7 +4,11 @@ const report = require('../../utils/report.js')
 
 Page({
   data: {
+    mode: 'month',
     ym: '',
+    year: 0,
+    title: '',
+    trendTitle: '近 6 个月',
     r: null,
     trend: [],
     animated: false,
@@ -14,7 +18,14 @@ Page({
   },
 
   onLoad() {
-    this.setData({ ym: report.currentYm() })
+    this.setData({ ym: report.currentYm(), year: new Date().getFullYear() })
+    this.refresh()
+  },
+
+  onMode(e) {
+    const mode = e.currentTarget.dataset.m
+    if (mode === this.data.mode) return
+    this.setData({ mode })
     this.refresh()
   },
 
@@ -30,8 +41,27 @@ Page({
   refresh() {
     const ym = this.data.ym || report.currentYm()
     const list = this.bills()
-    const r = report.monthlyReport(list, ym)
-    const trend = report.trend(list, 6, ym)
+    const mode = this.data.mode
+    let r
+    let trend
+    let title
+    let trendTitle
+    if (mode === 'year') {
+      r = report.yearlyReport(list, this.data.year)
+      trend = report.yearTrend(list, this.data.year)
+      title = this.data.year + ' 年度报表'
+      trendTitle = this.data.year + ' 年每月'
+    } else if (mode === 'all') {
+      r = report.allReport(list)
+      trend = report.allTrend(list)
+      title = '历史全部'
+      trendTitle = '按年'
+    } else {
+      r = report.monthlyReport(list, ym)
+      trend = report.trend(list, 6, ym)
+      title = ym + ' 月度报表'
+      trendTitle = '近 6 个月'
+    }
 
     /* 费用占比环形图（conic-gradient） */
     const parts = [
@@ -52,6 +82,8 @@ Page({
       : 'background: #E5E5EA;'
 
     this.setData({
+      title,
+      trendTitle,
       r,
       trend: trend.map(t => Object.assign({}, t, { h: 0 })),
       shares: parts,
@@ -84,15 +116,23 @@ Page({
 
   shift(e) {
     const d = Number(e.currentTarget.dataset.d) || 0
-    const ym = report.shiftYm(this.data.ym, d)
-    if (ym > report.currentYm()) return
-    this.setData({ ym })
+    if (this.data.mode === 'year') {
+      const year = this.data.year + d
+      if (year > new Date().getFullYear()) return
+      this.setData({ year })
+    } else if (this.data.mode === 'month') {
+      const ym = report.shiftYm(this.data.ym, d)
+      if (ym > report.currentYm()) return
+      this.setData({ ym })
+    } else {
+      return
+    }
     this.refresh()
   },
 
   copyReport() {
     if (!this.data.r || !this.data.r.count) {
-      wx.showToast({ title: '这个月还没有账单', icon: 'none' })
+      wx.showToast({ title: '这个范围还没有账单', icon: 'none' })
       return
     }
     wx.setClipboardData({
@@ -102,10 +142,14 @@ Page({
   },
 
   exportCsv() {
-    const ym = this.data.ym
-    const list = this.bills().filter(b => report.ymOf(b.time) === ym)
+    const ym = this.data.mode === 'year' ? String(this.data.year)
+      : this.data.mode === 'all' ? 'all' : this.data.ym
+    const list = this.bills().filter(b =>
+      this.data.mode === 'all' ? true
+        : this.data.mode === 'year' ? String(b.time || '').slice(0, 4) === String(this.data.year)
+        : report.ymOf(b.time) === ym)
     if (!list.length) {
-      wx.showToast({ title: '这个月还没有账单', icon: 'none' })
+      wx.showToast({ title: '这个范围还没有账单', icon: 'none' })
       return
     }
     const csv = report.toCSV(list)

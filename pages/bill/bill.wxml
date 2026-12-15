@@ -1,0 +1,72 @@
+<view class="page" wx:if="{{view}}">
+  <!-- 右上角：人物 + 一句憨话 -->
+  <view class="whoBlock" bindtap="onTapBill">
+    <view class="whoBubble {{billPop ? 'pop' : ''}}">{{billLine}}</view>
+    <image class="whoImg {{billPop ? 'pop' : ''}}" src="/images/mizong-bill.png" mode="widthFix"></image>
+  </view>
+
+
+  <view class="head">
+    <view class="h1">账单明细</view>
+    <view class="sub">{{view.time}} · {{view.people}} 人</view>
+  </view>
+
+  <!-- 费用构成 -->
+  <view class="card">
+    <view class="row" wx:if="{{view.place}}">
+      <image class="ic" src="/images/ic-place.png" mode="aspectFit" />
+      <text class="k">地点</text>
+      <text class="v">{{view.place}}</text>
+    </view>
+    <view class="row">
+      <image class="ic" src="/images/ic-time.png" mode="aspectFit" />
+      <text class="k">打球时长</text>
+      <text class="v">{{view.durationText}}</text>
+    </view>
+    <view class="row">
+      <image class="ic" src="/images/ic-court.png" mode="aspectFit" />
+      <text class="k">场地费</text>
+      <text class="v">{{view.courtText}}</text>
+    </view>
+    <view class="row">
+      <image class="ic" src="/images/ic-ball.png" mode="aspectFit" />
+      <text class="k">羽毛球</text>
+      <text class="v">{{view.ballText}}</text>
+    </view>
+    <view class="row">
+      <image class="ic" src="/images/ic-water.png" mode="aspectFit" />
+      <text class="k">水费</text>
+      <text class="v">{{view.waterText}}</text>
+    </view>
+  </view>
+
+  <!-- 每人应付（主视觉） -->
+  <view class="hero">
+    <view class="herohead">每 人 应 付</view>
+    <view class="hetro-group" wx:for="{{view.groups}}" wx:key="label">
+      <view class="heroamt">{{item.perHeadText}}</view>
+      <view class="herometa">{{item.label}} · {{item.count}} 人</view>
+      <view class="herodet">
+        场地 {{item.courtText}} · 球 {{item.ballText}} · 水 {{item.waterText}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 合计 -->
+  <view class="card totalbox">
+    <text class="tk">合计</text>
+    <text class="tv">{{view.totalText}}</text>
+  </view>
+
+  <view class="acts">
+    <view class="act primary" bindtap="copyDetail">复制明细</view>
+  </view>
+
+  <view class="delrow" bindtap="removeBill">删除这单</view>
+
+  <view class="foot">数据只存在本机，不上传</view>
+</view>
+
+<view class="page" wx:else>
+  <view class="empty">这张账单找不到了</view>
+</view>

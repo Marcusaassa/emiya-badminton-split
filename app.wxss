@@ -1,0 +1,223 @@
+/* ============================================================
+   Emiya 记账 · 设计规范（按 Apple HIG 校准 2026-12-12）
+
+   文字色（全部实测对比度，白底 / #F2F2F7）
+     label          #000000                 21.00:1 / 18.82:1
+     label-2        rgba(60,60,67,0.73)      4.85:1 /  4.60:1
+     placeholder    rgba(60,60,67,0.76)      5.30:1 /  4.96:1
+     accent-text    #0062CE                  5.77:1 /  5.26:1
+     destructive    #D70015                  5.38:1 /  4.91:1
+     warning        #8A5200                  6.39:1 /  5.82:1
+
+   填充色（白字，均 >= 4.5:1）
+     主按钮         #0071EC                  4.59:1
+     渐变起         #0071EC -> #005FC7
+     渐变个人卡     #0071EC -> #0A5BD0 -> #4B39C9
+
+   字号（iOS 字号 ×2 = rpx，最小 11pt = 22rpx）
+     11pt 22rpx Caption 2   12pt 24rpx Caption 1   13pt 26rpx Footnote
+     15pt 30rpx Subhead     16pt 32rpx Callout     17pt 34rpx Body
+     20pt 40rpx Title 3     22pt 44rpx Title 2     28pt 56rpx Title 1
+
+   触控区：iOS 最小 44×44pt = 88×88rpx
+   分隔线：rgba(60,60,67,0.29)，scaleY(0.6) 压成 1 物理像素
+   ============================================================ */
+
+page {
+  background: #F2F2F7;
+  color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 32rpx;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- 通用 ---------- */
+.page {
+  padding-bottom: calc(60rpx + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.head {
+  padding: 38rpx 32rpx 6rpx;
+}
+.h1 {
+  font-size: 56rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+  line-height: 1.2;
+}
+.h1 .heart {
+  color: #D70015;
+  margin-left: 8rpx;
+  font-weight: 400;
+}
+.sub {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+
+.sheader {
+  padding: 0 36rpx 12rpx;
+  margin-top: 42rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: rgba(60, 60, 67, 0.73);
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  margin: 24rpx 32rpx 0;
+  overflow: hidden;
+  box-shadow: 0 1rpx 2rpx rgba(16, 24, 40, 0.04), 0 10rpx 26rpx -14rpx rgba(16, 24, 40, 0.10);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 96rpx;
+  padding: 0 32rpx;
+  position: relative;
+  gap: 20rpx;
+}
+.row + .row::before {
+  content: "";
+  position: absolute;
+  left: 32rpx;
+  right: 0;
+  top: 0;
+  height: 1rpx;
+  background: rgba(60, 60, 67, 0.29);
+  transform: scaleY(0.6);
+}
+.row.tap:active {
+  background: #F2F2F7;
+}
+
+.k {
+  font-size: 32rpx;
+  color: #000000;
+  flex: none;
+}
+.k.gray {
+  color: rgba(60, 60, 67, 0.73);
+  font-size: 30rpx;
+}
+.v {
+  font-size: 32rpx;
+  color: rgba(60, 60, 67, 0.73);
+  text-align: right;
+  flex: 1;
+  min-width: 0;
+}
+.v.dark {
+  color: #000000;
+}
+
+input {
+  font-family: inherit;
+  font-size: 32rpx;
+  color: #000000;
+  border: 0;
+  background: transparent;
+  outline: none;
+  text-align: right;
+  width: 100%;
+}
+input::placeholder {
+  color: rgba(60, 60, 67, 0.76);
+}
+
+.btn {
+  margin: 32rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+  padding: 30rpx 0;
+  border-radius: 24rpx;
+  background: #0071EC;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 20rpx -10rpx rgba(0, 122, 255, 0.55);
+}
+.btn:active {
+  opacity: 0.75;
+}
+.btn.ghost {
+  background: #FFFFFF;
+  color: #0062CE;
+  box-shadow: 0 1rpx 2rpx rgba(16, 24, 40, 0.04), 0 8rpx 20rpx -14rpx rgba(16, 24, 40, 0.10);
+}
+.btn.danger {
+  background: #FFFFFF;
+  color: #D70015;
+  box-shadow: 0 1rpx 2rpx rgba(16, 24, 40, 0.04), 0 8rpx 20rpx -14rpx rgba(16, 24, 40, 0.10);
+}
+.btn.disabled {
+  background: #C7C7CC;
+}
+
+/* 头像 */
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  flex: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.avatar.sm {
+  width: 56rpx;
+  height: 56rpx;
+  font-size: 24rpx;
+}
+.avatar image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 性别小标 */
+.gender {
+  font-size: 22rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  margin-left: 10rpx;
+}
+.gender.male {
+  color: #0062CE;
+  background: rgba(0, 122, 255, 0.1);
+}
+.gender.female {
+  color: #D70015;
+  background: rgba(255, 45, 85, 0.1);
+}
+
+.empty {
+  padding: 100rpx 60rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+.empty .et {
+  font-size: 34rpx;
+  color: #3C3C43;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.foot {
+  margin-top: 32rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: rgba(60, 60, 67, 0.73);
+}

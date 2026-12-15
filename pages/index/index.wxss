@@ -1,0 +1,659 @@
+.page {
+  position: relative;
+  padding-bottom: 220rpx;
+}
+
+/* 标题 */
+.head {
+  padding: 40rpx 32rpx 8rpx;
+}
+.h1 {
+  font-size: 60rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+}
+.heart {
+  color: #D70015;
+  margin-left: 6rpx;
+  font-weight: 400;
+}
+.sub {
+  margin-top: 10rpx;
+  font-size: 28rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+
+/* 卡片 */
+.card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin: 24rpx 32rpx 0;
+  overflow: hidden;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 104rpx;
+  padding: 0 32rpx;
+  position: relative;
+  gap: 16rpx;
+}
+.row + .row::before {
+  content: "";
+  position: absolute;
+  left: 32rpx;
+  right: 0;
+  top: 0;
+  height: 1rpx;
+  background: rgba(60, 60, 67, 0.29);
+  transform: scaleY(0.6);
+}
+
+.k {
+  font-size: 34rpx;
+  letter-spacing: -0.4rpx;
+  flex: none;
+}
+.kcol {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 「有只打 [1 ▾] 小时的同学」——句子里那个数字本身就能点 */
+.klab {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+.hchip {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  height: 52rpx;
+  padding: 0 14rpx;
+  background: rgba(0, 122, 255, 0.12);
+  border-radius: 12rpx;
+}
+.hchip:active {
+  opacity: 0.6;
+}
+.hnum {
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 1;
+  color: #0062CE;
+}
+.hchev {
+  font-size: 22rpx;
+  line-height: 1;
+  color: #0062CE;
+  opacity: 0.7;
+}
+.knote {
+  font-size: 24rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+
+.val {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex: none;
+}
+.u {
+  font-size: 30rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+
+.n {
+  width: 110rpx;
+  height: 88rpx;
+  font-size: 36rpx;
+  text-align: right;
+  color: #000000;
+  letter-spacing: -0.4rpx;
+}
+
+/* 时长：− [2 小时 ▾] + */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  flex: none;
+}
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  font-size: 38rpx;
+  font-weight: 500;
+  color: #0062CE;
+  background: rgba(0, 122, 255, 0.10);
+  border-radius: 50%;
+}
+.step:active {
+  opacity: 0.6;
+}
+.step.off {
+  color: rgba(60, 60, 67, 0.76);
+  background: rgba(120, 120, 128, 0.08);
+}
+.pick {
+  flex: none;
+}
+.pickv {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4rpx;
+  min-width: 148rpx;
+}
+.pickn {
+  font-size: 40rpx;
+  font-weight: 600;
+  letter-spacing: -0.6rpx;
+}
+.picku {
+  font-size: 26rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+.down {
+  font-size: 22rpx;
+  color: rgba(60, 60, 67, 0.76);
+  margin-left: 2rpx;
+}
+
+/* ===== 羽毛球算式区：数量 × 单价 = 球费 ===== */
+.eqwrap {
+  padding: 4rpx 20rpx 20rpx;
+}
+.eqpanel {
+  padding: 20rpx 20rpx 24rpx;
+  background: #F5F7FB;
+  border-radius: 20rpx;
+}
+.eqhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 6rpx 16rpx;
+}
+.eqtitle {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #3C3C43;
+  letter-spacing: -0.2rpx;
+}
+.eqtag {
+  font-size: 22rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+
+.eq {
+  display: flex;
+  align-items: stretch;
+}
+.eqbox {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 116rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 2rpx solid #E4E8EF;
+  border-radius: 18rpx;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.eqbox.on {
+  border-color: #0062CE;
+  box-shadow: 0 0 0 4rpx rgba(0, 122, 255, 0.12);
+}
+.eqn {
+  width: 100%;
+  height: 56rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+  text-align: center;
+  color: #000000;
+  letter-spacing: -0.8rpx;
+}
+.equ {
+  font-size: 22rpx;
+  line-height: 1.2;
+  color: rgba(60, 60, 67, 0.73);
+}
+.eqop {
+  flex: none;
+  width: 40rpx;
+  align-self: center;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: rgba(60, 60, 67, 0.73);
+}
+.eqres {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 116rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 122, 255, 0.08);
+  border-radius: 18rpx;
+}
+.eqval {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0062CE;
+  letter-spacing: -0.6rpx;
+}
+.eqres .equ {
+  color: rgba(0, 122, 255, 0.65);
+}
+
+/* ===== 只打几小时：1–9 九宫格按钮 ===== */
+.row.col {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 14rpx;
+  padding-top: 20rpx;
+  padding-bottom: 20rpx;
+}
+.rowtop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.kmini {
+  font-size: 24rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+.hours {
+  display: flex;
+  gap: 8rpx;
+}
+.hb {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #0062CE;
+  background: rgba(0, 122, 255, 0.08);
+  border-radius: 14rpx;
+}
+.hb.on {
+  color: #FFFFFF;
+  background: #007AFF;
+}
+.hb.off {
+  color: rgba(60, 60, 67, 0.76);
+  font-weight: 400;
+  background: #F2F2F7;
+}
+.hb:active {
+  opacity: 0.7;
+}
+
+/* 提示 */
+.hint {
+  margin: 16rpx 32rpx 0;
+  font-size: 26rpx;
+  color: rgba(60, 60, 67, 0.73);
+  line-height: 1.45;
+}
+
+/* 结果 */
+.sheader {
+  padding: 0 32rpx 12rpx;
+  margin-top: 44rpx;
+  font-size: 26rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+
+.resrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 32rpx;
+  gap: 20rpx;
+  position: relative;
+}
+.resrow + .resrow::before {
+  content: "";
+  position: absolute;
+  left: 32rpx;
+  right: 0;
+  top: 0;
+  height: 1rpx;
+  background: rgba(60, 60, 67, 0.29);
+  transform: scaleY(0.6);
+}
+.rleft {
+  flex: 1;
+  min-width: 0;
+}
+.rlab {
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: -0.4rpx;
+}
+.rcnt {
+  font-size: 28rpx;
+  font-weight: 400;
+  color: rgba(60, 60, 67, 0.73);
+  margin-left: 12rpx;
+}
+.rdet {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+.ramt {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #0062CE;
+  letter-spacing: -0.8rpx;
+  flex: none;
+}
+
+.empty {
+  padding: 44rpx 32rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+
+.row.total {
+  border-top: 1rpx solid rgba(60, 60, 67, 0.29);
+}
+.row.total::before {
+  display: none;
+}
+.tv {
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: -0.6rpx;
+}
+
+/* 底部操作 */
+.resetrow {
+  text-align: center;
+  padding: 36rpx 0 8rpx;
+  font-size: 30rpx;
+  color: #0062CE;
+}
+.foot {
+  text-align: center;
+  font-size: 24rpx;
+  color: rgba(60, 60, 67, 0.73);
+  padding: 12rpx 0 20rpx;
+}
+
+/* 固定底栏 */
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  background: rgba(249, 249, 249, 0.96);
+  border-top: 1rpx solid rgba(60, 60, 67, 0.29);
+  /* tabBar 已经吃掉底部安全区，这里不再加 env() */
+  padding: 18rpx 32rpx;
+}
+.barin {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.lbl {
+  font-size: 24rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+.amt {
+  font-size: 48rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+}
+.cta {
+  flex: none;
+  background: #007AFF;
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: 600;
+  padding: 26rpx 46rpx;
+  border-radius: 22rpx;
+  letter-spacing: -0.4rpx;
+}
+.cta:active {
+  opacity: 0.75;
+}
+
+/* 底部小按钮 */
+.mini {
+  flex: none;
+  color: #0062CE;
+  background: rgba(0, 122, 255, 0.10);
+  font-size: 32rpx;
+  font-weight: 500;
+  padding: 24rpx 34rpx;
+  border-radius: 22rpx;
+  letter-spacing: -0.4rpx;
+}
+.mini:active {
+  opacity: 0.7;
+}
+
+/* 地点输入 */
+.place {
+  width: 420rpx;
+  height: 88rpx;
+  font-size: 32rpx;
+  text-align: right;
+  color: #000000;
+}
+
+
+/* ================= 场地费：主视觉卡片 ================= */
+.eqpanel.court {
+  padding: 22rpx 20rpx 24rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(180deg, #F7F9FC 0%, #F2F5FA 100%);
+}
+
+.courtstepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rpx 10rpx 20rpx;
+}
+.cbtn {
+  width: 78rpx;
+  height: 78rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2rpx solid #E3E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42rpx;
+  font-weight: 300;
+  color: #0062CE;
+  line-height: 1;
+  box-shadow: 0 2rpx 8rpx rgba(16, 24, 40, 0.06);
+}
+.cbtn:active {
+  background: #EAF3FA;
+  transform: scale(0.96);
+}
+.cbtn.off {
+  color: #D6DAE1;
+  border-color: #EEF1F6;
+  box-shadow: none;
+}
+.cnum {
+  display: flex;
+  align-items: baseline;
+  gap: 10rpx;
+}
+.cval {
+  font-size: 86rpx;
+  font-weight: 700;
+  letter-spacing: -3rpx;
+  line-height: 1;
+  color: #0A0A0A;
+}
+.cunit {
+  font-size: 24rpx;
+  color: #6E7681;
+}
+
+/* 小时 × 单价 = 合计 */
+.courtrow {
+  display: flex;
+  align-items: stretch;
+  gap: 10rpx;
+}
+.cbox {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 116rpx;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E3E8F0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.cbox.on {
+  border-color: #0062CE;
+  box-shadow: 0 0 0 4rpx rgba(0, 122, 255, 0.12);
+}
+.cn {
+  width: 100%;
+  height: 56rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+  text-align: center;
+  color: #0A0A0A;
+  letter-spacing: -1rpx;
+}
+.clab {
+  font-size: 22rpx;
+  color: rgba(60, 60, 67, 0.73);
+  line-height: 1.2;
+}
+.csep {
+  flex: none;
+  width: 30rpx;
+  align-self: center;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #C0C6CF;
+}
+.csum {
+  flex: 1.15 1 0;
+  min-width: 0;
+  height: 116rpx;
+  border-radius: 18rpx;
+  background: #EDF4FF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.csumval {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0062CE;
+  letter-spacing: -1rpx;
+}
+
+/* 首页右上角的咪总玩偶 */
+.dollwrap {
+  position: absolute;
+  right: 26rpx;
+  top: 76rpx;
+  width: 126rpx;
+  z-index: 5;
+}
+.doll {
+  width: 126rpx;
+  display: block;
+  transform-origin: 50% 92%;
+  /* 一直在磕头：俯身 → 贴地 → 回弹 → 抬头，循环 */
+  animation: dollKowtow 2.6s ease-in-out infinite;
+}
+@keyframes dollKowtow {
+  0%   { transform: rotate(-4deg) translateY(0) scaleY(1); }
+  8%   { transform: rotate(-2deg) translateY(-8rpx) scaleY(1.04); }
+  38%  { transform: rotate(-32deg) translateY(8rpx) scaleY(0.90); }
+  46%  { transform: rotate(-33deg) translateY(10rpx) scaleY(0.88); }
+  56%  { transform: rotate(-30deg) translateY(7rpx) scaleY(0.91); }
+  78%  { transform: rotate(-12deg) translateY(0) scaleY(1.01); }
+  100% { transform: rotate(-4deg) translateY(0) scaleY(1); }
+}
+.doll.pop {
+  animation: dollPop 0.6s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+@keyframes dollPop {
+  0% { transform: scale(1) rotate(-4deg); }
+  35% { transform: scale(1.16) rotate(4deg); }
+  65% { transform: scale(0.94) rotate(-7deg); }
+  100% { transform: scale(1) rotate(-4deg); }
+}
+.dollBubble {
+  position: absolute;
+  right: 132rpx;
+  top: 4rpx;
+  max-width: 340rpx;
+  background: #FFFFFF;
+  color: #1F2430;
+  font-size: 24rpx;
+  line-height: 1.4;
+  padding: 12rpx 20rpx;
+  border-radius: 16rpx;
+  white-space: nowrap;
+  box-shadow: 0 6rpx 20rpx rgba(16, 24, 40, 0.14);
+  animation: bubbleIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.dollBubble::after {
+  content: '';
+  position: absolute;
+  right: -8rpx;
+  top: 26rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background: #FFFFFF;
+  transform: rotate(45deg);
+  border-radius: 3rpx;
+}
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translateX(10rpx) scale(0.9); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}

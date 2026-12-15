@@ -1,0 +1,16 @@
+module.exports = {
+  envId: 'ripe-stoat-d6gj3zuja5877214c',
+  publicKey: 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjgwZTY5NzVjLWNlYjYtNGZmYy1iNmUwLTM3NWYyOWExY2Y4MSJ9.eyJpc3MiOiJodHRwczovL3JpcGUtc3RvYXQtZDZnajN6dWphNTg3NzIxNGMuYXAtc2hhbmdoYWkudGNiLWFwaS50ZW5jZW50Y2xvdWRhcGkuY29tIiwic3ViIjoiYW5vbiIsImF1ZCI6InJpcGUtc3RvYXQtZDZnajN6dWphNTg3NzIxNGMiLCJleHAiOjQwOTkzNjgyODgsImlhdCI6MTc5NTY4NTA4OCwibm9uY2UiOiI0elh5Q3ZDYVRIbWNrMTJWekJvMEt3IiwiYXRfaGFzaCI6IjR6WHlDdkNhVEhtY2sxMlZ6Qm8wS3ciLCJuYW1lIjoiQW5vbnltb3VzIiwic2NvcGUiOiJhbm9ueW1vdXMiLCJwcm9qZWN0X2lkIjoicmlwZS1zdG9hdC1kNmdqM3p1amE1ODc3MjE0YyIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXBlIjoiY2xpZW50X3VzZXIiLCJpc19zeXN0ZW1fYWRtaW4iOmZhbHNlfQ.DQPY7pSZn5jRD4EDuGDE4sGYGSEZbJ367snRblimlold3bSkAYWXc76JLL4bV9TyWdTWOig-5xjiR0_EJahez1ep3NpcD9pwvvWg10PUSmauhyHnF1y3673gpg0GrEYZ09XdTNbxfYs0kBfS3y9k-tcuALsDpR3MzEuozs1Iv57fbTqQ0cWejvp8ul6jpMEdh9rtznYA03HJ3qIoxLeqR2eey4ddSbhzZuiGnLTIodKh35qn3UVQ5-vjhvjg-yez6WpfG6Az-lD9hRIVoaw0SnoEP1IG4Q-oeNiu5QvHbDRWGXRmIirRt7hNgPakLgHhQdE84-ntsCZVAAuwqcxu1g',
+  table: 'bills',
+  timeout: 6000,
+
+  /**
+   * 云开发到期日，格式 YYYY-MM-DD
+   * 控制台「环境套餐 → 套餐用量」能看到准确日期，改这里就行
+   * 剩余 <= 30 天时，账单页会弹出提醒
+   */
+  expireAt: '2027-05-26',
+
+  /* 提前多少天开始提醒 */
+  remindDays: 30
+}

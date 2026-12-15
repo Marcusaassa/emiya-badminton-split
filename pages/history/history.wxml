@@ -1,0 +1,177 @@
+<view class="page">
+
+  <view class="navrow">
+    <text class="navtitle">历史账单</text>
+    <view class="teampick" bindtap="pickTeam">{{curTeamName}} ▾</view>
+  </view>
+
+  <view class="segbar">
+    <view class="seg {{mode === 'month' ? 'on' : ''}}" data-m="month" bindtap="onMode">本月</view>
+    <view class="seg {{mode === 'year' ? 'on' : ''}}" data-m="year" bindtap="onMode">今年</view>
+  </view>
+
+  <!-- 总支出 -->
+  <view class="group">
+    <view class="grow total">
+      <text class="glabel">总支出</text>
+      <text class="gbig">{{sum.totalText}}</text>
+    </view>
+  </view>
+
+  <!-- 分类 -->
+  <view class="group">
+    <view class="grow">
+      <view class="gleft">
+        <image class="gicon" src="/images/ic-court.png" mode="aspectFit" />
+        <text class="glabel">场地费</text>
+      </view>
+      <text class="gval">{{sum.courtText}}</text>
+    </view>
+    <view class="grow">
+      <view class="gleft">
+        <image class="gicon" src="/images/ic-ball.png" mode="aspectFit" />
+        <text class="glabel">羽毛球</text>
+      </view>
+      <text class="gval">{{sum.ballFeeText}}</text>
+    </view>
+    <view class="grow">
+      <view class="gleft">
+        <image class="gicon" src="/images/ic-water.png" mode="aspectFit" />
+        <text class="glabel">水费</text>
+      </view>
+      <text class="gval">{{sum.waterText}}</text>
+    </view>
+  </view>
+
+  <view class="gfooter">
+    {{sum.count}} 场 · 每人次 {{sum.perCapitaText}} · 用球 {{sum.ballCountText}} 个
+  </view>
+
+  <view class="quip" wx:if="{{quip}}" bindtap="onQuip">
+    <text class="qtext">🏸 {{quip}}</text>
+  </view>
+
+  <!-- 云开发到期提醒 -->
+  <view class="expirebar {{expireUrgent ? 'urgent' : ''}}" wx:if="{{expireShow}}" bindtap="tapExpire">
+    <text class="etext">{{expireText}}</text>
+    <text class="eact">怎么续</text>
+  </view>
+
+  <!-- 云同步：正常时不显示 -->
+  <view class="cloudbar {{cloudState}}" wx:if="{{cloudState !== 'ok'}}" bindtap="tapCloud">
+    <text class="ctext">{{cloudOn ? (cloudState === 'fail' ? '⚠️ ' : '⟳ ') : '📱 '}}{{cloudText}}</text>
+    <text class="cact" wx:if="{{cloudOn}}">重试</text>
+  </view>
+
+  <view class="exportbar" wx:if="{{exporting}}">
+    <view class="exleft" bindtap="selectAll">
+      <view class="check {{selCount === bills.length && bills.length > 0 ? 'on' : ''}}"></view>
+      <text>{{selCount === bills.length ? '取消全选' : '全选'}}</text>
+    </view>
+    <text class="exmid">已选 {{selCount}} 单</text>
+    <view class="exbtn" bindtap="doExport">生成</view>
+    <view class="excancel" bindtap="cancelExport">取消</view>
+  </view>
+
+  <view class="empty" wx:if="{{bills.length === 0}}">
+    <view class="etitle">还没有账单</view>
+    <view class="esub">回到主页点「生成账单」，就会存到这里</view>
+  </view>
+
+  <!-- 账单列表（左滑露出删除） -->
+  <view class="group" wx:else>
+    <view class="swipe" wx:for="{{bills}}" wx:key="ts">
+      <view class="swipe-del" wx:if="{{!exporting}}" data-i="{{index}}" catchtap="onSwipeDelete">删除</view>
+      <view class="row {{exporting && item.checked ? 'picked' : ''}}"
+            style="transform: translateX({{item.swipeX}}px)"
+            data-i="{{index}}" bindtap="onTap"
+            bindtouchstart="onTouchStart" bindtouchmove="onTouchMove"
+            bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd">
+        <view class="check {{item.checked ? 'on' : ''}}" wx:if="{{exporting}}" data-i="{{index}}" catchtap="toggleSel"></view>
+
+        <view class="rleft">
+          <view class="rtitle">{{item.dateBig}}<text class="rweek">{{item.weekText}}</text><text class="ptag" wx:if="{{item.personal}}">个人</text></view>
+          <view class="rsub">{{item.head}} · 每人 {{item.perHeadText}}</view>
+        </view>
+
+        <text class="rval">{{item.totalText}}</text>
+        <text class="chevron" wx:if="{{!exporting}}">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="clear" wx:if="{{isAdmin && bills.length > 0}}" bindtap="clearAll">清空全部历史</view>
+
+  <!-- 导入导出 -->
+  <view class="toolbar" wx:if="{{!exporting}}">
+    <view class="tool" bindtap="startExport">导出账单</view>
+    <view class="tool" wx:if="{{isAdmin}}" bindtap="openImport">导入账单</view>
+  </view>
+
+  <view class="readonly" wx:if="{{!isAdmin && bills.length > 0}}">
+    团队账单只有管理员能改；你记的单只存本机
+  </view>
+
+  <!-- 修改日期 -->
+  <view class="mask" wx:if="{{editIndex >= 0}}" bindtap="closeEdit"></view>
+  <view class="sheet" wx:if="{{editIndex >= 0}}">
+    <view class="sheetbar"></view>
+    <view class="sheettitle">修改日期</view>
+    <view class="srow">
+      <text class="sk">日期</text>
+      <picker mode="date" value="{{editDate}}" bindchange="onEditDate">
+        <view class="sv">{{editDate}} ›</view>
+      </picker>
+    </view>
+    <view class="srow">
+      <text class="sk">时间</text>
+      <picker mode="time" value="{{editTime}}" bindchange="onEditTime">
+        <view class="sv">{{editTime}} ›</view>
+      </picker>
+    </view>
+    <view class="btn" bindtap="saveEdit">保存</view>
+    <view class="btn ghost" bindtap="closeEdit">取消</view>
+  </view>
+
+  <!-- 导出结果 -->
+  <view class="mask" wx:if="{{showCode}}" bindtap="closeCode"></view>
+  <view class="sheet" wx:if="{{showCode}}">
+    <view class="sheetbar"></view>
+    <view class="sheettitle">导出好了（已复制）</view>
+
+    <view class="codenote" wx:if="{{codeMode === 'nums'}}">
+      纯数字，可以直接发微信、发短信、念出来。换设备时粘进「导入账单」就能还原。
+    </view>
+    <view class="codenote" wx:else>
+      详细版带地点名称，是一段文字，同样粘进「导入账单」即可。
+    </view>
+
+    <view class="codebox" wx:if="{{codeMode === 'nums'}}">{{codeGrouped}}</view>
+    <view class="codebox" wx:else>{{exportFull}}</view>
+
+    <view class="modeswitch">
+      <view class="mbtn {{codeMode === 'nums' ? 'on' : ''}}" data-mode="nums" bindtap="switchCode">
+        数字码（{{exportCode.length}} 位）
+      </view>
+      <view class="mbtn {{codeMode === 'full' ? 'on' : ''}}" data-mode="full" bindtap="switchCode">
+        详细版（含地点）
+      </view>
+    </view>
+
+    <view class="btn" bindtap="copyCode">复制</view>
+    <view class="btn ghost" bindtap="closeCode">完成</view>
+  </view>
+
+  <!-- 导入 -->
+  <view class="mask" wx:if="{{showImport}}" bindtap="closeImport"></view>
+  <view class="sheet" wx:if="{{showImport}}">
+    <view class="sheetbar"></view>
+    <view class="sheettitle">导入账单</view>
+    <view class="codenote">数字码或文字码都行，自动识别。同一天同一价的会自动跳过。</view>
+    <textarea class="codeinput" value="{{importText}}" bindinput="onImportInput"
+              placeholder="粘贴数字码或导入码…" placeholder-style="color:rgba(60, 60, 67, 0.76)" maxlength="-1" auto-height />
+    <view class="btn ghost" bindtap="pasteFromClip">从剪贴板粘贴</view>
+    <view class="btn" bindtap="doImport">导入</view>
+    <view class="btn ghost" bindtap="closeImport">取消</view>
+  </view>
+</view>

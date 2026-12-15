@@ -1,0 +1,46 @@
+<view class="page">
+
+  <view class="mhead">
+    <text class="mtitle">精彩时刻</text>
+    <text class="mteam">{{teamName}}</text>
+  </view>
+
+  <view class="tip" wx:if="{{tipShow}}">{{tipText}}</view>
+
+  <view class="grid" wx:if="{{list.length}}">
+    <view class="cell" wx:for="{{list}}" wx:key="id"
+          data-i="{{index}}" bindtap="preview" bindlongpress="removeOne">
+      <image class="pic" src="{{item.image}}" mode="aspectFill" lazy-load />
+      <view class="cmask">
+        <text class="ccap" wx:if="{{item.caption}}">{{item.caption}}</text>
+        <text class="cmeta">{{item.takenAt}} · {{item.userNick}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !list.length}}">
+    <view class="el">还没有照片</view>
+    <view class="es">打球时拍的好画面，记在这里</view>
+  </view>
+
+  <view class="fab" wx:if="{{canPost}}" bindtap="openPost">＋</view>
+
+  <!-- 发布面板 -->
+  <view class="mask" wx:if="{{showPost}}" bindtap="closePost"></view>
+  <view class="sheet" wx:if="{{showPost}}">
+    <view class="sheetbar"></view>
+    <view class="sheettitle">记一笔</view>
+
+    <view class="picker" bindtap="choosePic">
+      <image class="pickimg" wx:if="{{picPath}}" src="{{picPath}}" mode="aspectFill" />
+      <view class="picktip" wx:else>点这里选一张照片</view>
+    </view>
+
+    <textarea class="cap" value="{{caption}}" bindinput="onCaption"
+              placeholder="说点什么…（可以不写）" placeholder-style="color:#C7C7CC"
+              maxlength="60" auto-height />
+
+    <view class="btn {{posting ? 'dim' : ''}}" bindtap="submit">{{posting ? '上传中…' : '发布'}}</view>
+    <view class="btn ghost" bindtap="closePost">取消</view>
+  </view>
+</view>

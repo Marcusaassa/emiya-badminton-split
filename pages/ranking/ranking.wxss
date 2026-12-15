@@ -1,0 +1,251 @@
+.segs {
+  display: flex;
+  gap: 12rpx;
+  background: #E9E9EB;
+  border-radius: 16rpx;
+  padding: 6rpx;
+  margin: 0 32rpx 24rpx;
+}
+.seg {
+  flex: 1;
+  text-align: center;
+  font-size: 28rpx;
+  color: #3C3C43;
+  padding: 16rpx 0;
+  border-radius: 12rpx;
+}
+.seg.on {
+  background: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 录入表单 */
+.formcard {
+  padding: 24rpx 20rpx;
+}
+.frow {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.fname {
+  width: 150rpx;
+  height: 76rpx;
+  background: #F5F7FB;
+  border-radius: 14rpx;
+  font-size: 30rpx;
+  text-align: center;
+  padding: 0 10rpx;
+}
+.fname.right {
+  text-align: center;
+}
+.fname.grow {
+  flex: 1;
+  width: auto;
+  text-align: left;
+  padding-left: 24rpx;
+}
+.fscore {
+  width: 96rpx;
+  height: 76rpx;
+  background: #F5F7FB;
+  border-radius: 14rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  text-align: center;
+}
+.fcolon {
+  font-size: 32rpx;
+  color: rgba(60, 60, 67, 0.73);
+  font-weight: 600;
+}
+.fbtn {
+  margin-top: 20rpx;
+  height: 88rpx;
+  border-radius: 18rpx;
+  background: #007AFF;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fbtn:active {
+  opacity: 0.8;
+}
+.fbtn.small {
+  margin-top: 0;
+  width: 130rpx;
+  height: 88rpx;
+  flex: none;
+}
+
+/* 胜场 */
+.winline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  padding: 0 32rpx 24rpx;
+}
+.wchip {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+  background: #FFFFFF;
+  border-radius: 999rpx;
+  padding: 12rpx 26rpx;
+}
+.wname {
+  font-size: 26rpx;
+  color: #3C3C43;
+}
+.wval {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #0062CE;
+}
+
+/* 比赛记录 */
+.mlist {
+  margin: 0 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.mside {
+  flex: 1;
+  font-size: 30rpx;
+  color: #3C3C43;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mside.right {
+  text-align: right;
+}
+.mside.won {
+  font-weight: 700;
+  color: #000000;
+}
+.mscore {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+  padding: 0 24rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: rgba(60, 60, 67, 0.73);
+}
+.wintxt {
+  color: #0062CE;
+  font-weight: 700;
+}
+.msep {
+  color: rgba(60, 60, 67, 0.76);
+  font-size: 26rpx;
+}
+
+/* 鸽子榜 */
+.prow {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F2;
+}
+.prow:last-child {
+  border-bottom: 0;
+}
+.pno {
+  width: 36rpx;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: rgba(60, 60, 67, 0.73);
+}
+.pname {
+  flex: 1;
+  font-size: 30rpx;
+  color: #000000;
+  min-width: 0;
+}
+.pcount {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #3C3C43;
+  margin-right: 4rpx;
+}
+.pbtn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: #F2F3F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #0062CE;
+  line-height: 1;
+}
+.pbtn:active {
+  background: #E4E8EF;
+}
+.pdel {
+  width: 44rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: rgba(60, 60, 67, 0.76);
+}
+
+/* 比赛时间选择 */
+.trow {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 18rpx;
+  padding: 0 6rpx;
+}
+.tlab {
+  font-size: 24rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+.tval {
+  font-size: 26rpx;
+  color: #000000;
+  background: #F5F7FB;
+  border-radius: 10rpx;
+  padding: 10rpx 18rpx;
+}
+.tnow {
+  margin-left: auto;
+  font-size: 24rpx;
+  color: #0062CE;
+  padding: 20rpx 14rpx;
+}
+
+/* 比赛记录：日期在上，比分在下 */
+.mrow {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 22rpx 28rpx;
+}
+.mdate {
+  font-size: 22rpx;
+  color: rgba(60, 60, 67, 0.73);
+}
+.mmain {
+  display: flex;
+  align-items: center;
+}

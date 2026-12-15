@@ -1,0 +1,166 @@
+<view class="page">
+
+  <!-- 未登录 -->
+  <block wx:if="{{!user}}">
+    <view class="qlogin">
+      <view class="qavatar-wrap">
+        <image class="qavatar" src="/images/mizong-doll.png" mode="aspectFit" />
+      </view>
+      <view class="qtitle">Emiya 记账</view>
+      <view class="qsub">和球友一起，记好每一场</view>
+
+      <view class="qtabs">
+        <view class="qtab {{loginTab === 0 ? 'on' : ''}}" data-t="0" bindtap="switchLoginTab">登录</view>
+        <view class="qtab {{loginTab === 1 ? 'on' : ''}}" data-t="1" bindtap="switchLoginTab">注册</view>
+      </view>
+
+      <view class="qfield">
+        <text class="qicon">👤</text>
+        <input class="qinput" value="{{acc}}" bindinput="onAccInput"
+               placeholder="账号" placeholder-style="color:rgba(60, 60, 67, 0.76)" maxlength="20" />
+      </view>
+
+      <view class="qfield">
+        <text class="qicon">🔒</text>
+        <input class="qinput" value="{{pwd}}" bindinput="onPwdInput" password
+               placeholder="密码" placeholder-style="color:rgba(60, 60, 67, 0.76)" maxlength="32" />
+      </view>
+
+      <block wx:if="{{loginTab === 1}}">
+        <view class="qfield">
+          <text class="qicon">🔐</text>
+          <input class="qinput" value="{{pwd2}}" bindinput="onPwd2Input" password
+                 placeholder="再输一次密码" placeholder-style="color:rgba(60, 60, 67, 0.76)" maxlength="32" />
+        </view>
+      </block>
+
+      <view class="qbtn {{busy ? 'dim' : ''}}" wx:if="{{loginTab === 0}}" bindtap="doLogin">
+        {{busy ? '处理中…' : '登 录'}}
+      </view>
+      <view class="qbtn {{busy ? 'dim' : ''}}" wx:else bindtap="doRegister">
+        {{busy ? '处理中…' : '注 册'}}
+      </view>
+
+      <view class="qhelp" wx:if="{{loginTab === 0}}">
+        还没有账号？<text class="qlink" bindtap="goRegister">去注册</text>
+      </view>
+      <view class="qhelp" wx:else>
+        账号 4-20 位，字母开头；密码至少 6 位。注册后昵称默认是账号名
+      </view>
+
+      <view class="qfoot">数据存在腾讯云 · 换设备输账号密码即可找回</view>
+    </view>
+  </block>
+
+  <!-- 已登录 -->
+  <block wx:else>
+    <view class="qhero">
+      <image class="qavatar2" src="/images/mizong-doll.png" mode="aspectFit" bindtap="rename" />
+      <view class="qnick">{{user.nick}}</view>
+      <view class="qid" bindtap="copyCode">账号 {{user.code}} · 点击复制</view>
+
+      <view class="qstats">
+        <view class="qstat">
+          <text class="qsn">{{teams.length}}</text>
+          <text class="qsl">团队</text>
+        </view>
+        <view class="qdiv"></view>
+        <view class="qstat">
+          <text class="qsn">{{adminCount}}</text>
+          <text class="qsl">管理员</text>
+        </view>
+        <view class="qdiv"></view>
+        <view class="qstat" bindtap="rename">
+          <text class="qsn">✎</text>
+          <text class="qsl">改名</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="sechead">
+      <text>我的团队</text>
+      <text class="secnum">{{teams.length}}</text>
+    </view>
+
+    <view class="teamcard" wx:for="{{teams}}" wx:key="code"
+          data-code="{{item.code}}" data-name="{{item.name}}" data-admin="{{item.isAdmin}}" bindtap="tapTeam">
+      <view class="tavatar {{item.tint}}">{{item.initial}}</view>
+      <view class="tinfo">
+        <view class="tname">{{item.name}}</view>
+        <view class="tmeta">{{item.code}} · {{item.memberCount}} 人</view>
+      </view>
+      <text class="trole {{item.isAdmin ? 'adm' : ''}}">{{item.isAdmin ? '管理员' : '成员'}}</text>
+      <text class="chevron">›</text>
+    </view>
+
+    <view class="actions">
+      <view class="acard create" bindtap="openCreate">
+        <text class="aicon">＋</text>
+        <text class="atext">创建团队</text>
+      </view>
+      <view class="acard join" bindtap="openJoin">
+        <text class="aicon">⇢</text>
+        <text class="atext">加入团队</text>
+      </view>
+    </view>
+
+    <view class="menucard">
+      <view class="mrow" bindtap="goMoments">
+        <text class="micon">📸</text>
+        <view class="mleft">
+          <view class="mtitle">精彩时刻</view>
+          <view class="msub">记录打球的美好画面</view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+      <view class="mrow" bindtap="goHistory">
+        <text class="micon">📤</text>
+        <view class="mleft"><view class="mtitle">导出 / 导入数据</view></view>
+        <text class="chevron">›</text>
+      </view>
+      <view class="mrow" bindtap="clearCache">
+        <text class="micon">🧹</text>
+        <view class="mleft"><view class="mtitle">清空本机缓存</view></view>
+        <text class="msub2">云端不清</text>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+
+    <view class="logout" bindtap="logout">退出登录</view>
+  </block>
+
+  <!-- 创建团队 -->
+  <view class="mask" wx:if="{{showCreate}}" bindtap="closeCreate"></view>
+  <view class="sheet" wx:if="{{showCreate}}">
+    <view class="sheetbar"></view>
+    <view class="shead">创建团队</view>
+    <view class="ssub">给你和球友的账本起个名字，建好会生成邀请码</view>
+
+    <view class="bigfield">
+      <input class="biginput" value="{{createName}}" bindinput="onCreateInput"
+             placeholder="比如 周末羽毛球" placeholder-style="color:#C7C7CC" maxlength="16" />
+    </view>
+
+    <view class="btn {{busy ? 'dim' : ''}}" bindtap="doCreateTeam">创建</view>
+    <view class="btn ghost" bindtap="closeCreate">取消</view>
+  </view>
+
+  <!-- 加入团队 -->
+  <view class="mask" wx:if="{{showJoin}}" bindtap="closeJoin"></view>
+  <view class="sheet" wx:if="{{showJoin}}">
+    <view class="sheetbar"></view>
+    <view class="shead">加入团队</view>
+    <view class="ssub">输入球友给你的 6 位邀请码</view>
+
+    <view class="codeinput-wrap">
+      <input class="codeinput" value="{{joinCode}}" bindinput="onJoinInput"
+             placeholder="ABC123" placeholder-style="color:#D8D8DC"
+             maxlength="6" type="text" />
+    </view>
+
+    <view class="btn {{busy ? 'dim' : ''}}" bindtap="doJoinTeam">加入</view>
+    <view class="btn ghost" bindtap="closeJoin">取消</view>
+  </view>
+
+  <view class="tip" wx:if="{{tipShow}}">{{tipText}}</view>
+</view>

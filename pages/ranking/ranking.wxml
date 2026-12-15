@@ -1,0 +1,106 @@
+<view class="page">
+
+  <view class="head">
+    <view class="h1">排行榜</view>
+    <view class="sub">比分和鸽子，随手记一笔</view>
+  </view>
+
+  <view class="segs">
+    <view class="seg {{kind === 'score' ? 'on' : ''}}" data-k="score" bindtap="onKind">比分榜</view>
+    <view class="seg {{kind === 'pigeon' ? 'on' : ''}}" data-k="pigeon" bindtap="onKind">鸽子榜</view>
+  </view>
+
+  <!-- ================= 比分榜 ================= -->
+  <block wx:if="{{kind === 'score'}}">
+
+    <view class="card formcard">
+      <view class="frow">
+        <input class="fname" type="text" value="{{form.a}}" data-k="a" bindinput="onForm"
+               maxlength="8" placeholder="甲方" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+        <input class="fscore" type="number" value="{{form.aScore}}" data-k="aScore" bindinput="onForm"
+               placeholder="21" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+        <text class="fcolon">:</text>
+        <input class="fscore" type="number" value="{{form.bScore}}" data-k="bScore" bindinput="onForm"
+               placeholder="19" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+        <input class="fname right" type="text" value="{{form.b}}" data-k="b" bindinput="onForm"
+               maxlength="8" placeholder="乙方" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+      </view>
+
+      <view class="trow">
+        <text class="tlab">比赛时间</text>
+        <picker mode="date" value="{{playedDate}}" bindchange="onDate">
+          <view class="tval">{{playedDate}}</view>
+        </picker>
+        <picker mode="time" value="{{playedTime}}" bindchange="onTime">
+          <view class="tval">{{playedTime}}</view>
+        </picker>
+        <view class="tnow" bindtap="useNow">现在</view>
+      </view>
+
+      <view class="fbtn" bindtap="saveMatch">记这一场</view>
+    </view>
+
+    <block wx:if="{{wins.length > 0}}">
+      <view class="sheader">胜场</view>
+      <view class="winline">
+        <view class="wchip" wx:for="{{wins}}" wx:key="name">
+          <text class="wname">{{item.name}}</text>
+          <text class="wval">{{item.wins}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="sheader">比赛记录</view>
+    <view class="empty" wx:if="{{matches.length === 0}}">
+      <view class="etitle">还没有比分</view>
+      <view class="esub">上面填两个名字和比分，点「记这一场」</view>
+    </view>
+
+    <view class="mlist" wx:else>
+      <view class="mrow" wx:for="{{matches}}" wx:key="id" data-id="{{item.id}}" bindtap="delMatch">
+        <view class="mdate">{{item.dateText}}</view>
+        <view class="mmain">
+          <view class="mside {{item.win === 'a' ? 'won' : ''}}">{{item.a}}</view>
+          <view class="mscore">
+            <text class="{{item.win === 'a' ? 'wintxt' : ''}}">{{item.aScore}}</text>
+            <text class="msep">:</text>
+            <text class="{{item.win === 'b' ? 'wintxt' : ''}}">{{item.bScore}}</text>
+          </view>
+          <view class="mside right {{item.win === 'b' ? 'won' : ''}}">{{item.b}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="foot" wx:if="{{matches.length > 0}}">{{matches.length}} 场 · 点任意一行可删除</view>
+  </block>
+
+  <!-- ================= 鸽子榜 ================= -->
+  <block wx:else>
+
+    <view class="card formcard">
+      <view class="frow">
+        <input class="fname grow" type="text" value="{{newName}}" bindinput="onNewName"
+               maxlength="8" placeholder="谁放鸽子" placeholder-style="color:rgba(60, 60, 67, 0.76)"
+               confirm-type="done" bindconfirm="addPigeon" />
+        <view class="fbtn small" bindtap="addPigeon">＋1</view>
+      </view>
+    </view>
+
+    <view class="sheader">鸽子榜</view>
+    <view class="empty" wx:if="{{pigeons.length === 0}}">
+      <view class="etitle">暂时没人放过鸽子 🎉</view>
+      <view class="esub">上面填名字点「＋1」，次数会自动累加</view>
+    </view>
+
+    <view class="card" wx:else>
+      <view class="prow" wx:for="{{pigeons}}" wx:key="id">
+        <view class="pno">{{index + 1}}</view>
+        <view class="avatar sm">{{item.initial}}</view>
+        <text class="pname">{{item.name}}</text>
+        <view class="pcount">{{item.count}} 次</view>
+        <view class="pbtn" data-id="{{item.id}}" data-d="-1" catchtap="bump">−</view>
+        <view class="pbtn" data-id="{{item.id}}" data-d="1" catchtap="bump">＋</view>
+        <view class="pdel" data-id="{{item.id}}" catchtap="delPigeon">×</view>
+      </view>
+    </view>
+  </block>
+</view>

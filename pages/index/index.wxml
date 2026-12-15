@@ -1,0 +1,200 @@
+<view class="page">
+
+  <view class="dollwrap" bindtap="onTapDoll">
+    <view class="dollBubble" wx:if="{{dollMsg}}">{{dollMsg}}</view>
+    <image class="doll {{dollPop ? 'pop' : ''}}" src="/images/mizong-doll.png" mode="widthFix"></image>
+  </view>
+
+  <view class="head">
+    <view class="h1">Emiya专属记账平台<text class="heart">❤</text></view>
+    <view class="sub">填好数字，直接出每人付多少</view>
+  </view>
+
+  <!-- 基础信息 -->
+  <view class="card">
+    <view class="row">
+      <text class="k">几个人</text>
+      <view class="val">
+        <input class="n" type="number" value="{{people}}" data-k="people" bindinput="onInput"
+               placeholder="0" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+        <text class="u">人</text>
+      </view>
+    </view>
+
+    <!-- 场地费：片数（1–9 步进）为主，小时和单价为辅 -->
+    <view class="eqwrap">
+      <view class="eqpanel court">
+        <view class="eqhead">
+          <text class="eqtitle">场地费</text>
+          <text class="eqtag">片数 × 小时 × 每小时</text>
+        </view>
+
+        <view class="courtstepper">
+          <view class="cbtn {{courtCount <= 1 ? 'off' : ''}}" data-d="-1" catchtap="onStepCourt">−</view>
+          <view class="cnum">
+            <text class="cval">{{courtCount}}</text>
+            <text class="cunit">片场地</text>
+          </view>
+          <view class="cbtn {{courtCount >= 9 ? 'off' : ''}}" data-d="1" catchtap="onStepCourt">＋</view>
+        </view>
+
+        <view class="courtrow">
+          <view class="cbox {{focusField == 'courtHours' ? 'on' : ''}}">
+            <input class="cn" type="digit" value="{{courtHours}}" data-k="courtHours" data-f="courtHours"
+                   bindinput="onInput" bindfocus="onFocus" bindblur="onBlur"
+                   placeholder="0" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+            <text class="clab">小时</text>
+          </view>
+          <text class="csep">×</text>
+          <view class="cbox {{focusField == 'courtPrice' ? 'on' : ''}}">
+            <input class="cn" type="digit" value="{{courtPrice}}" data-k="courtPrice" data-f="courtPrice"
+                   bindinput="onInput" bindfocus="onFocus" bindblur="onBlur"
+                   placeholder="0" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+            <text class="clab">元/小时</text>
+          </view>
+          <text class="csep">=</text>
+          <view class="csum">
+            <text class="csumval">{{courtSubtotal}}</text>
+            <text class="clab">场地合计</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 羽毛球：数量 × 单价 = 球费，做成一条算式，一眼分得清 -->
+    <view class="eqwrap">
+      <view class="eqpanel">
+        <view class="eqhead">
+          <text class="eqtitle">羽毛球</text>
+          <text class="eqtag">数量 × 单价</text>
+        </view>
+        <view class="eq">
+          <view class="eqbox {{focusField == 'ballCount' ? 'on' : ''}}">
+            <input class="eqn" type="number" value="{{ballCount}}" data-k="ballCount" data-f="ballCount"
+                   bindinput="onInput" bindfocus="onFocus" bindblur="onBlur"
+                   placeholder="0" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+            <text class="equ">个</text>
+          </view>
+          <text class="eqop">×</text>
+          <view class="eqbox {{focusField == 'ballPrice' ? 'on' : ''}}">
+            <input class="eqn" type="digit" value="{{ballPrice}}" data-k="ballPrice" data-f="ballPrice"
+                   bindinput="onInput" bindfocus="onFocus" bindblur="onBlur"
+                   placeholder="0" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+            <text class="equ">元 / 个</text>
+          </view>
+          <text class="eqop">=</text>
+          <view class="eqres">
+            <text class="eqval">{{ballSubtotal}}</text>
+            <text class="equ">球费</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="row">
+      <text class="k">水费</text>
+      <view class="val">
+        <text class="u">¥</text>
+        <input class="n" type="digit" value="{{waterPer}}" data-k="waterPer" bindinput="onInput"
+               placeholder="0" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+        <text class="u">/人</text>
+      </view>
+    </view>
+
+    <view class="row">
+      <text class="k">地点</text>
+      <view class="val">
+        <input class="place" type="text" value="{{place}}" data-k="place" bindinput="onInput"
+               maxlength="20" placeholder="选填，如 体育中心 3 号场" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+      </view>
+    </view>
+  </view>
+
+  <view class="hint" wx:if="{{restored}}">已记住上次填写的内容，改动会自动保存</view>
+
+  <!-- 特殊同学：只打 1–9 小时 -->
+  <view class="card">
+    <view class="row">
+      <view class="kcol">
+        <view class="klab">
+          <text class="k">有只打</text>
+          <view class="hchip" catchtap="onOpenHourPicker">
+            <text class="hnum">{{specialHours}}</text>
+            <text class="hchev">▾</text>
+          </view>
+          <text class="k">小时的同学</text>
+        </view>
+        <text class="knote">场地费按 {{specialHours}}/{{durationNum}} 折算</text>
+      </view>
+      <switch checked="{{hasSpecial}}" color="#007AFF" bindchange="onSwitch" />
+    </view>
+
+    <block wx:if="{{hasSpecial && durationNum > 1}}">
+      <view class="row col">
+        <view class="rowtop">
+          <text class="k">只打几小时</text>
+          <text class="kmini">最多 {{durationNum - 1}} 小时</text>
+        </view>
+        <view class="hours">
+          <view wx:for="{{specialHourOptions}}" wx:key="*this"
+                class="hb {{item == specialHours ? 'on' : ''}} {{item >= durationNum ? 'off' : ''}}"
+                data-h="{{item}}" catchtap="onPickSpecialHours">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="row">
+        <text class="k">这样的同学</text>
+        <view class="val">
+          <input class="n" type="number" value="{{specialCount}}" data-k="specialCount" bindinput="onInput"
+                 placeholder="1" placeholder-style="color:rgba(60, 60, 67, 0.76)" />
+          <text class="u">人</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="row" wx:if="{{hasSpecial && durationNum == 1}}">
+      <view class="kcol">
+        <text class="k">不用分</text>
+        <text class="knote">整场就 1 小时，大家打的时间一样</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="hint" wx:if="{{hintShow}}">{{hint}}</view>
+
+  <!-- 结果 -->
+  <view class="sheader">每人付多少</view>
+  <view class="card">
+    <view class="resrow" wx:for="{{groups}}" wx:key="key">
+      <view class="rleft">
+        <view class="rlab">{{item.label}}<text class="rcnt">{{item.count}} 人</text></view>
+        <view class="rdet">{{item.detail}}</view>
+      </view>
+      <view class="ramt">{{item.perHead}}</view>
+    </view>
+    <view class="empty" wx:if="{{groups.length === 0}}">填上人数，就知道每人该付多少</view>
+
+    <view class="row total">
+      <text class="k">合计</text>
+      <text class="tv">{{grandTotal}}</text>
+    </view>
+  </view>
+
+  <view class="resetrow">
+    <text bindtap="resetAll">清空重来</text>
+  </view>
+
+  <view class="foot">记到「{{teamLabel}}」</view>
+</view>
+
+<!-- 底部：合计 + 复制 + 生成账单 -->
+<view class="bar">
+  <view class="barin">
+    <view class="grow">
+      <view class="lbl">{{durationNum}} 小时 · 合计</view>
+      <view class="amt">{{grandTotal}}</view>
+    </view>
+    <view class="mini" bindtap="copyResult">复制</view>
+    <view class="cta" bindtap="genBill">生成账单</view>
+  </view>
+</view>

@@ -170,7 +170,7 @@ Page({
       candles.forEach(c => {
         hi = Math.max(hi, c.high); lo = Math.min(lo, c.low); vmax = Math.max(vmax, c.vol)
       })
-      const span = Math.max(20, hi - lo)
+      const span = Math.max(10, hi - lo)
       hi += span * 0.08; lo -= span * 0.08
       const y = v => padT + (1 - (v - lo) / (hi - lo)) * chartH
       const step = (W - padL - padR) / candles.length
@@ -186,12 +186,14 @@ Page({
         ctx.fillStyle = 'rgba(60,60,67,.55)'
         ctx.fillText(String(Math.round(v)), W - padR + 5, yy + 3)
       }
-      /* 1500 起始线 */
-      if (1500 > lo && 1500 < hi) {
-        ctx.strokeStyle = 'rgba(212,175,55,.8)'
+      /* 0 分线 */
+      if (0 > lo && 0 < hi) {
+        ctx.strokeStyle = 'rgba(212,175,55,.9)'
         ctx.setLineDash([4, 4])
-        ctx.beginPath(); ctx.moveTo(padL, y(1500)); ctx.lineTo(W - padR, y(1500)); ctx.stroke()
+        ctx.beginPath(); ctx.moveTo(padL, y(0)); ctx.lineTo(W - padR, y(0)); ctx.stroke()
         ctx.setLineDash([])
+        ctx.fillStyle = 'rgba(184,134,11,.9)'
+        ctx.fillText('0', W - padR + 5, y(0) - 4)
       }
 
       /* 蜡烛：涨红跌绿（A股风） */

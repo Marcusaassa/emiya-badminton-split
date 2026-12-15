@@ -65,7 +65,7 @@
         </view>
         <view class="kinfo">
           <text class="kname">{{selPlayer.name}} <text class="ktitle">{{selPlayer.title}}</text></text>
-          <text class="ksub">{{selPlayer.games}}场 {{selPlayer.wins}}胜 · 胜率{{selPlayer.winRate}}% · 最高{{selPlayer.peak}} {{selPlayer.streakText}}</text>
+          <text class="ksub">{{selPlayer.games}}场 {{selPlayer.wins}}胜 · 胜率{{selPlayer.winRate}}% · 得{{selPlayer.scored}}失{{selPlayer.conceded}} {{selPlayer.streakText}}</text>
         </view>
         <view class="kprice">
           <text class="kelo {{selPlayer.deltaCls}}">{{selPlayer.elo}}</text>
@@ -74,13 +74,13 @@
       </view>
       <view class="formdots">
         <text class="fdot {{item === 'W' ? 'w' : item === 'L' ? 'l' : 'd'}}" wx:for="{{selPlayer.form5}}" wx:key="index">{{item}}</text>
-        <text class="klegend">近5场 · 红涨绿跌 · 橙线MA5 · 柱=总分</text>
+        <text class="klegend">近5场 · 积分=累计净胜分 · 红涨绿跌 · 橙线MA5</text>
       </view>
       <canvas type="2d" id="kline" class="kline"></canvas>
     </view>
 
     <!-- 段位榜 -->
-    <view class="sheader" wx:if="{{board.length}}">段位榜 · 点人看K线 · 点头像换头像</view>
+    <view class="sheader" wx:if="{{board.length}}">积分榜（净胜分）· 点人看K线 · 点头像换头像</view>
     <view class="card" wx:if="{{board.length}}">
       <view class="brow {{item.name === selected ? 'sel' : ''}}" wx:for="{{board}}" wx:key="name"
         data-name="{{item.name}}" bindtap="selectPlayer">

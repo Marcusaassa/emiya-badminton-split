@@ -135,12 +135,14 @@ async function main() {
   }
   const { board } = elo.compute(ms)
   assert.strictEqual(board[0].name, '强者')
-  assert.ok(board[0].elo > 1500 && board[1].elo < 1500)
+  assert.strictEqual(board[0].elo, 110)
+  assert.strictEqual(board[1].elo, -110)
   assert.strictEqual(board[0].candles.length, 10)
-  assert.strictEqual(board[0].candles[0].open, 1500)
+  assert.strictEqual(board[0].candles[0].open, 0)
+  assert.strictEqual(board[0].candles[0].close, 11)
   assert.ok(board[0].candles[9].close > board[0].candles[0].close)
   assert.strictEqual(board[0].streak, 10)
-  assert.ok(elo.titleOf(1850).includes('羽神'))
+  assert.ok(elo.titleOf(0, 30).includes('羽神'))
   console.log('Elo K线 ok')
 
   console.log('全部通过')

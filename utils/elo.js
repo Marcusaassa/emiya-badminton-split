@@ -1,30 +1,23 @@
 /**
- * Elo 段位系统 + K线数据
- * 每人初始 1500 分，按时间顺序逐场结算；分差越大、赢得越多，涨分越多。
- * 每场生成一根蜡烛：open=赛前分 close=赛后分 high/low 按净胜分外扩。
+ * 积分系统（无初始分，正常记录）
+ * 积分 = 累计净胜分（总得分 - 总失分），从 0 开始。
+ * 每场生成一根蜡烛：open=赛前积分 close=赛后积分，影线按当场分差外扩。
  */
 
-const START = 1500
-const K = 32
-
-function expected(ra, rb) {
-  return 1 / (1 + Math.pow(10, (rb - ra) / 400))
-}
-
-function titleOf(elo) {
-  if (elo >= 1800) return '👑 羽神'
-  if (elo >= 1700) return '💎 王者'
-  if (elo >= 1600) return '🔥 钻石'
-  if (elo >= 1550) return '⭐ 铂金'
-  if (elo >= 1500) return '🥇 黄金'
-  if (elo >= 1450) return '🥈 白银'
+function titleOf(points, wins) {
+  if (wins >= 30) return '👑 羽神'
+  if (wins >= 20) return '💎 王者'
+  if (wins >= 12) return '🔥 钻石'
+  if (wins >= 8) return '⭐ 铂金'
+  if (wins >= 5) return '🥇 黄金'
+  if (wins >= 2) return '🥈 白银'
   return '🥉 青铜'
 }
 
 /**
  * matches: [{a,aScore,b,bScore,playedAt,createdAt}]
- * 返回 { players: {name: {...}}, board: [按 elo 降序] }
- * player: {name, elo, games, wins, losses, draws, streak, form:['W','L'], candles:[{open,close,high,low,vol,at,opp,scoreText,win}]}
+ * player: {name, elo(=积分), games, wins, losses, draws, scored, conceded,
+ *          streak, form, candles:[{open,close,high,low,vol,at,opp,scoreText,win,delta}]}
  */
 function compute(matches) {
   const sorted = (matches || []).slice().sort((x, y) =>
@@ -33,8 +26,8 @@ function compute(matches) {
   const get = name => {
     if (!players[name]) {
       players[name] = {
-        name, elo: START, games: 0, wins: 0, losses: 0, draws: 0,
-        streak: 0, form: [], candles: [], peak: START, low: START
+        name, elo: 0, games: 0, wins: 0, losses: 0, draws: 0,
+        scored: 0, conceded: 0, streak: 0, form: [], candles: [], peak: 0, low: 0
       }
     }
     return players[name]
@@ -45,23 +38,21 @@ function compute(matches) {
     const B = get(m.b)
     const sa = Number(m.aScore) || 0
     const sb = Number(m.bScore) || 0
-    const resultA = sa > sb ? 1 : sa < sb ? 0 : 0.5
-    /* 净胜分放大系数：赢得越悬殊，分变动越大（封顶 1.8 倍） */
-    const margin = 1 + Math.min(0.8, Math.abs(sa - sb) / 25)
-    const deltaA = Math.round(K * margin * (resultA - expected(A.elo, B.elo)))
-    const deltaB = Math.round(K * margin * ((1 - resultA) - expected(B.elo, A.elo)))
-
-    const apply = (P, opp, delta, my, their, win) => {
+    const apply = (P, opp, my, their) => {
       const open = P.elo
+      const delta = my - their
       P.elo = open + delta
       P.games += 1
+      P.scored += my
+      P.conceded += their
+      const win = my > their ? 'W' : my < their ? 'L' : 'D'
       if (win === 'W') { P.wins += 1; P.streak = P.streak > 0 ? P.streak + 1 : 1 }
       else if (win === 'L') { P.losses += 1; P.streak = P.streak < 0 ? P.streak - 1 : -1 }
       else { P.draws += 1; P.streak = 0 }
       P.form.push(win)
       P.peak = Math.max(P.peak, P.elo)
       P.low = Math.min(P.low, P.elo)
-      const spread = Math.max(2, Math.round(Math.abs(my - their) / 2))
+      const spread = Math.max(1, Math.round(Math.abs(delta) / 3))
       P.candles.push({
         open,
         close: P.elo,
@@ -75,14 +66,14 @@ function compute(matches) {
         delta
       })
     }
-    apply(A, m.b, deltaA, sa, sb, resultA === 1 ? 'W' : resultA === 0 ? 'L' : 'D')
-    apply(B, m.a, deltaB, sb, sa, resultA === 0 ? 'W' : resultA === 1 ? 'L' : 'D')
+    apply(A, m.b, sa, sb)
+    apply(B, m.a, sb, sa)
   })
 
   const board = Object.keys(players).map(k => {
     const p = players[k]
     p.winRate = p.games ? Math.round((p.wins / p.games) * 100) : 0
-    p.title = titleOf(p.elo)
+    p.title = titleOf(p.elo, p.wins)
     p.form5 = p.form.slice(-5)
     const last = p.candles[p.candles.length - 1]
     p.lastDelta = last ? last.delta : 0
@@ -92,4 +83,4 @@ function compute(matches) {
   return { players, board }
 }
 
-module.exports = { START, compute, titleOf, expected }
+module.exports = { compute, titleOf }

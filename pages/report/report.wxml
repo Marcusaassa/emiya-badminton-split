@@ -1,0 +1,91 @@
+<view class="page" wx:if="{{r}}">
+  <!-- 月份切换 -->
+  <view class="monthbar">
+    <text class="shift" data-d="-1" bindtap="shift">‹</text>
+    <view class="monthmid">
+      <text class="month">{{ym}}</text>
+      <text class="monthsub">羽毛球月报 🏸</text>
+    </view>
+    <text class="shift" data-d="1" bindtap="shift">›</text>
+  </view>
+
+  <!-- 总支出大数字 -->
+  <view class="hero {{animated ? 'in' : ''}}">
+    <text class="herolabel">本月总支出</text>
+    <text class="heroamt">{{totalShown}}</text>
+    <text class="herosub">{{r.count}} 场 · 每人次 {{r.perCapitaText}}</text>
+  </view>
+
+  <!-- 图标统计卡 -->
+  <view class="grid">
+    <view class="cell {{animated ? 'in' : ''}}" style="transition-delay: 0.05s;">
+      <image class="cellIcon" src="/images/ic-court.png" mode="aspectFit" />
+      <text class="cellNum">{{r.count}}</text>
+      <text class="cellLab">场次</text>
+    </view>
+    <view class="cell {{animated ? 'in' : ''}}" style="transition-delay: 0.12s;">
+      <image class="cellIcon" src="/images/tab-rank-active.png" mode="aspectFit" />
+      <text class="cellNum">{{r.people}}</text>
+      <text class="cellLab">人次</text>
+    </view>
+    <view class="cell {{animated ? 'in' : ''}}" style="transition-delay: 0.19s;">
+      <image class="cellIcon" src="/images/ic-ball.png" mode="aspectFit" />
+      <text class="cellNum">{{r.balls}}</text>
+      <text class="cellLab">用球(个)</text>
+    </view>
+    <view class="cell {{animated ? 'in' : ''}}" style="transition-delay: 0.26s;">
+      <image class="cellIcon" src="/images/ic-time.png" mode="aspectFit" />
+      <text class="cellNum">{{r.hours}}</text>
+      <text class="cellLab">小时</text>
+    </view>
+  </view>
+
+  <!-- 费用占比环形图 -->
+  <view class="card">
+    <view class="cardtitle">钱花在哪</view>
+    <view class="donutwrap">
+      <view class="donut" style="{{donut}}">
+        <view class="donuthole">
+          <text class="holeamt">{{r.totalText}}</text>
+          <text class="holelab">合计</text>
+        </view>
+      </view>
+      <view class="legend">
+        <view class="legrow" wx:for="{{shares}}" wx:key="label">
+          <view class="dot" style="background: {{item.color}};"></view>
+          <image class="legicon" src="{{item.icon}}" mode="aspectFit" />
+          <text class="leglab">{{item.label}}</text>
+          <text class="legval">{{item.text}}</text>
+          <text class="legpct">{{item.pctText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 近6月趋势柱状图 -->
+  <view class="card">
+    <view class="cardtitle">近 6 个月</view>
+    <view class="trend">
+      <view class="tcol" wx:for="{{trend}}" wx:key="ym">
+        <text class="tval" wx:if="{{item.total}}">{{item.totalText}}</text>
+        <view class="tbarwrap">
+          <view class="tbar {{item.ym === ym ? 'cur' : ''}}" style="height: {{item.h}}%;"></view>
+        </view>
+        <text class="tlabel">{{item.label}}</text>
+        <text class="tcount">{{item.count}}场</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card placecard" wx:if="{{r.topPlace}}">
+    <image class="cellIcon" src="/images/ic-place.png" mode="aspectFit" />
+    <text class="placelab">常去</text>
+    <text class="placeval">{{r.topPlace}}</text>
+    <text class="placeavg">场均 {{r.avgPeople}} 人</text>
+  </view>
+
+  <view class="actions">
+    <view class="btn primary" bindtap="copyReport">复制月报</view>
+    <view class="btn" bindtap="exportCsv">导出 CSV</view>
+  </view>
+</view>

@@ -5,7 +5,8 @@
     "pages/ranking/ranking",
     "pages/me/me",
     "pages/moments/moments",
-    "pages/bill/bill"
+    "pages/bill/bill",
+    "pages/report/report"
   ],
   "window": {
     "navigationBarTitleText": "Emiya专属记账平台❤",

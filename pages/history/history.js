@@ -276,6 +276,10 @@ Page({
     this.setData({ mode, sum, quip: sum.count > 0 ? quip.pick(sum, mode) : '' })
   },
 
+  openReport() {
+    wx.navigateTo({ url: '/pages/report/report' })
+  },
+
   /* ---------------- 月度报表 ---------------- */
   shiftReport(e) {
     const d = Number(e.currentTarget.dataset.d) || 0

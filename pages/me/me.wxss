@@ -14,7 +14,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: linear-gradient(180deg, #E9F4FF 0%, #F2F2F7 38%, #F2F2F7 100%);
+  background: linear-gradient(180deg, #E9F4FF 0%, #F7F4EE 38%, #F7F4EE 100%);
 }
 
 .qavatar-wrap {
@@ -105,8 +105,8 @@
   color: #FFFFFF;
   border-radius: 52rpx;
   margin-top: 14rpx;
-  background: linear-gradient(135deg, #0071EC 0%, #005FC7 100%);
-  box-shadow: 0 10rpx 26rpx rgba(10, 132, 255, 0.32);
+  background: linear-gradient(135deg, #24365F 0%, #16264A 100%);
+  box-shadow: 0 10rpx 26rpx rgba(30, 46, 82, 0.32);
 }
 .qbtn:active {
   opacity: 0.9;
@@ -122,7 +122,7 @@
   line-height: 1.5;
 }
 .qlink {
-  color: #0062CE;
+  color: #1E2E52;
   font-weight: 600;
 }
 .qfoot {
@@ -139,8 +139,8 @@
   margin: 24rpx 32rpx 0;
   padding: 44rpx 32rpx 0;
   border-radius: 30rpx;
-  background: linear-gradient(150deg, #0071EC 0%, #0A5BD0 52%, #4B39C9 100%);
-  box-shadow: 0 16rpx 40rpx rgba(59, 123, 247, 0.30);
+  background: linear-gradient(150deg, #24365F 0%, #2A3F6E 52%, #8A6D3B 100%);
+  box-shadow: 0 16rpx 40rpx rgba(30, 46, 82, 0.30);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -231,7 +231,7 @@
   flex-shrink: 0;
 }
 .tavatar.blue {
-  background: linear-gradient(135deg, #0071EC 0%, #005FC7 100%);
+  background: linear-gradient(135deg, #24365F 0%, #16264A 100%);
 }
 .tavatar.green {
   background: linear-gradient(135deg, #5BD08A 0%, #34C759 100%);
@@ -266,14 +266,14 @@
 .trole {
   font-size: 22rpx;
   color: rgba(60, 60, 67, 0.73);
-  background: #F2F2F7;
+  background: #F7F4EE;
   padding: 4rpx 12rpx;
   border-radius: 8rpx;
   flex-shrink: 0;
 }
 .trole.adm {
-  color: #0062CE;
-  background: #E6F0FF;
+  color: #1E2E52;
+  background: #F1E9D8;
   font-weight: 600;
 }
 .chevron {
@@ -303,8 +303,8 @@
   opacity: 0.85;
 }
 .acard.create {
-  background: linear-gradient(135deg, #0071EC 0%, #005FC7 100%);
-  box-shadow: 0 6rpx 18rpx rgba(10, 132, 255, 0.28);
+  background: linear-gradient(135deg, #24365F 0%, #16264A 100%);
+  box-shadow: 0 6rpx 18rpx rgba(30, 46, 82, 0.28);
 }
 .acard.create .aicon,
 .acard.create .atext {
@@ -317,7 +317,7 @@
 }
 .acard.join .aicon,
 .acard.join .atext {
-  color: #0062CE;
+  color: #1E2E52;
 }
 .aicon {
   font-size: 42rpx;
@@ -358,7 +358,7 @@
   display: none;
 }
 .mrow:active {
-  background: #F2F2F7;
+  background: #F7F4EE;
 }
 .micon {
   font-size: 34rpx;
@@ -394,7 +394,7 @@
   box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
 }
 .logout:active {
-  background: #F2F2F7;
+  background: #F7F4EE;
 }
 
 /* ---------- 弹层 ---------- */
@@ -432,7 +432,7 @@
   line-height: 1.5;
 }
 .bigfield {
-  background: #F2F2F7;
+  background: #F7F4EE;
   border-radius: 20rpx;
   padding: 0 26rpx;
   margin-bottom: 28rpx;
@@ -443,7 +443,7 @@
   color: #000;
 }
 .codeinput-wrap {
-  background: #F2F2F7;
+  background: #F7F4EE;
   border-radius: 20rpx;
   padding: 10rpx 0;
   margin-bottom: 28rpx;
@@ -465,7 +465,7 @@
   font-size: 32rpx;
   font-weight: 600;
   color: #FFFFFF;
-  background: #007AFF;
+  background: #1E2E52;
   border-radius: 22rpx;
   margin-bottom: 16rpx;
 }
@@ -473,8 +473,8 @@
   opacity: 0.88;
 }
 .btn.ghost {
-  background: #F2F2F7;
-  color: #0062CE;
+  background: #F7F4EE;
+  color: #1E2E52;
 }
 .btn.dim {
   opacity: 0.55;
@@ -493,7 +493,7 @@
 .verfoot { text-align: center; color: #C7C7CC; font-size: 24rpx; padding: 28rpx 0 40rpx; }
 
 .autobtn { margin-top: 36rpx; }
-.ghostbtn { background: #fff; color: #007AFF; margin-top: 20rpx; }
+.ghostbtn { background: #fff; color: #1E2E52; margin-top: 20rpx; }
 
 .invitebtn{margin-left:16rpx;padding:0 24rpx;height:56rpx;line-height:56rpx;font-size:26rpx;color:#fff;background:linear-gradient(135deg,#f0b429,#e07b39);border-radius:28rpx}
 .invitebtn::after{border:none}

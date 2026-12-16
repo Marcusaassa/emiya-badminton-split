@@ -69,7 +69,7 @@
   margin: 24rpx 32rpx 0;
   padding: 36rpx 32rpx 40rpx;
   border-radius: 28rpx;
-  background: linear-gradient(135deg, #0071EC 0%, #005FC7 100%);
+  background: linear-gradient(135deg, #24365F 0%, #16264A 100%);
   text-align: center;
   animation: heroGlow 3.6s ease-in-out infinite;
 }
@@ -99,10 +99,10 @@
 
 @keyframes heroGlow {
   0%, 100% {
-    box-shadow: 0 8rpx 22rpx rgba(10, 132, 255, 0.20);
+    box-shadow: 0 8rpx 22rpx rgba(30, 46, 82, 0.20);
   }
   50% {
-    box-shadow: 0 20rpx 70rpx rgba(10, 132, 255, 0.68);
+    box-shadow: 0 20rpx 70rpx rgba(30, 46, 82, 0.68);
   }
 }
 
@@ -184,7 +184,7 @@
   font-size: 32rpx;
   padding: 26rpx 0;
   border-radius: 22rpx;
-  background: #007AFF;
+  background: #1E2E52;
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -241,8 +241,8 @@
   line-height: 1.2;
 }
 .chip.on {
-  background: #E6F0FF;
-  color: #0062CE;
+  background: #F1E9D8;
+  color: #1E2E52;
   font-weight: 500;
 }
 .chip.arrive.on {
@@ -254,7 +254,7 @@
   height: 52rpx;
   text-align: center;
   font-size: 28rpx;
-  background: #F5F7FB;
+  background: #F7F4EE;
   border-radius: 10rpx;
 }
 .rhunit {
@@ -332,8 +332,8 @@
 }
 .datecard { padding-bottom: 10rpx; }
 .dateval {
-  background: #F5F7FB; border-radius: 12rpx; padding: 10rpx 18rpx;
-  font-size: 29rpx; font-weight: 600; color: #007AFF; margin-left: 12rpx;
+  background: #F7F4EE; border-radius: 12rpx; padding: 10rpx 18rpx;
+  font-size: 29rpx; font-weight: 600; color: #1E2E52; margin-left: 12rpx;
 }
 .shiftrow { display: flex; align-items: center; gap: 12rpx; padding: 8rpx 0 14rpx 64rpx; }
 .shiftbtn {

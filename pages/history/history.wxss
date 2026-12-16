@@ -21,7 +21,7 @@
 }
 .teampick {
   font-size: 28rpx;
-  color: #0062CE;
+  color: #1E2E52;
   font-weight: 600;
   min-height: 88rpx;
   padding: 26rpx 0 26rpx 16rpx;
@@ -124,7 +124,7 @@
   border-radius: 20rpx;
 }
 .quip:active {
-  background: #F2F2F7;
+  background: #F7F4EE;
 }
 .qtext {
   font-size: 24rpx;
@@ -150,7 +150,7 @@
   flex: 1;
 }
 .eact {
-  color: #0062CE;
+  color: #1E2E52;
 }
 .cloudbar {
   display: flex;
@@ -169,7 +169,7 @@
   flex: 1;
 }
 .cact {
-  color: #0062CE;
+  color: #1E2E52;
 }
 
 /* 导出选择条 */
@@ -187,7 +187,7 @@
   display: flex;
   align-items: center;
   gap: 12rpx;
-  color: #0062CE;
+  color: #1E2E52;
 }
 .exmid {
   flex: 1;
@@ -196,7 +196,7 @@
   font-size: 24rpx;
 }
 .exbtn {
-  color: #0062CE;
+  color: #1E2E52;
   font-weight: 600;
 }
 .excancel {
@@ -214,8 +214,8 @@
   flex-shrink: 0;
 }
 .check.on {
-  background: #007AFF;
-  border-color: #0062CE;
+  background: #1E2E52;
+  border-color: #1E2E52;
 }
 .check.on::after {
   content: '';
@@ -287,7 +287,7 @@
   display: none;
 }
 .row:active {
-  background: #F2F2F7;
+  background: #F7F4EE;
 }
 .row.picked {
   background: #F0F6FF;
@@ -349,7 +349,7 @@
   color: #D70015;
 }
 .clear:active {
-  background: #F2F2F7;
+  background: #F7F4EE;
 }
 
 /* 底部工具 */
@@ -366,7 +366,7 @@
   padding: 26rpx 0;
   text-align: center;
   font-size: 30rpx;
-  color: #0062CE;
+  color: #1E2E52;
 }
 .tool + .tool::before {
   content: '';
@@ -378,7 +378,7 @@
   background: #E5E5EA;
 }
 .tool:active {
-  background: #F2F2F7;
+  background: #F7F4EE;
 }
 
 .readonly {
@@ -444,7 +444,7 @@
 }
 .sv {
   font-size: 32rpx;
-  color: #0062CE;
+  color: #1E2E52;
 }
 .btn {
   margin-top: 20rpx;
@@ -453,7 +453,7 @@
   text-align: center;
   font-size: 32rpx;
   color: #FFFFFF;
-  background: #007AFF;
+  background: #1E2E52;
   border-radius: 20rpx;
   font-weight: 600;
 }
@@ -461,12 +461,12 @@
   opacity: 0.85;
 }
 .btn.ghost {
-  background: #F2F2F7;
-  color: #0062CE;
+  background: #F7F4EE;
+  color: #1E2E52;
 }
 .codebox {
   padding: 22rpx;
-  background: #F2F2F7;
+  background: #F7F4EE;
   border-radius: 16rpx;
   font-size: 24rpx;
   line-height: 1.6;
@@ -480,7 +480,7 @@
   min-height: 180rpx;
   padding: 22rpx;
   box-sizing: border-box;
-  background: #F2F2F7;
+  background: #F7F4EE;
   border-radius: 16rpx;
   font-size: 24rpx;
   line-height: 1.6;
@@ -496,26 +496,26 @@
   text-align: center;
   font-size: 24rpx;
   color: rgba(60, 60, 67, 0.73);
-  background: #F2F2F7;
+  background: #F7F4EE;
   border-radius: 14rpx;
   min-height: 88rpx;
   padding: 26rpx 0;
 }
 .mbtn.on {
-  background: #E6F0FF;
-  color: #0062CE;
+  background: #F1E9D8;
+  color: #1E2E52;
   font-weight: 600;
 }
 
 .report .rtitle { flex: 1; text-align: center; font-weight: 600; font-size: 30rpx; }
-.rshift { color: #007AFF; font-size: 40rpx; padding: 0 24rpx; }
+.rshift { color: #1E2E52; font-size: 40rpx; padding: 0 24rpx; }
 .trend { display: flex; align-items: flex-end; padding: 16rpx 24rpx 4rpx; }
 .tcol { flex: 1; display: flex; flex-direction: column; align-items: center; }
 .tbarwrap { height: 120rpx; width: 36rpx; display: flex; align-items: flex-end; }
-.tbar { width: 100%; min-height: 4rpx; background: #007AFF; border-radius: 6rpx 6rpx 0 0; }
+.tbar { width: 100%; min-height: 4rpx; background: #1E2E52; border-radius: 6rpx 6rpx 0 0; }
 .tlabel { font-size: 22rpx; color: rgba(60,60,67,.6); margin-top: 6rpx; }
 .ractions { justify-content: space-around; }
-.rbtn { color: #007AFF; font-size: 28rpx; padding: 8rpx 24rpx; }
+.rbtn { color: #1E2E52; font-size: 28rpx; padding: 8rpx 24rpx; }
 
 .reportentry .reicon { font-size: 44rpx; margin-right: 20rpx; }
 .retext { flex: 1; display: flex; flex-direction: column; }

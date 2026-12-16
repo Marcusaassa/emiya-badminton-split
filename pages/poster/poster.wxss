@@ -6,6 +6,6 @@
 .poster { width: 660rpx; height: 880rpx; border-radius: 24rpx; box-shadow: 0 12rpx 40rpx rgba(0,0,0,.18); }
 .empty { text-align: center; color: #8A8A8E; font-size: 28rpx; padding: 32rpx 0 0; }
 .btnrow { display: flex; gap: 20rpx; margin-top: 32rpx; }
-.btn { flex: 1; text-align: center; background: #007AFF; color: #fff; font-size: 30rpx; font-weight: 600; padding: 26rpx 0; border-radius: 20rpx; }
-.btn.ghost { background: #fff; color: #007AFF; }
+.btn { flex: 1; text-align: center; background: #1E2E52; color: #fff; font-size: 30rpx; font-weight: 600; padding: 26rpx 0; border-radius: 20rpx; }
+.btn.ghost { background: #fff; color: #1E2E52; }
 .hint { text-align: center; color: #AEAEB2; font-size: 24rpx; padding: 24rpx 0; }

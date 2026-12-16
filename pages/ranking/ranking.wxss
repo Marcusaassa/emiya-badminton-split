@@ -32,7 +32,7 @@
 .fname {
   width: 150rpx;
   height: 76rpx;
-  background: #F4F3F0;
+  background: #E9E7E1;
   border-radius: 14rpx;
   font-size: 30rpx;
   text-align: center;
@@ -50,7 +50,7 @@
 .fscore {
   width: 96rpx;
   height: 76rpx;
-  background: #F4F3F0;
+  background: #E9E7E1;
   border-radius: 14rpx;
   font-size: 36rpx;
   font-weight: 700;
@@ -221,7 +221,7 @@
 .tval {
   font-size: 26rpx;
   color: #000000;
-  background: #F4F3F0;
+  background: #E9E7E1;
   border-radius: 10rpx;
   padding: 10rpx 18rpx;
 }

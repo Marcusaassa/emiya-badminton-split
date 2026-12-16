@@ -168,6 +168,71 @@ function login(codeRaw, pwd) {
   })
 }
 
+/* ---------------- 自动账号（免密码） ----------------
+ * 首次打开自动生成账号码 + 恢复码，恢复码哈希存 pwd 字段，
+ * 本机记住登录；换手机用 账号码 + 恢复码 找回。 */
+const RECOVERY_KEY = 'emiya_recovery'
+const SEEN_KEY = 'emiya_seen_login'
+
+function randChars(n) {
+  let s = ''
+  for (let i = 0; i < n; i += 1) s += ALPHABET.charAt(Math.floor(Math.random() * ALPHABET.length))
+  return s
+}
+
+function genAutoCode() { return 'u' + randChars(9) }
+function genRecovery() { return randChars(12) }
+function formatRecovery(r) {
+  const t = normalizeRecovery(r)
+  return t ? t.slice(0, 4) + '-' + t.slice(4, 8) + '-' + t.slice(8, 12) : ''
+}
+function normalizeRecovery(r) {
+  return String(r || '').toUpperCase().replace(/[^A-Z0-9]/g, '')
+}
+function seenBefore() {
+  try { return !!wx.getStorageSync(SEEN_KEY) } catch (e) { return false }
+}
+function markSeen() {
+  try { wx.setStorageSync(SEEN_KEY, 1) } catch (e) {}
+}
+function savedRecovery() {
+  try { return wx.getStorageSync(RECOVERY_KEY) || '' } catch (e) { return '' }
+}
+function saveRecovery(r) {
+  try { wx.setStorageSync(RECOVERY_KEY, r || '') } catch (e) {}
+}
+
+/** 自动建号：成功后本机记住，返回 {ok,user,recovery} */
+function autoRegister(attempt) {
+  const code = genAutoCode()
+  const recovery = genRecovery()
+  return register(code, recovery).then(r => {
+    if (r.ok) {
+      setCurrent(r.user)
+      saveRecovery(recovery)
+      markSeen()
+      return { ok: true, user: r.user, recovery }
+    }
+    if ((attempt || 0) < 3 && /占用|409/.test(r.msg || '')) return autoRegister((attempt || 0) + 1)
+    return r
+  })
+}
+
+/** 换手机恢复：账号码 + 恢复码 */
+function restore(codeRaw, recoveryRaw) {
+  const code = String(codeRaw || '').trim()
+  const recovery = normalizeRecovery(recoveryRaw)
+  if (!code) return Promise.resolve({ ok: false, msg: '先填账号码' })
+  if (recovery.length !== 12) return Promise.resolve({ ok: false, msg: '恢复码是 12 位，检查一下' })
+  return login(code, recovery).then(r => {
+    if (!r.ok) return { ok: false, msg: r.msg === '密码不对' ? '恢复码不对' : r.msg }
+    setCurrent(r.user)
+    saveRecovery(recovery)
+    markSeen()
+    return r
+  })
+}
+
 function renameUser(code, nick) {
   const n = String(nick || '').trim().slice(0, 12)
   if (!n) return Promise.resolve({ ok: false, msg: '名字不能空' })
@@ -300,6 +365,7 @@ module.exports = {
   current, setCurrent, clear,
   currentTeam, setCurrentTeam,
   register, login, renameUser,
+  autoRegister, restore, savedRecovery, formatRecovery, seenBefore, markSeen,
   myTeams, createTeam, joinTeam, leaveTeam,
   listMembers, setRole, removeMember,
   genCode,

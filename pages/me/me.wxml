@@ -9,6 +9,13 @@
       <view class="qtitle">Emiya 记账</view>
       <view class="qsub">和球友一起，记好每一场</view>
 
+      <view class="qbtn autobtn {{busy ? 'dim' : ''}}" bindtap="doAuto">
+        {{busy ? '正在建号…' : '⚡ 一键开始（免密码）'}}
+      </view>
+      <view class="qhelp">自动生成账号，本机记住；换手机用恢复码找回</view>
+      <view class="qhelp"><text class="qlink" bindtap="toggleOld">{{showOld ? '收起' : '换手机恢复 / 老账号登录 ›'}}</text></view>
+
+      <block wx:if="{{showOld}}">
       <view class="qtabs">
         <view class="qtab {{loginTab === 0 ? 'on' : ''}}" data-t="0" bindtap="switchLoginTab">登录</view>
         <view class="qtab {{loginTab === 1 ? 'on' : ''}}" data-t="1" bindtap="switchLoginTab">注册</view>
@@ -48,7 +55,11 @@
         账号 4-20 位，字母开头；密码至少 6 位。注册后昵称默认是账号名
       </view>
 
-      <view class="qfoot">数据存在腾讯云 · 换设备输账号密码即可找回</view>
+      <view class="qbtn ghostbtn {{busy ? 'dim' : ''}}" bindtap="doRestore">用恢复码找回账号</view>
+      <view class="qhelp">恢复：上面填账号码，密码框填 12 位恢复码</view>
+      </block>
+
+      <view class="qfoot">数据存在腾讯云 · 换设备用恢复码即可找回</view>
       <view class="verfoot">Emiya不糊涂 v{{appVersion}}</view>
     </view>
   </block>
@@ -125,6 +136,15 @@
       <view class="mrow" bindtap="goHistory">
         <text class="micon">📤</text>
         <view class="mleft"><view class="mtitle">导出 / 导入数据</view></view>
+        <text class="chevron">›</text>
+      </view>
+      <view class="mrow" bindtap="showRecovery">
+        <text class="micon">🔑</text>
+        <view class="mleft">
+          <view class="mtitle">恢复码</view>
+          <view class="msub">换手机找回账号用，别外传</view>
+        </view>
+        <text class="msub2">{{recoveryText || '查看'}}</text>
         <text class="chevron">›</text>
       </view>
       <view class="mrow">

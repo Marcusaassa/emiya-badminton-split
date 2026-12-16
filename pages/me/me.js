@@ -14,6 +14,8 @@ Page({
     pwd: '',
     pwd2: '',
     loginTab: 0,
+    showOld: false,
+    recoveryText: '',
     adminCount: 0,
     busy: false,
     tipShow: false,
@@ -33,8 +35,13 @@ Page({
     const u = account.current()
     if (!u) {
       this.setData({ user: null, teams: [] })
+      if (!account.seenBefore() && !this._autoTried) {
+        this._autoTried = true
+        this.doAuto()
+      }
       return
     }
+    this.setData({ recoveryText: account.formatRecovery(account.savedRecovery()) })
     this.setData({ user: u })
     this.loadTeams(u.code)
   },
@@ -81,8 +88,56 @@ Page({
 
   /* ---------------- 登录 ---------------- */
 
-  switchLoginTab(e) {
-    this.setData({ loginTab: Number(e.currentTarget.dataset.t) || 0, tipShow: false })
+  doAuto() {
+    if (this.data.busy) return
+    this.setData({ busy: true, tipShow: false })
+    account.autoRegister().then(r => {
+      this.setData({ busy: false })
+      if (!r.ok) {
+        this.setData({ tipShow: true, tipText: '自动建号失败：' + r.msg, showOld: true })
+        return
+      }
+      this.load()
+      wx.showModal({
+        title: '账号已自动建好 🎉',
+        content: '不用记密码，本机已记住。\n换手机时用这个恢复码找回：\n' + account.formatRecovery(r.recovery) + '\n建议截图保存，也可以在「我的」里随时查看。',
+        confirmText: '复制恢复码',
+        cancelText: '知道了',
+        success(res) {
+          if (res.confirm) wx.setClipboardData({ data: account.formatRecovery(r.recovery) })
+        }
+      })
+    })
+  },
+
+  toggleOld() { this.setData({ showOld: !this.data.showOld }) },
+
+  doRestore() {
+    if (this.data.busy) return
+    this.setData({ busy: true, tipShow: false })
+    account.restore(this.data.acc, this.data.pwd).then(r => {
+      this.setData({ busy: false })
+      if (!r.ok) { this.setData({ tipShow: true, tipText: r.msg }); return }
+      this.setData({ pwd: '' })
+      this.load()
+      wx.showToast({ title: '恢复成功，欢迎回来', icon: 'none' })
+    })
+  },
+
+  showRecovery() {
+    const r = account.savedRecovery()
+    if (!r) {
+      wx.showToast({ title: '这个账号没有恢复码（老账号用密码登录）', icon: 'none' })
+      return
+    }
+    const text = account.formatRecovery(r)
+    wx.showModal({
+      title: '恢复码',
+      content: text + '\n换手机时在登录页输账号码 + 恢复码即可找回数据。别发给别人。',
+      confirmText: '复制',
+      cancelText: '关闭',
+      success(res) { if (res.confirm) wx.setClipboardData({ data: text }) }
+    })
   },
 
   switchLoginTab(e) {
@@ -117,7 +172,7 @@ Page({
         this.setData({ tipShow: true, tipText: r.msg })
         return
       }
-      account.setCurrent(r.user)
+      account.setCurrent(r.user); account.markSeen()
       this.setData({ pwd: '', pwd2: '' })
       this.load()
       wx.showToast({ title: '欢迎回来，' + r.user.nick, icon: 'none' })
@@ -142,7 +197,7 @@ Page({
         this.setData({ tipShow: true, tipText: r.msg })
         return
       }
-      account.setCurrent(r.user)
+      account.setCurrent(r.user); account.markSeen()
       this.setData({ pwd: '', pwd2: '', loginTab: 0 })
       this.load()
       wx.showToast({ title: r.created ? '账号建好了' : '认领成功', icon: 'none' })

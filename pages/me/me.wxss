@@ -491,3 +491,6 @@
 }
 
 .verfoot { text-align: center; color: #C7C7CC; font-size: 24rpx; padding: 28rpx 0 40rpx; }
+
+.autobtn { margin-top: 36rpx; }
+.ghostbtn { background: #fff; color: #007AFF; margin-top: 20rpx; }

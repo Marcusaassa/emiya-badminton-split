@@ -608,6 +608,8 @@ Page({
 
   /* ---------------- 其他 ---------------- */
 
+  goSettings() { wx.navigateTo({ url: '/pages/settings/settings' }) },
+
   goPoster() {
     wx.navigateTo({ url: '/pages/poster/poster' })
   },

@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="menucard">
+    <view class="mrow" bindtap="showIdMenu">
+      <text class="micon">🔑</text>
+      <view class="mleft">
+        <view class="mtitle">我的 ID / 密码</view>
+        <view class="msub">{{hasPwd ? '已设密码 · 可改 ID' : '免密登录 · 可改 ID / 设密码'}}</view>
+      </view>
+      <text class="msub2">{{user.code}}</text>
+      <text class="chevron">›</text>
+    </view>
+    <view class="mrow" bindtap="goHistory">
+      <text class="micon">📤</text>
+      <view class="mleft"><view class="mtitle">导出 / 导入数据</view></view>
+      <text class="chevron">›</text>
+    </view>
+    <view class="mrow" bindtap="clearCache">
+      <text class="micon">🧹</text>
+      <view class="mleft">
+        <view class="mtitle">清空本机缓存</view>
+        <view class="msub">云端数据不动</view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+    <view class="mrow">
+      <text class="micon">ℹ️</text>
+      <view class="mleft"><view class="mtitle">版本</view></view>
+      <text class="msub2">v{{appVersion}}</text>
+    </view>
+  </view>
+  <view class="verfoot">Emiya不糊涂 v{{appVersion}}</view>
+  <view class="tip" wx:if="{{tipShow}}">{{tipText}}</view>
+</view>

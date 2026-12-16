@@ -36,7 +36,6 @@
     <view class="qhero">
       <image class="qavatar2" src="/images/mizong-doll.png" mode="aspectFit" bindtap="rename" />
       <view class="qnick">{{user.nick}}</view>
-      <view class="qid" bindtap="copyCode">账号 {{user.code}} · 点击复制</view>
 
       <view class="qstats">
         <view class="qstat">
@@ -102,35 +101,17 @@
         </view>
         <text class="chevron">›</text>
       </view>
-      <view class="mrow" bindtap="goHistory">
-        <text class="micon">📤</text>
-        <view class="mleft"><view class="mtitle">导出 / 导入数据</view></view>
-        <text class="chevron">›</text>
-      </view>
-      <view class="mrow" bindtap="showRecovery">
-        <text class="micon">🔑</text>
+      <view class="mrow" bindtap="goSettings">
+        <text class="micon">⚙️</text>
         <view class="mleft">
-          <view class="mtitle">我的 ID / 密码</view>
-          <view class="msub">{{hasPwd ? '已设密码 · 可改 ID' : '免密登录 · 可改 ID / 设密码'}}</view>
+          <view class="mtitle">设置</view>
+          <view class="msub">ID / 密码 · 缓存 · 版本</view>
         </view>
-        <text class="msub2">{{user.code}}</text>
-        <text class="chevron">›</text>
-      </view>
-      <view class="mrow">
-        <text class="micon">ℹ️</text>
-        <view class="mleft"><view class="mtitle">版本</view></view>
-        <text class="msub2">v{{appVersion}}</text>
-      </view>
-      <view class="mrow" bindtap="clearCache">
-        <text class="micon">🧹</text>
-        <view class="mleft"><view class="mtitle">清空本机缓存</view></view>
-        <text class="msub2">云端不清</text>
         <text class="chevron">›</text>
       </view>
     </view>
 
     <view class="logout" bindtap="logout">退出登录</view>
-    <view class="verfoot">Emiya不糊涂 v{{appVersion}}</view>
   </block>
 
   <!-- 创建团队 -->

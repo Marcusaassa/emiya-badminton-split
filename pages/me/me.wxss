@@ -531,3 +531,22 @@
 .qbtn{margin-top:36rpx;padding:34rpx;border-radius:30rpx;font-size:33rpx}
 .qfield{margin-top:28rpx;padding:30rpx 34rpx;border-radius:28rpx}
 .qhelp{margin-top:26rpx;font-size:26rpx;line-height:1.7}
+
+/* ---- v7.1 修复舒展版布局 ---- */
+.page{padding:0 0 64rpx}
+.qhero{margin:28rpx 32rpx 36rpx;padding:48rpx 36rpx 44rpx}
+.qavatar2{width:180rpx;height:168rpx}
+.sechead{margin:0 38rpx 22rpx}
+.teamcard{margin:0 32rpx 22rpx;padding:32rpx 30rpx;gap:24rpx}
+.tavatar{flex:none}
+.tinfo{flex:1;min-width:0}
+.tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmeta{white-space:nowrap}
+.trole{flex:none}
+.pendbadge{flex:none}
+.chevron{flex:none}
+.invitebtn{flex:none;width:148rpx;margin:0;padding:0}
+.actions{margin:4rpx 32rpx 36rpx}
+.acard{height:176rpx;padding:0;box-sizing:border-box}
+.menucard{margin:0 32rpx}
+.logout{margin:44rpx 32rpx 0}

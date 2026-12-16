@@ -78,6 +78,8 @@ Page({
         code: t.code,
         name: t.name,
         isAdmin: t.isAdmin,
+        pending: !!t.pending,
+        pendingCount: 0,
         initial: (t.name || '?').slice(0, 1),
         tint: TINTS[i % TINTS.length],
         memberCount: 0
@@ -93,7 +95,10 @@ Page({
     teams.forEach((t, i) => {
       account.listMembers(t.code).then(r => {
         if (!r.ok) return
-        this.setData({ ['teams[' + i + '].memberCount']: r.members.length })
+        this.setData({
+          ['teams[' + i + '].memberCount']: r.members.filter(m => m.role !== 'pending').length,
+          ['teams[' + i + '].pendingCount']: r.members.filter(m => m.role === 'pending').length
+        })
       })
     })
   },
@@ -440,7 +445,7 @@ Page({
       }
       this.setData({ showJoin: false })
       this.load()
-      wx.showToast({ title: '已加入「' + r.team.name + '」', icon: 'none' })
+      wx.showToast({ title: r.pending ? '已提交申请，等管理员审核' : '已加入「' + r.team.name + '」', icon: 'none' })
     })
   },
 
@@ -453,7 +458,20 @@ Page({
     if (!u) return
 
     const isAdmin = ds.admin === true || ds.admin === 'true'
+    const team = (this.data.teams || []).filter(t => t.code === ds.code)[0] || {}
+    if (team.pending) {
+      wx.showModal({
+        title: '等待审核 ⏳',
+        content: '你已申请加入「' + ds.name + '」，管理员通过后就能看到团队账单。',
+        showCancel: true, cancelText: '撤回申请', confirmText: '知道了',
+        success(m) {
+          if (!m.confirm) account.leaveTeam(u.code, ds.code).then(() => that.load())
+        }
+      })
+      return
+    }
     const items = ['切换到这个团队']
+    if (isAdmin && team.pendingCount) items.push('审核申请（' + team.pendingCount + ' 人）')
     if (isAdmin) items.push('管理成员')
     items.push('退出团队')
 
@@ -466,6 +484,11 @@ Page({
           account.setCurrentTeam(ds.code)
           perm.setTeamRole(ds.code, isAdmin)
           wx.showToast({ title: '已切到「' + ds.name + '」', icon: 'none' })
+          return
+        }
+
+        if (pick.indexOf('审核申请') === 0) {
+          that.reviewPending(ds.code, ds.name)
           return
         }
 
@@ -497,6 +520,37 @@ Page({
     })
   },
 
+  reviewPending(teamCode, teamName) {
+    const that = this
+    account.listMembers(teamCode).then(r => {
+      if (!r.ok) { that.setData({ tipShow: true, tipText: r.msg }); return }
+      const pend = r.members.filter(m => m.role === 'pending')
+      if (!pend.length) { wx.showToast({ title: '没有待审核申请', icon: 'none' }); that.load(); return }
+      wx.showActionSheet({
+        itemList: pend.map(m => m.nick + ' 申请加入'),
+        success(res) {
+          const m = pend[res.tapIndex]
+          if (!m) return
+          wx.showActionSheet({
+            itemList: ['✅ 通过，加入团队', '❌ 拒绝'],
+            success(r2) {
+              const act = r2.tapIndex === 0
+                ? account.setRole(teamCode, m.code, 'member')
+                : account.removeMember(teamCode, m.code)
+              act.then(rr => {
+                if (!rr.ok) that.setData({ tipShow: true, tipText: rr.msg })
+                else {
+                  wx.showToast({ title: r2.tapIndex === 0 ? '已通过' : '已拒绝', icon: 'none' })
+                  that.load()
+                }
+              })
+            }
+          })
+        }
+      })
+    })
+  },
+
   manageMembers(teamCode, teamName) {
     const that = this
     account.listMembers(teamCode).then(r => {
@@ -509,7 +563,7 @@ Page({
         return
       }
       wx.showActionSheet({
-        itemList: r.members.map(m => m.nick + (m.isAdmin ? '（管理员）' : '')),
+        itemList: r.members.map(m => m.nick + (m.role === 'pending' ? '（待审核）' : m.isAdmin ? '（管理员）' : '')),
         success(res) {
           const m = r.members[res.tapIndex]
           if (m) that.memberAction(teamCode, m)

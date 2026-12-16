@@ -68,7 +68,8 @@
         <view class="tname">{{item.name}}</view>
         <view class="tmeta">{{item.code}} · {{item.memberCount}} 人</view>
       </view>
-      <text class="trole {{item.isAdmin ? 'adm' : ''}}">{{item.isAdmin ? '管理员' : '成员'}}</text>
+      <text class="trole {{item.isAdmin ? 'adm' : ''}} {{item.pending ? 'pend' : ''}}">{{item.pending ? '待审核' : item.isAdmin ? '管理员' : '成员'}}</text>
+      <text class="pendbadge" wx:if="{{item.isAdmin && item.pendingCount}}">{{item.pendingCount}} 人待审</text>
       <text class="chevron">›</text>
       <button class="invitebtn" open-type="share" data-code="{{item.code}}" data-name="{{item.name}}" catchtap="noop">邀请</button>
     </view>

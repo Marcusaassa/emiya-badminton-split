@@ -342,6 +342,7 @@ function myTeams(userCode) {
         name: t.name,
         creatorCode: t.creator_code || '',
         role: roleMap[t.code] || 'member',
+        pending: roleMap[t.code] === 'pending',
         isAdmin: roleMap[t.code] === 'admin' || t.creator_code === userCode
       }))
       return { ok: true, teams: list }
@@ -387,12 +388,12 @@ function joinTeam(userCode, codeRaw) {
     if (!rows.length) return { ok: false, msg: '没有这个团队，检查邀请码' }
 
     const team = rows[0]
-    return req('team_members', 'POST', [{ team_code: c, user_code: userCode, role: 'member' }])
+    return req('team_members', 'POST', [{ team_code: c, user_code: userCode, role: 'pending' }])
       .then(m => {
         if (m.ok) {
-          return { ok: true, team: { code: c, name: team.name, role: 'member', isAdmin: false } }
+          return { ok: true, pending: true, team: { code: c, name: team.name, role: 'pending', isAdmin: false } }
         }
-        if (m.status === 409) return { ok: false, msg: '你已经在「' + team.name + '」里了' }
+        if (m.status === 409) return { ok: false, msg: '已申请或已在「' + team.name + '」里，等管理员审核' }
         return { ok: false, msg: m.msg }
       })
   })

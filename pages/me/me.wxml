@@ -34,7 +34,11 @@
   <!-- 已登录 -->
   <block wx:else>
     <view class="qhero">
-      <image class="qavatar2" src="/images/mizong-doll.png" mode="aspectFit" bindtap="rename" />
+      <view class="qavatarwrap" bindtap="pickAvatar">
+        <image class="qavatar2" wx:if="{{avatarImg}}" src="{{avatarImg}}" mode="aspectFill" />
+        <text class="qavatarEmoji" wx:else>{{avatarEmoji}}</text>
+        <text class="qavatarBadge">📷</text>
+      </view>
       <view class="qnick">{{user.nick}}</view>
 
       <view class="qstats">
@@ -62,15 +66,19 @@
 
     <view class="teamcard" wx:for="{{teams}}" wx:key="code"
           data-code="{{item.code}}" data-name="{{item.name}}" data-admin="{{item.isAdmin}}" bindtap="tapTeam">
-      <view class="tavatar {{item.tint}}">{{item.initial}}</view>
-      <view class="tinfo">
-        <view class="tname">{{item.name}}</view>
-        <view class="tmeta">{{item.code}} · {{item.memberCount}} 人</view>
+      <view class="trow">
+        <view class="tavatar {{item.tint}}">{{item.emoji}}</view>
+        <view class="tinfo">
+          <view class="tname">{{item.name}}</view>
+          <view class="tmeta">{{item.memberCount}} 人 · {{item.code}}</view>
+        </view>
+        <text class="trole {{item.isAdmin ? 'adm' : ''}} {{item.pending ? 'pend' : ''}}">{{item.pending ? '待审核' : item.isAdmin ? '管理员' : '成员'}}</text>
       </view>
-      <text class="trole {{item.isAdmin ? 'adm' : ''}} {{item.pending ? 'pend' : ''}}">{{item.pending ? '待审核' : item.isAdmin ? '管理员' : '成员'}}</text>
-      <text class="pendbadge" wx:if="{{item.isAdmin && item.pendingCount}}">{{item.pendingCount}} 人待审</text>
-      <text class="chevron">›</text>
-      <button class="invitebtn" open-type="share" data-code="{{item.code}}" data-name="{{item.name}}" catchtap="noop">邀请</button>
+      <view class="trow2">
+        <text class="pendbadge" wx:if="{{item.isAdmin && item.pendingCount}}">🔔 {{item.pendingCount}} 人待审核，点卡片处理</text>
+        <text class="thint" wx:else>{{item.pending ? '等管理员通过后可看团队账单' : '点卡片切换 / 管理'}}</text>
+        <button class="invitebtn" wx:if="{{!item.pending}}" open-type="share" data-code="{{item.code}}" data-name="{{item.name}}" catchtap="noop">邀请球友</button>
+      </view>
     </view>
 
     <view class="actions">

@@ -550,3 +550,16 @@
 .acard{height:176rpx;padding:0;box-sizing:border-box}
 .menucard{margin:0 32rpx}
 .logout{margin:44rpx 32rpx 0}
+
+/* ---- v7.5 团队卡两行 + 卡通头像 ---- */
+.teamcard{flex-direction:column;align-items:stretch;gap:0}
+.trow{display:flex;align-items:center;gap:24rpx;width:100%}
+.trow2{display:flex;align-items:center;justify-content:space-between;margin-top:28rpx;padding-top:26rpx;border-top:1rpx solid #EEF3F2;width:100%}
+.thint{font-size:25rpx;color:#9AA3AD}
+.pendbadge{margin-left:0}
+.invitebtn{width:200rpx;height:68rpx;line-height:68rpx;border-radius:34rpx;font-size:28rpx}
+.qavatarwrap{position:relative;width:176rpx;height:176rpx;border-radius:50%;background:linear-gradient(135deg,#E0F5F2,#BDEEE8);display:flex;align-items:center;justify-content:center;overflow:visible}
+.qavatar2{width:176rpx;height:176rpx;border-radius:50%}
+.qavatarEmoji{font-size:96rpx;line-height:1}
+.qavatarBadge{position:absolute;right:2rpx;bottom:2rpx;width:52rpx;height:52rpx;line-height:52rpx;text-align:center;font-size:26rpx;background:#fff;border-radius:50%;box-shadow:0 4rpx 14rpx rgba(0,0,0,.18)}
+.tavatar{font-size:52rpx}

@@ -17,6 +17,8 @@ Page({
     showOld: false,
     recoveryText: '',
     needPwd: false,
+    avatarEmoji: '🏸',
+    avatarImg: '',
     hasPwd: false,
     adminCount: 0,
     busy: false,
@@ -34,6 +36,38 @@ Page({
   },
 
   noop() {},
+
+  pickAvatar() {
+    const that = this
+    const presets = ['🏸 羽毛球', '🦊 狐狸', '🐼 熊猫', '🐯 老虎', '🐰 兔子', '🐸 青蛙', '🦁 狮子', '🐨 考拉', '📷 上传照片']
+    wx.showActionSheet({
+      itemList: presets,
+      success(res) {
+        if (res.tapIndex < 8) {
+          const emoji = presets[res.tapIndex].split(' ')[0]
+          try { wx.setStorageSync('emiya_my_avatar', { emoji }) } catch (e) {}
+          that.setData({ avatarEmoji: emoji, avatarImg: '' })
+          return
+        }
+        wx.chooseMedia({
+          count: 1, mediaType: ['image'], sourceType: ['album', 'camera'],
+          success(r) {
+            const tmp = r.tempFiles && r.tempFiles[0] && r.tempFiles[0].tempFilePath
+            if (!tmp) return
+            const dest = wx.env.USER_DATA_PATH + '/my-avatar-' + Date.now() + '.jpg'
+            wx.getFileSystemManager().copyFile({
+              srcPath: tmp, destPath: dest,
+              success() {
+                try { wx.setStorageSync('emiya_my_avatar', { img: dest }) } catch (e) {}
+                that.setData({ avatarImg: dest })
+              },
+              fail() { wx.showToast({ title: '保存头像失败', icon: 'none' }) }
+            })
+          }
+        })
+      }
+    })
+  },
 
   onShareAppMessage(res) {
     const ds = (res && res.target && res.target.dataset) || {}
@@ -64,6 +98,10 @@ Page({
       return
     }
     account.hasPassword(u.code).then(hasPwd => this.setData({ hasPwd }))
+    try {
+      const av = wx.getStorageSync('emiya_my_avatar') || {}
+      this.setData({ avatarEmoji: av.emoji || '🏸', avatarImg: av.img || '' })
+    } catch (e) {}
     this.setData({ user: u })
     this.loadTeams(u.code)
   },
@@ -81,6 +119,7 @@ Page({
         pending: !!t.pending,
         pendingCount: 0,
         initial: (t.name || '?').slice(0, 1),
+        emoji: ['🏸','🦊','🐼','🐯','🐰','🐸','🦁','🐨'][Math.abs(String(t.code).split('').reduce((a,c)=>a+c.charCodeAt(0),0)) % 8],
         tint: TINTS[i % TINTS.length],
         memberCount: 0
       }))

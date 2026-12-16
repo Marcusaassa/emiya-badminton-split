@@ -1,6 +1,6 @@
 // 内部版本号：每次上传新版本时同步改这里（与上传版本号一致）
 // 线上版优先显示微信后台的正式版本号，开发版/体验版显示这个
-const APP_VERSION = '7.5'
+const APP_VERSION = '7.6'
 
 function displayVersion() {
   try {

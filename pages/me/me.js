@@ -19,6 +19,8 @@ Page({
     needPwd: false,
     avatarEmoji: '🏸',
     avatarImg: '',
+    avatarPicker: false,
+    avatarPresets: ['🏸','🦊','🐼','🐯','🐰','🐸','🦁','🐨'],
     hasPwd: false,
     adminCount: 0,
     busy: false,
@@ -37,35 +39,35 @@ Page({
 
   noop() {},
 
-  pickAvatar() {
+  pickAvatar() { this.setData({ avatarPicker: true }) },
+
+  closeAvatarPicker() { this.setData({ avatarPicker: false }) },
+
+  choosePreset(e) {
+    const emoji = e.currentTarget.dataset.emoji
+    try { wx.setStorageSync('emiya_my_avatar', { emoji }) } catch (err) {}
+    this.setData({ avatarEmoji: emoji, avatarImg: '', avatarPicker: false })
+  },
+
+  uploadAvatar() {
     const that = this
-    const presets = ['🏸 羽毛球', '🦊 狐狸', '🐼 熊猫', '🐯 老虎', '🐰 兔子', '🐸 青蛙', '🦁 狮子', '🐨 考拉', '📷 上传照片']
-    wx.showActionSheet({
-      itemList: presets,
-      success(res) {
-        if (res.tapIndex < 8) {
-          const emoji = presets[res.tapIndex].split(' ')[0]
-          try { wx.setStorageSync('emiya_my_avatar', { emoji }) } catch (e) {}
-          that.setData({ avatarEmoji: emoji, avatarImg: '' })
-          return
-        }
-        wx.chooseMedia({
-          count: 1, mediaType: ['image'], sourceType: ['album', 'camera'],
-          success(r) {
-            const tmp = r.tempFiles && r.tempFiles[0] && r.tempFiles[0].tempFilePath
-            if (!tmp) return
-            const dest = wx.env.USER_DATA_PATH + '/my-avatar-' + Date.now() + '.jpg'
-            wx.getFileSystemManager().copyFile({
-              srcPath: tmp, destPath: dest,
-              success() {
-                try { wx.setStorageSync('emiya_my_avatar', { img: dest }) } catch (e) {}
-                that.setData({ avatarImg: dest })
-              },
-              fail() { wx.showToast({ title: '保存头像失败', icon: 'none' }) }
-            })
-          }
+    this.setData({ avatarPicker: false })
+    wx.chooseMedia({
+      count: 1, mediaType: ['image'], sourceType: ['album', 'camera'],
+      success(r) {
+        const tmp = r.tempFiles && r.tempFiles[0] && r.tempFiles[0].tempFilePath
+        if (!tmp) return
+        const dest = wx.env.USER_DATA_PATH + '/my-avatar-' + Date.now() + '.jpg'
+        wx.getFileSystemManager().copyFile({
+          srcPath: tmp, destPath: dest,
+          success() {
+            try { wx.setStorageSync('emiya_my_avatar', { img: dest }) } catch (err) {}
+            that.setData({ avatarImg: dest })
+          },
+          fail() { wx.showToast({ title: '保存头像失败', icon: 'none' }) }
         })
-      }
+      },
+      fail() { wx.showToast({ title: '没选到照片', icon: 'none' }) }
     })
   },
 

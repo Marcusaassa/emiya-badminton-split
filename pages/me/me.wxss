@@ -563,3 +563,13 @@
 .qavatarEmoji{font-size:96rpx;line-height:1}
 .qavatarBadge{position:absolute;right:2rpx;bottom:2rpx;width:52rpx;height:52rpx;line-height:52rpx;text-align:center;font-size:26rpx;background:#fff;border-radius:50%;box-shadow:0 4rpx 14rpx rgba(0,0,0,.18)}
 .tavatar{font-size:52rpx}
+
+/* ---- v7.6 头像选择弹层 ---- */
+.avmask{position:fixed;inset:0;background:rgba(10,20,25,.45);z-index:99;display:flex;align-items:flex-end}
+.avsheet{width:100%;background:#fff;border-radius:36rpx 36rpx 0 0;padding:40rpx 36rpx 56rpx;box-sizing:border-box}
+.avtitle{font-size:34rpx;font-weight:700;text-align:center;margin-bottom:32rpx}
+.avgrid{display:flex;flex-wrap:wrap;gap:22rpx;justify-content:center}
+.avcell{width:128rpx;height:128rpx;border-radius:50%;background:#EAF7F5;display:flex;align-items:center;justify-content:center;font-size:68rpx}
+.avcell:active{background:#CDEEE9}
+.avupload{margin-top:36rpx;height:96rpx;line-height:96rpx;text-align:center;background:#111827;color:#fff;border-radius:48rpx;font-size:31rpx;font-weight:600}
+.avcancel{margin-top:22rpx;height:88rpx;line-height:88rpx;text-align:center;background:#F2F5F4;color:#333;border-radius:44rpx;font-size:30rpx}

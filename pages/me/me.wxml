@@ -120,6 +120,17 @@
     </view>
 
     <view class="logout" bindtap="logout">退出登录</view>
+
+    <view class="avmask" wx:if="{{avatarPicker}}" bindtap="closeAvatarPicker">
+      <view class="avsheet" catchtap="noop">
+        <view class="avtitle">选个头像</view>
+        <view class="avgrid">
+          <view class="avcell" wx:for="{{avatarPresets}}" wx:key="*this" data-emoji="{{item}}" bindtap="choosePreset">{{item}}</view>
+        </view>
+        <view class="avupload" bindtap="uploadAvatar">📷 上传照片</view>
+        <view class="avcancel" bindtap="closeAvatarPicker">取消</view>
+      </view>
+    </view>
   </block>
 
   <!-- 创建团队 -->

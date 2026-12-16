@@ -204,17 +204,50 @@ function saveRecovery(r) {
 
 /** 自动建号：成功后本机记住，返回 {ok,user,recovery} */
 function autoRegister(attempt) {
+  attempt = attempt || 0
   const code = genAutoCode()
-  const recovery = genRecovery()
-  return register(code, recovery).then(r => {
-    if (r.ok) {
-      setCurrent(r.user)
-      saveRecovery(recovery)
-      markSeen()
-      return { ok: true, user: r.user, recovery }
+  return req('users', 'POST', [{ code, nick: code, pwd: '' }]).then(r => {
+    if (!r.ok) {
+      if (attempt < 2 && (r.status === 409 || /duplicate|unique/i.test(r.msg || ''))) {
+        return autoRegister(attempt + 1)
+      }
+      return { ok: false, msg: r.msg }
     }
-    if ((attempt || 0) < 3 && /占用|409/.test(r.msg || '')) return autoRegister((attempt || 0) + 1)
-    return r
+    const user = { code, nick: code }
+    setCurrent(user)
+    markSeen()
+    return { ok: true, user }
+  })
+}
+
+/** 凭 ID 登录：没设密码直接进；设了密码返回 needPwd */
+function loginById(codeRaw) {
+  const code = String(codeRaw || '').trim()
+  if (!code) return Promise.resolve({ ok: false, msg: '填一下你的 ID' })
+  return req('users?code=eq.' + encodeURIComponent(code) + '&select=code,nick,pwd&limit=1').then(r => {
+    if (!r.ok) return r
+    const row = Array.isArray(r.data) ? r.data[0] : null
+    if (!row) return { ok: false, msg: '这个 ID 不存在，检查一下' }
+    if (row.pwd) return { ok: false, needPwd: true, msg: '这个账号设了密码，输密码登录' }
+    const user = { code: row.code, nick: row.nick || row.code }
+    setCurrent(user)
+    markSeen()
+    return { ok: true, user }
+  })
+}
+
+/** 设置 / 取消密码：pwd 为空 = 取消密码，凭 ID 免密登录 */
+function setPassword(code, pwd) {
+  const p = String(pwd || '')
+  if (p && p.length < 6) return Promise.resolve({ ok: false, msg: '密码至少 6 位' })
+  return req('users?code=eq.' + encodeURIComponent(code), 'PATCH',
+    { pwd: p ? hash.pwdHash(code, p) : '' }).then(r => r.ok ? { ok: true, hasPwd: !!p } : r)
+}
+
+function hasPassword(code) {
+  return req('users?code=eq.' + encodeURIComponent(code) + '&select=pwd&limit=1').then(r => {
+    const row = r.ok && Array.isArray(r.data) ? r.data[0] : null
+    return !!(row && row.pwd)
   })
 }
 
@@ -254,12 +287,12 @@ function changeCode(oldCode, newCodeRaw, nick, secret) {
   const err = checkAccount(newCode)
   if (err) return Promise.resolve({ ok: false, msg: err })
   if (newCode === oldCode) return Promise.resolve({ ok: false, msg: '和现在一样，不用改' })
-  if (!secret) return Promise.resolve({ ok: false, msg: '需要当前恢复码或密码' })
+
 
   return req('users?code=eq.' + encodeURIComponent(newCode) + '&select=code&limit=1').then(r => {
     if (!r.ok) return r
     if (Array.isArray(r.data) && r.data.length) return { ok: false, msg: '这个账号码已被占用，换一个' }
-    return req('users', 'POST', [{ code: newCode, nick: nick || newCode, pwd: hash.pwdHash(newCode, secret) }])
+    return req('users', 'POST', [{ code: newCode, nick: nick || newCode, pwd: secret ? hash.pwdHash(newCode, secret) : '' }])
       .then(ins => {
         if (!ins.ok) return { ok: false, msg: ins.msg }
         const moves = [
@@ -413,7 +446,7 @@ module.exports = {
   currentTeam, setCurrentTeam,
   register, login, renameUser,
   autoRegister, restore, savedRecovery, formatRecovery, normalizeRecovery, seenBefore, markSeen,
-  changeRecovery, changeCode,
+  changeRecovery, changeCode, loginById, setPassword, hasPassword,
   myTeams, createTeam, joinTeam, leaveTeam,
   listMembers, setRole, removeMember,
   genCode,

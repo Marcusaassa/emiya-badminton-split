@@ -10,56 +10,23 @@
       <view class="qsub">和球友一起，记好每一场</view>
 
       <view class="qbtn autobtn {{busy ? 'dim' : ''}}" bindtap="doAuto">
-        {{busy ? '正在建号…' : '⚡ 一键开始（免密码）'}}
+        {{busy ? '正在建号…' : '⚡ 一键开始'}}
       </view>
-      <view class="qhelp">自动生成账号，本机记住；换手机用恢复码找回</view>
-      <view class="qhelp"><text class="qlink" bindtap="toggleOld">{{showOld ? '收起' : '换手机恢复 / 老账号登录 ›'}}</text></view>
-
-      <block wx:if="{{showOld}}">
-      <view class="qtabs">
-        <view class="qtab {{loginTab === 0 ? 'on' : ''}}" data-t="0" bindtap="switchLoginTab">登录</view>
-        <view class="qtab {{loginTab === 1 ? 'on' : ''}}" data-t="1" bindtap="switchLoginTab">注册</view>
-      </view>
+      <view class="qhelp">自动生成一个 ID，不用密码</view>
 
       <view class="qfield">
-        <text class="qicon">👤</text>
+        <text class="qicon">🪪</text>
         <input class="qinput" value="{{acc}}" bindinput="onAccInput"
-               placeholder="账号" placeholder-style="color:rgba(60, 60, 67, 0.76)" maxlength="20" />
+               placeholder="已有 ID？输在这里登录" placeholder-style="color:rgba(60, 60, 67, 0.76)" maxlength="20" />
       </view>
-
-      <view class="qfield">
+      <view class="qfield" wx:if="{{needPwd}}">
         <text class="qicon">🔒</text>
         <input class="qinput" value="{{pwd}}" bindinput="onPwdInput" password
-               placeholder="密码" placeholder-style="color:rgba(60, 60, 67, 0.76)" maxlength="32" />
+               placeholder="这个账号设了密码，请输入" placeholder-style="color:rgba(60, 60, 67, 0.76)" maxlength="32" />
       </view>
+      <view class="qbtn ghostbtn {{busy ? 'dim' : ''}}" bindtap="doIdLogin">凭 ID 登录</view>
 
-      <block wx:if="{{loginTab === 1}}">
-        <view class="qfield">
-          <text class="qicon">🔐</text>
-          <input class="qinput" value="{{pwd2}}" bindinput="onPwd2Input" password
-                 placeholder="再输一次密码" placeholder-style="color:rgba(60, 60, 67, 0.76)" maxlength="32" />
-        </view>
-      </block>
-
-      <view class="qbtn {{busy ? 'dim' : ''}}" wx:if="{{loginTab === 0}}" bindtap="doLogin">
-        {{busy ? '处理中…' : '登 录'}}
-      </view>
-      <view class="qbtn {{busy ? 'dim' : ''}}" wx:else bindtap="doRegister">
-        {{busy ? '处理中…' : '注 册'}}
-      </view>
-
-      <view class="qhelp" wx:if="{{loginTab === 0}}">
-        还没有账号？<text class="qlink" bindtap="goRegister">去注册</text>
-      </view>
-      <view class="qhelp" wx:else>
-        账号 4-20 位，字母开头；密码至少 6 位。注册后昵称默认是账号名
-      </view>
-
-      <view class="qbtn ghostbtn {{busy ? 'dim' : ''}}" bindtap="doRestore">用恢复码找回账号</view>
-      <view class="qhelp">恢复：上面填账号码，密码框填 12 位恢复码</view>
-      </block>
-
-      <view class="qfoot">数据存在腾讯云 · 换设备用恢复码即可找回</view>
+      <view class="qfoot">数据存在腾讯云 · 记住 ID，换手机输 ID 就能进</view>
       <view class="verfoot">Emiya不糊涂 v{{appVersion}}</view>
     </view>
   </block>
@@ -141,10 +108,10 @@
       <view class="mrow" bindtap="showRecovery">
         <text class="micon">🔑</text>
         <view class="mleft">
-          <view class="mtitle">账号码 / 恢复码</view>
-          <view class="msub">可自定义修改 · 换手机找回用</view>
+          <view class="mtitle">我的 ID / 密码</view>
+          <view class="msub">{{hasPwd ? '已设密码 · 可改 ID' : '免密登录 · 可改 ID / 设密码'}}</view>
         </view>
-        <text class="msub2">{{recoveryText || '查看'}}</text>
+        <text class="msub2">{{user.code}}</text>
         <text class="chevron">›</text>
       </view>
       <view class="mrow">

@@ -16,6 +16,8 @@ Page({
     loginTab: 0,
     showOld: false,
     recoveryText: '',
+    needPwd: false,
+    hasPwd: false,
     adminCount: 0,
     busy: false,
     tipShow: false,
@@ -41,7 +43,7 @@ Page({
       }
       return
     }
-    this.setData({ recoveryText: account.formatRecovery(account.savedRecovery()) })
+    account.hasPassword(u.code).then(hasPwd => this.setData({ hasPwd }))
     this.setData({ user: u })
     this.loadTeams(u.code)
   },
@@ -99,12 +101,12 @@ Page({
       }
       this.load()
       wx.showModal({
-        title: '账号已自动建好 🎉',
-        content: '不用记密码，本机已记住。\n换手机时用这个恢复码找回：\n' + account.formatRecovery(r.recovery) + '\n建议截图保存，也可以在「我的」里随时查看。',
-        confirmText: '复制恢复码',
+        title: '你的 ID 已生成 🎉',
+        content: r.user.code + '\n不用密码，本机已记住。换手机时在登录页输入这个 ID 就能进。可以在「我的」里改成好记的 ID，或设置密码。',
+        confirmText: '复制 ID',
         cancelText: '知道了',
         success(res) {
-          if (res.confirm) wx.setClipboardData({ data: account.formatRecovery(r.recovery) })
+          if (res.confirm) wx.setClipboardData({ data: r.user.code })
         }
       })
     })
@@ -112,66 +114,79 @@ Page({
 
   toggleOld() { this.setData({ showOld: !this.data.showOld }) },
 
-  doRestore() {
+  doIdLogin() {
     if (this.data.busy) return
     this.setData({ busy: true, tipShow: false })
-    account.restore(this.data.acc, this.data.pwd).then(r => {
+    const acc = this.data.acc
+    const pwd = this.data.pwd
+    const done = r => {
       this.setData({ busy: false })
-      if (!r.ok) { this.setData({ tipShow: true, tipText: r.msg }); return }
-      this.setData({ pwd: '' })
+      if (!r.ok) {
+        if (r.needPwd) this.setData({ needPwd: true })
+        this.setData({ tipShow: true, tipText: r.msg })
+        return
+      }
+      this.setData({ pwd: '', needPwd: false })
       this.load()
-      wx.showToast({ title: '恢复成功，欢迎回来', icon: 'none' })
-    })
+      wx.showToast({ title: '欢迎回来', icon: 'none' })
+    }
+    if (this.data.needPwd && pwd) account.login(acc, pwd).then(done)
+    else account.loginById(acc).then(done)
   },
-
   showRecovery() {
     const that = this
-    const r = account.savedRecovery()
-    wx.showActionSheet({
-      itemList: ['查看 / 复制恢复码', '修改恢复码（自定义）', '修改账号码（自定义）'],
-      success(res) {
-        if (res.tapIndex === 0) that.viewRecovery(r)
-        else if (res.tapIndex === 1) that.editRecovery()
-        else if (res.tapIndex === 2) that.editCode()
-      }
+    const u = this.data.user
+    if (!u) return
+    account.hasPassword(u.code).then(hasPwd => {
+      that.setData({ hasPwd })
+      wx.showActionSheet({
+        itemList: ['复制我的 ID', '修改 ID（自定义）', hasPwd ? '修改密码' : '设置密码（可选）', hasPwd ? '取消密码（凭 ID 免密）' : '当前免密登录'],
+        success(res) {
+          if (res.tapIndex === 0) wx.setClipboardData({ data: u.code })
+          else if (res.tapIndex === 1) that.editCode()
+          else if (res.tapIndex === 2) that.editPassword()
+          else if (res.tapIndex === 3 && hasPwd) that.clearPassword()
+        }
+      })
     })
   },
 
-  viewRecovery(r) {
-    if (!r) {
-      wx.showToast({ title: '这个账号没有恢复码（老账号用密码登录）', icon: 'none' })
-      return
-    }
-    const text = account.formatRecovery(r)
-    wx.showModal({
-      title: '恢复码',
-      content: text + '\n换手机时在登录页输账号码 + 恢复码即可找回数据。别发给别人。',
-      confirmText: '复制',
-      cancelText: '关闭',
-      success(res) { if (res.confirm) wx.setClipboardData({ data: text }) }
-    })
-  },
-
-  editRecovery() {
+  editPassword() {
     const that = this
     const u = this.data.user
     if (!u) return
     wx.showModal({
-      title: '修改恢复码',
+      title: '设置密码',
       editable: true,
-      placeholderText: '6-20 位字母或数字，如 quinn2026',
-      content: account.savedRecovery() || '',
+      placeholderText: '至少 6 位，设置后登录要输密码',
       success(res) {
         if (!res.confirm) return
-        account.changeRecovery(u.code, res.content).then(r => {
+        account.setPassword(u.code, String(res.content || '')).then(r => {
           if (!r.ok) { that.setData({ tipShow: true, tipText: r.msg }); return }
-          that.load()
-          wx.showToast({ title: '恢复码已改好', icon: 'none' })
+          that.setData({ hasPwd: true })
+          wx.showToast({ title: '密码已设置', icon: 'none' })
         })
       }
     })
   },
 
+  clearPassword() {
+    const that = this
+    const u = this.data.user
+    if (!u) return
+    wx.showModal({
+      title: '取消密码？',
+      content: '取消后，知道你的 ID 就能登录你的账号。',
+      success(res) {
+        if (!res.confirm) return
+        account.setPassword(u.code, '').then(r => {
+          if (!r.ok) { that.setData({ tipShow: true, tipText: r.msg }); return }
+          that.setData({ hasPwd: false })
+          wx.showToast({ title: '已改为免密', icon: 'none' })
+        })
+      }
+    })
+  },
   editCode() {
     const that = this
     const u = this.data.user
@@ -189,15 +204,27 @@ Page({
           that.doChangeCode(newCode, account.normalizeRecovery(saved))
           return
         }
-        wx.showModal({
-          title: '输入当前密码',
-          editable: true,
-          placeholderText: '改账号码需要验证当前密码',
-          success(r2) {
-            if (!r2.confirm) return
-            that.doChangeCode(newCode, String(r2.content || ''))
-          }
-        })
+        if (!that.data.hasPwd) {
+          account.hasPassword(u.code).then(hasPwd => {
+            if (!hasPwd) that.doChangeCode(newCode, '')
+            else that.promptPwdForCode(newCode)
+          })
+          return
+        }
+        that.promptPwdForCode(newCode)
+      }
+    })
+  },
+
+  promptPwdForCode(newCode) {
+    const that = this
+    wx.showModal({
+      title: '输入当前密码',
+      editable: true,
+      placeholderText: '改 ID 后密码不变，需要验证一次',
+      success(r2) {
+        if (!r2.confirm) return
+        that.doChangeCode(newCode, String(r2.content || ''))
       }
     })
   },

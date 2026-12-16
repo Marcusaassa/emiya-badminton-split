@@ -1,5 +1,6 @@
 /** 年度海报 / 鸽王通缉令 数据计算（纯函数，可测） */
 const report = require('./report.js')
+const bill = require('./bill.js')
 const elo = require('./elo.js')
 
 function annualStats(bills, matches, pigeons, year) {
@@ -49,4 +50,22 @@ function wantedStats(pigeons) {
   }
 }
 
-module.exports = { annualStats, wantedStats }
+function billStats(rec) {
+  if (!rec) return null
+  const groups = (rec.groups || []).map(g => ({
+    label: g.label, count: g.count, perHeadText: bill.money(g.perHead)
+  }))
+  return {
+    time: rec.time || '',
+    place: rec.place || '羽毛球场',
+    people: rec.people || 0,
+    duration: rec.duration || 2,
+    courtText: bill.money(rec.court),
+    ballText: (rec.ballCount || 0) + ' 个 × ' + bill.money(rec.ballPrice) + ' = ' + bill.money(rec.ball),
+    waterText: bill.money(rec.waterEach) + ' × ' + (rec.people || 0) + ' 人 = ' + bill.money(rec.water),
+    totalText: bill.money(rec.total),
+    groups
+  }
+}
+
+module.exports = { annualStats, wantedStats, billStats }

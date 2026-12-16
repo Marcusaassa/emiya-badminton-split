@@ -11,6 +11,10 @@ Page({
 
   onLoad(q) {
     if (q && q.mode === 'wanted') this.setData({ mode: 'wanted' })
+    if (q && q.mode === 'bill') {
+      this._billTs = q.ts
+      this.setData({ mode: 'bill' })
+    }
   },
 
   onReady() { this.draw() },
@@ -46,6 +50,7 @@ Page({
       this._canvas = canvas
       const ctx = canvas.getContext('2d')
       if (this.data.mode === 'wanted') this.drawWanted(canvas, ctx)
+      else if (this.data.mode === 'bill') this.drawBill(canvas, ctx)
       else this.drawAnnual(canvas, ctx)
     })
   },
@@ -66,6 +71,54 @@ Page({
     ctx.textAlign = align || 'center'
     ctx.textBaseline = 'middle'
     ctx.fillText(String(str), x, y)
+  },
+
+  drawBill(canvas, ctx) {
+    const rec = this._billTs ? bill.findBill(this._billTs) : null
+    const st = poster.billStats(rec)
+    const grad = ctx.createLinearGradient(0, 0, 0, H)
+    grad.addColorStop(0, '#16264a')
+    grad.addColorStop(1, '#0b1428')
+    ctx.fillStyle = grad
+    ctx.fillRect(0, 0, W, H)
+    ctx.strokeStyle = '#c9a45c'
+    ctx.lineWidth = 4
+    ctx.strokeRect(28, 28, W - 56, H - 56)
+    ctx.lineWidth = 1.5
+    ctx.strokeRect(44, 44, W - 88, H - 88)
+    if (!st) {
+      this.text(ctx, '账单不见了', W / 2, H / 2, 40, '#f3e5c3', 'bold')
+      return
+    }
+    this.text(ctx, '🏸', W / 2, 120, 64, '#fff')
+    this.text(ctx, '本场账单', W / 2, 200, 52, '#f3e5c3', 'bold')
+    this.text(ctx, 'E M I Y A 不 糊 涂', W / 2, 248, 24, '#c9a45c')
+    this.text(ctx, '📍 ' + st.place + ' · ' + st.people + ' 人 · ' + st.duration + ' 小时', W / 2, 310, 30, '#e8edf7')
+    this.text(ctx, st.time, W / 2, 352, 26, '#9fb0d0')
+
+    const rows = [
+      ['场地费', st.courtText],
+      ['羽毛球', st.ballText],
+      ['水费', st.waterText]
+    ]
+    let y = 440
+    rows.forEach(r => {
+      this.text(ctx, r[0], 110, y, 30, '#c9d4ec', 'normal', 'left')
+      this.text(ctx, r[1], W - 110, y, 30, '#ffffff', 'bold', 'right')
+      y += 58
+    })
+    ctx.strokeStyle = 'rgba(201,164,92,0.6)'
+    ctx.lineWidth = 2
+    ctx.beginPath(); ctx.moveTo(110, y - 18); ctx.lineTo(W - 110, y - 18); ctx.stroke()
+    this.text(ctx, '合计', 110, y + 34, 34, '#f3e5c3', 'bold', 'left')
+    this.text(ctx, st.totalText, W - 110, y + 34, 46, '#ffd98a', 'bold', 'right')
+    y += 120
+    st.groups.slice(0, 3).forEach(g => {
+      this.text(ctx, g.label + ' ' + g.count + ' 人', 110, y, 30, '#c9d4ec', 'normal', 'left')
+      this.text(ctx, '每人 ' + g.perHeadText, W - 110, y, 34, '#7ee2a8', 'bold', 'right')
+      y += 56
+    })
+    this.text(ctx, 'AA 不糊涂，球场见 🏸', W / 2, H - 92, 26, '#9fb0d0')
   },
 
   drawAnnual(canvas, ctx) {

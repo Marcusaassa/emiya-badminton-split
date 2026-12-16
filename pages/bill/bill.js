@@ -113,6 +113,11 @@ Page({
     })
   },
 
+  goPoster() {
+    if (!this.record) return
+    wx.navigateTo({ url: '/pages/poster/poster?mode=bill&ts=' + this.record.ts })
+  },
+
   copyDetail() {
     const rec = this.record
     if (!rec) return

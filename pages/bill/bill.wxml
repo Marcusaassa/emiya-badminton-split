@@ -80,6 +80,7 @@
 
   <view class="acts">
     <view class="act primary" bindtap="copyDetail">复制明细</view>
+    <view class="act" bindtap="goPoster">🖼️ 分享海报</view>
   </view>
 
   <view class="delrow" bindtap="removeBill">删除这单</view>

@@ -125,7 +125,19 @@ Page({
   },
 
   showRecovery() {
+    const that = this
     const r = account.savedRecovery()
+    wx.showActionSheet({
+      itemList: ['查看 / 复制恢复码', '修改恢复码（自定义）', '修改账号码（自定义）'],
+      success(res) {
+        if (res.tapIndex === 0) that.viewRecovery(r)
+        else if (res.tapIndex === 1) that.editRecovery()
+        else if (res.tapIndex === 2) that.editCode()
+      }
+    })
+  },
+
+  viewRecovery(r) {
     if (!r) {
       wx.showToast({ title: '这个账号没有恢复码（老账号用密码登录）', icon: 'none' })
       return
@@ -137,6 +149,78 @@ Page({
       confirmText: '复制',
       cancelText: '关闭',
       success(res) { if (res.confirm) wx.setClipboardData({ data: text }) }
+    })
+  },
+
+  editRecovery() {
+    const that = this
+    const u = this.data.user
+    if (!u) return
+    wx.showModal({
+      title: '修改恢复码',
+      editable: true,
+      placeholderText: '6-20 位字母或数字，如 quinn2026',
+      content: account.savedRecovery() || '',
+      success(res) {
+        if (!res.confirm) return
+        account.changeRecovery(u.code, res.content).then(r => {
+          if (!r.ok) { that.setData({ tipShow: true, tipText: r.msg }); return }
+          that.load()
+          wx.showToast({ title: '恢复码已改好', icon: 'none' })
+        })
+      }
+    })
+  },
+
+  editCode() {
+    const that = this
+    const u = this.data.user
+    if (!u) return
+    wx.showModal({
+      title: '修改账号码',
+      editable: true,
+      placeholderText: '字母开头 4-20 位，如 quinn88',
+      content: u.code,
+      success(res) {
+        if (!res.confirm) return
+        const newCode = String(res.content || '').trim()
+        const saved = account.savedRecovery()
+        if (saved) {
+          that.doChangeCode(newCode, account.normalizeRecovery(saved))
+          return
+        }
+        wx.showModal({
+          title: '输入当前密码',
+          editable: true,
+          placeholderText: '改账号码需要验证当前密码',
+          success(r2) {
+            if (!r2.confirm) return
+            that.doChangeCode(newCode, String(r2.content || ''))
+          }
+        })
+      }
+    })
+  },
+
+  doChangeCode(newCode, secret) {
+    const that = this
+    const u = this.data.user
+    if (!u || this.data.busy) return
+    this.setData({ busy: true, tipShow: false })
+    account.changeCode(u.code, newCode, u.nick, secret).then(r => {
+      that.setData({ busy: false })
+      if (!r.ok) { that.setData({ tipShow: true, tipText: r.msg }); return }
+      // 本机账单里的 memberCode 一起换
+      try {
+        const list = bill.loadBills().map(b => {
+          if (b.memberCode === u.code) b.memberCode = r.user.code
+          if (b.userCode === u.code) b.userCode = r.user.code
+          return b
+        })
+        bill.replaceBills(list)
+      } catch (e) {}
+      that.load()
+      wx.showToast({ title: '账号码已改为 ' + r.user.code, icon: 'none' })
     })
   },
 

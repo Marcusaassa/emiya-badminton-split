@@ -223,13 +223,60 @@ function restore(codeRaw, recoveryRaw) {
   const code = String(codeRaw || '').trim()
   const recovery = normalizeRecovery(recoveryRaw)
   if (!code) return Promise.resolve({ ok: false, msg: '先填账号码' })
-  if (recovery.length !== 12) return Promise.resolve({ ok: false, msg: '恢复码是 12 位，检查一下' })
+  if (recovery.length < 6) return Promise.resolve({ ok: false, msg: '恢复码至少 6 位，检查一下' })
   return login(code, recovery).then(r => {
     if (!r.ok) return { ok: false, msg: r.msg === '密码不对' ? '恢复码不对' : r.msg }
     setCurrent(r.user)
     saveRecovery(recovery)
     markSeen()
     return r
+  })
+}
+
+/** 自定义恢复码：6-20 位字母数字，不分大小写 */
+function changeRecovery(code, newRecoveryRaw) {
+  const recovery = normalizeRecovery(newRecoveryRaw)
+  if (recovery.length < 6 || recovery.length > 20) {
+    return Promise.resolve({ ok: false, msg: '恢复码要 6-20 位字母或数字' })
+  }
+  return req('users?code=eq.' + encodeURIComponent(code), 'PATCH', { pwd: hash.pwdHash(code, recovery) })
+    .then(r => {
+      if (!r.ok) return r
+      saveRecovery(recovery)
+      return { ok: true, recovery }
+    })
+}
+
+/** 自定义账号码：新建用户行 -> 迁移团队/账单/时刻引用 -> 删旧行。
+ *  secret 是当前恢复码（已规范化）或当前密码，用于按新账号重算哈希。 */
+function changeCode(oldCode, newCodeRaw, nick, secret) {
+  const newCode = String(newCodeRaw || '').trim()
+  const err = checkAccount(newCode)
+  if (err) return Promise.resolve({ ok: false, msg: err })
+  if (newCode === oldCode) return Promise.resolve({ ok: false, msg: '和现在一样，不用改' })
+  if (!secret) return Promise.resolve({ ok: false, msg: '需要当前恢复码或密码' })
+
+  return req('users?code=eq.' + encodeURIComponent(newCode) + '&select=code&limit=1').then(r => {
+    if (!r.ok) return r
+    if (Array.isArray(r.data) && r.data.length) return { ok: false, msg: '这个账号码已被占用，换一个' }
+    return req('users', 'POST', [{ code: newCode, nick: nick || newCode, pwd: hash.pwdHash(newCode, secret) }])
+      .then(ins => {
+        if (!ins.ok) return { ok: false, msg: ins.msg }
+        const moves = [
+          req('team_members?user_code=eq.' + encodeURIComponent(oldCode), 'PATCH', { user_code: newCode }),
+          req('teams?creator_code=eq.' + encodeURIComponent(oldCode), 'PATCH', { creator_code: newCode }),
+          req('bills?member_code=eq.' + encodeURIComponent(oldCode), 'PATCH', { member_code: newCode }),
+          req('moments?user_code=eq.' + encodeURIComponent(oldCode), 'PATCH', { user_code: newCode })
+        ]
+        return Promise.all(moves).then(results => {
+          const failed = results.filter(x => !x.ok).length
+          return req('users?code=eq.' + encodeURIComponent(oldCode), 'DELETE').then(() => {
+            const u = { code: newCode, nick: nick || newCode }
+            setCurrent(u)
+            return { ok: true, user: u, partial: failed }
+          })
+        })
+      })
   })
 }
 
@@ -365,7 +412,8 @@ module.exports = {
   current, setCurrent, clear,
   currentTeam, setCurrentTeam,
   register, login, renameUser,
-  autoRegister, restore, savedRecovery, formatRecovery, seenBefore, markSeen,
+  autoRegister, restore, savedRecovery, formatRecovery, normalizeRecovery, seenBefore, markSeen,
+  changeRecovery, changeCode,
   myTeams, createTeam, joinTeam, leaveTeam,
   listMembers, setRole, removeMember,
   genCode,

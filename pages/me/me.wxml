@@ -141,8 +141,8 @@
       <view class="mrow" bindtap="showRecovery">
         <text class="micon">🔑</text>
         <view class="mleft">
-          <view class="mtitle">恢复码</view>
-          <view class="msub">换手机找回账号用，别外传</view>
+          <view class="mtitle">账号码 / 恢复码</view>
+          <view class="msub">可自定义修改 · 换手机找回用</view>
         </view>
         <text class="msub2">{{recoveryText || '查看'}}</text>
         <text class="chevron">›</text>

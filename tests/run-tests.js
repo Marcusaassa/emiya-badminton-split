@@ -158,6 +158,18 @@ const _w = poster.wantedStats([{ name: '鸽王', count: 3 }])
 assert(_w.reward === 30 && _w.crimes.length === 4, 'wantedStats')
 assert(poster.wantedStats([]) === null, 'wantedStats empty')
 console.log('海报 ok')
+const rankStore = require('../utils/store.js')
+const _mm = rankStore.mergeMatches(
+  [{ id: 'a', playedAt: 2 }, { id: 'b', playedAt: 1 }],
+  [{ id: 'b', playedAt: 1 }, { id: 'c', playedAt: 3 }],
+  ['c'])
+assert(_mm.merged.length === 2 && _mm.toPush.length === 1 && _mm.toPush[0].id === 'a', 'mergeMatches')
+const _mp = rankStore.mergePigeons(
+  [{ id: '1', name: '甲', count: 5 }, { id: '2', name: '乙', count: 1 }],
+  [{ id: '9', name: '甲', count: 3 }, { id: '8', name: '丙', count: 2 }],
+  ['丙'])
+assert(_mp.merged.length === 2 && _mp.merged.filter(p => p.name === '甲')[0].count === 5, 'mergePigeons')
+console.log('排行榜合并 ok')
   console.log('全部通过')
 }
 

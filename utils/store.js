@@ -10,6 +10,7 @@
 
 const bill = require('./bill.js')
 const account = require('./account.js')
+const cfg = require('./config.js')
 
 const MATCHES_KEY = 'emiya_matches'
 const PIGEONS_KEY = 'emiya_pigeons'
@@ -57,11 +58,14 @@ function addMatch(a, aScore, b, bScore, playedAt) {
   }
   list.unshift(rec)
   write(MATCHES_KEY, list)
+  pushMatch(rec)
   return rec
 }
 
 function removeMatch(id) {
   write(MATCHES_KEY, loadMatches().filter(m => m.id !== id))
+  markRankDeleted('matches', id)
+  rankReq('matches?id=eq.' + encodeURIComponent(id), 'DELETE')
 }
 
 /** 从比分记录里算胜场：返回 [{name, wins, games}]，按胜场排 */
@@ -93,11 +97,13 @@ function addPigeon(name) {
   if (hit) {
     hit.count += 1
     write(PIGEONS_KEY, list)
+    pushPigeon(hit)
     return hit
   }
   const rec = { id: uid(), name: n, count: 1 }
   list.push(rec)
   write(PIGEONS_KEY, list)
+  pushPigeon(rec)
   return rec
 }
 
@@ -107,10 +113,17 @@ function bumpPigeon(id, delta) {
   if (!hit) return
   hit.count = Math.max(0, hit.count + delta)
   write(PIGEONS_KEY, list)
+  pushPigeon(hit)
 }
 
 function removePigeon(id) {
+  const hit = read(PIGEONS_KEY, []).filter(p => p.id === id)[0]
   write(PIGEONS_KEY, read(PIGEONS_KEY, []).filter(p => p.id !== id))
+  if (hit) {
+    markRankDeleted('pigeons', hit.name)
+    const scope = rankScope()
+    if (scope) rankReq('pigeons?team_code=eq.' + encodeURIComponent(scope) + '&name=eq.' + encodeURIComponent(hit.name), 'DELETE')
+  }
 }
 
 /* ---------------- 汇总（账单页顶部） ---------------- */
@@ -178,6 +191,130 @@ function summary(mode) {
   }
 }
 
+/* ---------------- 排行榜云同步（matches / pigeons 表） ----------------
+ * 按当前团队同步；没选团队时按个人账号同步。
+ * 表还没建（404）时静默降级为纯本地，不影响使用。 */
+const RANK_DELETED_KEY = 'emiya_rank_deleted'
+
+function rankScope() {
+  const team = account.currentTeam()
+  if (team) return team
+  const u = account.current()
+  return u ? 'u:' + u.code : ''
+}
+
+function rankReq(path, method, data) {
+  return new Promise(resolve => {
+    if (!cfg.envId || !cfg.publicKey || typeof wx.request !== 'function') { resolve({ ok: false, status: 0 }); return }
+    wx.request({
+      url: 'https://' + cfg.envId + '.api.tcloudbasegateway.com/v1/rdb/rest/' + path,
+      method: method || 'GET',
+      header: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + cfg.publicKey,
+        Prefer: 'return=representation,resolution=merge-duplicates'
+      },
+      data,
+      timeout: cfg.timeout,
+      success: res => resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode, data: res.data }),
+      fail: () => resolve({ ok: false, status: 0 })
+    })
+  })
+}
+
+function loadRankDeleted() {
+  try { return wx.getStorageSync(RANK_DELETED_KEY) || { matches: [], pigeons: [] } }
+  catch (e) { return { matches: [], pigeons: [] } }
+}
+function markRankDeleted(kind, key) {
+  const d = loadRankDeleted()
+  if (d[kind].indexOf(key) < 0) d[kind].push(key)
+  try { wx.setStorageSync(RANK_DELETED_KEY, d) } catch (e) {}
+}
+
+function matchToRow(m, scope) {
+  return {
+    id: m.id, team_code: scope, a: m.a, a_score: m.aScore, b: m.b, b_score: m.bScore,
+    win: m.win, played_at: m.playedAt || m.createdAt || 0, created_at: m.createdAt || 0
+  }
+}
+function rowToMatch(r) {
+  return {
+    id: r.id, a: r.a, aScore: r.a_score, b: r.b, bScore: r.b_score, win: r.win,
+    playedAt: Number(r.played_at) || 0, createdAt: Number(r.created_at) || 0
+  }
+}
+
+/** 合并比分：并集，墓碑过滤。返回 {merged, toPush} */
+function mergeMatches(local, remote, deletedIds) {
+  const dead = {}
+  ;(deletedIds || []).forEach(id => { dead[id] = 1 })
+  const map = {}
+  ;(remote || []).forEach(m => { if (!dead[m.id]) map[m.id] = m })
+  const toPush = []
+  ;(local || []).forEach(m => {
+    if (dead[m.id]) return
+    if (!map[m.id]) { map[m.id] = m; toPush.push(m) }
+  })
+  const merged = Object.keys(map).map(k => map[k])
+    .sort((x, y) => (y.playedAt || y.createdAt) - (x.playedAt || x.createdAt))
+  return { merged, toPush }
+}
+
+/** 合并鸽子：按名字取最大次数。返回 {merged, toPush} */
+function mergePigeons(local, remote, deletedNames) {
+  const dead = {}
+  ;(deletedNames || []).forEach(n => { dead[n] = 1 })
+  const map = {}
+  ;(remote || []).forEach(p => { if (!dead[p.name]) map[p.name] = { id: p.id, name: p.name, count: p.count } })
+  const toPush = []
+  ;(local || []).forEach(p => {
+    if (dead[p.name]) return
+    if (!map[p.name]) { map[p.name] = p; toPush.push(p) }
+    else if (p.count > map[p.name].count) { map[p.name] = Object.assign({}, map[p.name], { count: p.count }); toPush.push(map[p.name]) }
+  })
+  return { merged: Object.keys(map).map(k => map[k]), toPush }
+}
+
+/** 拉云端并合并回本地，本地独有的推上去。表不存在时 {ok:false,missing:true} */
+function syncRanking() {
+  const scope = rankScope()
+  if (!scope) return Promise.resolve({ ok: false, msg: '未登录' })
+  const enc = encodeURIComponent(scope)
+  const dead = loadRankDeleted()
+  return Promise.all([
+    rankReq('matches?team_code=eq.' + enc + '&select=*&order=played_at.desc&limit=500'),
+    rankReq('pigeons?team_code=eq.' + enc + '&select=*&limit=200')
+  ]).then(([rm, rp]) => {
+    if (rm.status === 404 || rp.status === 404) return { ok: false, missing: true, msg: '排行榜云表还没建' }
+    if (!rm.ok || !rp.ok) return { ok: false, msg: '云同步失败' }
+    const remoteMatches = (Array.isArray(rm.data) ? rm.data : []).map(rowToMatch)
+    const remotePigeons = (Array.isArray(rp.data) ? rp.data : []).map(r => ({ id: r.id, name: r.name, count: r.count }))
+    const mm = mergeMatches(loadMatches(), remoteMatches, dead.matches)
+    const mp = mergePigeons(read(PIGEONS_KEY, []), remotePigeons, dead.pigeons)
+    write(MATCHES_KEY, mm.merged)
+    write(PIGEONS_KEY, mp.merged)
+    const jobs = []
+    if (mm.toPush.length) jobs.push(rankReq('matches', 'POST', mm.toPush.map(m => matchToRow(m, scope))))
+    mp.toPush.forEach(p => jobs.push(rankReq('pigeons', 'POST', [{ id: p.id, team_code: scope, name: p.name, count: p.count }])))
+    dead.matches.forEach(id => jobs.push(rankReq('matches?id=eq.' + encodeURIComponent(id), 'DELETE')))
+    dead.pigeons.forEach(n => jobs.push(rankReq('pigeons?team_code=eq.' + enc + '&name=eq.' + encodeURIComponent(n), 'DELETE')))
+    return Promise.all(jobs).then(() => ({ ok: true, matches: mm.merged.length, pigeons: mp.merged.length }))
+  })
+}
+
+function pushMatch(m) {
+  const scope = rankScope()
+  if (!scope || !m) return
+  rankReq('matches', 'POST', [matchToRow(m, scope)])
+}
+function pushPigeon(p) {
+  const scope = rankScope()
+  if (!scope || !p) return
+  rankReq('pigeons', 'POST', [{ id: p.id, team_code: scope, name: p.name, count: p.count }])
+}
+
+
 module.exports = {
   uid,
   loadMatches,
@@ -188,5 +325,6 @@ module.exports = {
   addPigeon,
   bumpPigeon,
   removePigeon,
-  summary
+  summary,
+  syncRanking, mergeMatches, mergePigeons
 }

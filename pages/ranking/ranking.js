@@ -41,6 +41,13 @@ Page({
 
   onShow() {
     this.refresh()
+    if (!this._syncing) {
+      this._syncing = true
+      store.syncRanking().then(r => {
+        this._syncing = false
+        if (r && r.ok) this.refresh()
+      })
+    }
   },
 
   refresh() {

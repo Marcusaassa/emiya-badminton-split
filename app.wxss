@@ -1,7 +1,7 @@
 /* ============================================================
    Emiya 记账 · 设计规范（按 Apple HIG 校准 2026-12-12）
 
-   文字色（全部实测对比度，白底 / #EDF7F6）
+   文字色（全部实测对比度，白底 / #F4F3F0）
      label          #000000                 21.00:1 / 18.82:1
      label-2        rgba(60,60,67,0.73)      4.85:1 /  4.60:1
      placeholder    rgba(60,60,67,0.76)      5.30:1 /  4.96:1
@@ -12,7 +12,7 @@
    填充色（白字，均 >= 4.5:1）
      主按钮         #111827                  4.59:1
      渐变起         #111827 -> #0B0F14
-     渐变个人卡     #111827 -> #1F2937 -> #0FB5A8
+     渐变个人卡     #111827 -> #1F2937 -> #1A1A1A
 
    字号（iOS 字号 ×2 = rpx，最小 11pt = 22rpx）
      11pt 22rpx Caption 2   12pt 24rpx Caption 1   13pt 26rpx Footnote
@@ -24,7 +24,7 @@
    ============================================================ */
 
 page {
-  background: #EDF7F6;
+  background: #F4F3F0;
   color: #000000;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
   font-size: 32rpx;
@@ -95,7 +95,7 @@ page {
   transform: scaleY(0.6);
 }
 .row.tap:active {
-  background: #EDF7F6;
+  background: #F4F3F0;
 }
 
 .k {

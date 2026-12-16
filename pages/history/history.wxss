@@ -124,7 +124,7 @@
   border-radius: 20rpx;
 }
 .quip:active {
-  background: #EDF7F6;
+  background: #F4F3F0;
 }
 .qtext {
   font-size: 24rpx;
@@ -287,7 +287,7 @@
   display: none;
 }
 .row:active {
-  background: #EDF7F6;
+  background: #F4F3F0;
 }
 .row.picked {
   background: #F0F6FF;
@@ -349,7 +349,7 @@
   color: #D70015;
 }
 .clear:active {
-  background: #EDF7F6;
+  background: #F4F3F0;
 }
 
 /* 底部工具 */
@@ -378,7 +378,7 @@
   background: #E5E5EA;
 }
 .tool:active {
-  background: #EDF7F6;
+  background: #F4F3F0;
 }
 
 .readonly {
@@ -461,12 +461,12 @@
   opacity: 0.85;
 }
 .btn.ghost {
-  background: #EDF7F6;
+  background: #F4F3F0;
   color: #111827;
 }
 .codebox {
   padding: 22rpx;
-  background: #EDF7F6;
+  background: #F4F3F0;
   border-radius: 16rpx;
   font-size: 24rpx;
   line-height: 1.6;
@@ -480,7 +480,7 @@
   min-height: 180rpx;
   padding: 22rpx;
   box-sizing: border-box;
-  background: #EDF7F6;
+  background: #F4F3F0;
   border-radius: 16rpx;
   font-size: 24rpx;
   line-height: 1.6;
@@ -496,13 +496,13 @@
   text-align: center;
   font-size: 24rpx;
   color: rgba(60, 60, 67, 0.73);
-  background: #EDF7F6;
+  background: #F4F3F0;
   border-radius: 14rpx;
   min-height: 88rpx;
   padding: 26rpx 0;
 }
 .mbtn.on {
-  background: #E0F5F2;
+  background: #ECEAE4;
   color: #111827;
   font-weight: 600;
 }

@@ -14,7 +14,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: linear-gradient(180deg, #E9F4FF 0%, #EDF7F6 38%, #EDF7F6 100%);
+  background: linear-gradient(180deg, #E9F4FF 0%, #F4F3F0 38%, #F4F3F0 100%);
 }
 
 .qavatar-wrap {
@@ -139,7 +139,7 @@
   margin: 24rpx 32rpx 0;
   padding: 44rpx 32rpx 0;
   border-radius: 30rpx;
-  background: linear-gradient(150deg, #111827 0%, #1F2937 52%, #0FB5A8 100%);
+  background: linear-gradient(150deg, #111827 0%, #1F2937 52%, #1A1A1A 100%);
   box-shadow: 0 16rpx 40rpx rgba(17, 24, 39, 0.30);
   display: flex;
   flex-direction: column;
@@ -266,14 +266,14 @@
 .trole {
   font-size: 22rpx;
   color: rgba(60, 60, 67, 0.73);
-  background: #EDF7F6;
+  background: #F4F3F0;
   padding: 4rpx 12rpx;
   border-radius: 8rpx;
   flex-shrink: 0;
 }
 .trole.adm {
   color: #111827;
-  background: #E0F5F2;
+  background: #ECEAE4;
   font-weight: 600;
 }
 .chevron {
@@ -358,7 +358,7 @@
   display: none;
 }
 .mrow:active {
-  background: #EDF7F6;
+  background: #F4F3F0;
 }
 .micon {
   font-size: 34rpx;
@@ -394,7 +394,7 @@
   box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
 }
 .logout:active {
-  background: #EDF7F6;
+  background: #F4F3F0;
 }
 
 /* ---------- 弹层 ---------- */
@@ -432,7 +432,7 @@
   line-height: 1.5;
 }
 .bigfield {
-  background: #EDF7F6;
+  background: #F4F3F0;
   border-radius: 20rpx;
   padding: 0 26rpx;
   margin-bottom: 28rpx;
@@ -443,7 +443,7 @@
   color: #000;
 }
 .codeinput-wrap {
-  background: #EDF7F6;
+  background: #F4F3F0;
   border-radius: 20rpx;
   padding: 10rpx 0;
   margin-bottom: 28rpx;
@@ -473,7 +473,7 @@
   opacity: 0.88;
 }
 .btn.ghost {
-  background: #EDF7F6;
+  background: #F4F3F0;
   color: #111827;
 }
 .btn.dim {
@@ -495,7 +495,7 @@
 .autobtn { margin-top: 36rpx; }
 .ghostbtn { background: #fff; color: #111827; margin-top: 20rpx; }
 
-.invitebtn{margin-left:16rpx;padding:0 24rpx;height:56rpx;line-height:56rpx;font-size:26rpx;color:#fff;background:linear-gradient(135deg,#14C8B8,#0A9E92);border-radius:28rpx}
+.invitebtn{margin-left:16rpx;padding:0 24rpx;height:56rpx;line-height:56rpx;font-size:26rpx;color:#fff;background:linear-gradient(135deg,#2B2B2B,#111111);border-radius:28rpx}
 .invitebtn::after{border:none}
 
 /* ---- v7.0 我的页舒展版 ---- */
@@ -554,11 +554,11 @@
 /* ---- v7.5 团队卡两行 + 卡通头像 ---- */
 .teamcard{flex-direction:column;align-items:stretch;gap:0}
 .trow{display:flex;align-items:center;gap:24rpx;width:100%}
-.trow2{display:flex;align-items:center;justify-content:space-between;margin-top:28rpx;padding-top:26rpx;border-top:1rpx solid #EEF3F2;width:100%}
+.trow2{display:flex;align-items:center;justify-content:space-between;margin-top:28rpx;padding-top:26rpx;border-top:1rpx solid #EEEEEC;width:100%}
 .thint{font-size:25rpx;color:#9AA3AD}
 .pendbadge{margin-left:0}
 .invitebtn{width:200rpx;height:68rpx;line-height:68rpx;border-radius:34rpx;font-size:28rpx}
-.qavatarwrap{position:relative;width:176rpx;height:176rpx;border-radius:50%;background:linear-gradient(135deg,#E0F5F2,#BDEEE8);display:flex;align-items:center;justify-content:center;overflow:visible}
+.qavatarwrap{position:relative;width:176rpx;height:176rpx;border-radius:50%;background:linear-gradient(135deg,#ECEAE4,#E3E0D8);display:flex;align-items:center;justify-content:center;overflow:visible}
 .qavatar2{width:176rpx;height:176rpx;border-radius:50%}
 .qavatarEmoji{font-size:96rpx;line-height:1}
 .qavatarBadge{position:absolute;right:2rpx;bottom:2rpx;width:52rpx;height:52rpx;line-height:52rpx;text-align:center;font-size:26rpx;background:#fff;border-radius:50%;box-shadow:0 4rpx 14rpx rgba(0,0,0,.18)}
@@ -569,7 +569,7 @@
 .avsheet{width:100%;background:#fff;border-radius:36rpx 36rpx 0 0;padding:40rpx 36rpx 56rpx;box-sizing:border-box}
 .avtitle{font-size:34rpx;font-weight:700;text-align:center;margin-bottom:32rpx}
 .avgrid{display:flex;flex-wrap:wrap;gap:22rpx;justify-content:center}
-.avcell{width:128rpx;height:128rpx;border-radius:50%;background:#EAF7F5;display:flex;align-items:center;justify-content:center;font-size:68rpx}
-.avcell:active{background:#CDEEE9}
+.avcell{width:128rpx;height:128rpx;border-radius:50%;background:#F0EEE8;display:flex;align-items:center;justify-content:center;font-size:68rpx}
+.avcell:active{background:#E3E0D8}
 .avupload{margin-top:36rpx;height:96rpx;line-height:96rpx;text-align:center;background:#111827;color:#fff;border-radius:48rpx;font-size:31rpx;font-weight:600}
 .avcancel{margin-top:22rpx;height:88rpx;line-height:88rpx;text-align:center;background:#F2F5F4;color:#333;border-radius:44rpx;font-size:30rpx}

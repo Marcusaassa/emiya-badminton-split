@@ -177,7 +177,7 @@
 }
 .eqpanel {
   padding: 20rpx 20rpx 24rpx;
-  background: #EDF7F6;
+  background: #F4F3F0;
   border-radius: 20rpx;
 }
 .eqhead {
@@ -304,7 +304,7 @@
 .hb.off {
   color: rgba(60, 60, 67, 0.76);
   font-weight: 400;
-  background: #EDF7F6;
+  background: #F4F3F0;
 }
 .hb:active {
   opacity: 0.7;

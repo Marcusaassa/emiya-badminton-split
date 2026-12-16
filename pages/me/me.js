@@ -52,10 +52,10 @@ Page({
   uploadAvatar() {
     const that = this
     this.setData({ avatarPicker: false })
-    wx.chooseMedia({
-      count: 1, mediaType: ['image'], sourceType: ['album', 'camera'],
+    wx.chooseImage({
+      count: 1, sizeType: ['compressed'], sourceType: ['album', 'camera'],
       success(r) {
-        const tmp = r.tempFiles && r.tempFiles[0] && r.tempFiles[0].tempFilePath
+        const tmp = r.tempFilePaths && r.tempFilePaths[0]
         if (!tmp) return
         const dest = wx.env.USER_DATA_PATH + '/my-avatar-' + Date.now() + '.jpg'
         wx.getFileSystemManager().copyFile({
@@ -64,10 +64,16 @@ Page({
             try { wx.setStorageSync('emiya_my_avatar', { img: dest }) } catch (err) {}
             that.setData({ avatarImg: dest })
           },
-          fail() { wx.showToast({ title: '保存头像失败', icon: 'none' }) }
+          fail() {
+            try { wx.setStorageSync('emiya_my_avatar', { img: tmp }) } catch (err) {}
+            that.setData({ avatarImg: tmp })
+          }
         })
       },
-      fail() { wx.showToast({ title: '没选到照片', icon: 'none' }) }
+      fail(err) {
+        if (err && /cancel/.test(err.errMsg || '')) return
+        wx.showToast({ title: '选图失败，再试一次', icon: 'none' })
+      }
     })
   },
 

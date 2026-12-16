@@ -1,4 +1,5 @@
 const bill = require('../../utils/bill.js')
+const invite = require('../../utils/invite.js')
 const sync = require('../../utils/sync.js')
 const account = require('../../utils/account.js')
 const perm = require('../../utils/perm.js')
@@ -98,6 +99,7 @@ Page({
   }),
 
   onLoad() {
+    invite.checkInvite(arguments[0])
     let restored = false
     try {
       const saved = wx.getStorageSync(KEY)

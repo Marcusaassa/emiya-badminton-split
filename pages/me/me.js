@@ -33,6 +33,26 @@ Page({
     this.load()
   },
 
+  noop() {},
+
+  onShareAppMessage(res) {
+    const ds = (res && res.target && res.target.dataset) || {}
+    if (ds.code) {
+      return {
+        title: '邀请你加入「' + (ds.name || '羽毛球团队') + '」，点开自动入队看账单 🏸',
+        path: '/pages/index/index?join=' + ds.code
+      }
+    }
+    const team = this.data.teams && this.data.teams[0]
+    if (team) {
+      return {
+        title: '邀请你加入「' + team.name + '」，点开自动入队看账单 🏸',
+        path: '/pages/index/index?join=' + team.code
+      }
+    }
+    return { title: 'Emiya不糊涂 · 羽毛球记账', path: '/pages/index/index' }
+  },
+
   load() {
     const u = account.current()
     if (!u) {

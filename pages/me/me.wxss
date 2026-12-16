@@ -494,3 +494,6 @@
 
 .autobtn { margin-top: 36rpx; }
 .ghostbtn { background: #fff; color: #007AFF; margin-top: 20rpx; }
+
+.invitebtn{margin-left:16rpx;padding:0 24rpx;height:56rpx;line-height:56rpx;font-size:26rpx;color:#fff;background:linear-gradient(135deg,#f0b429,#e07b39);border-radius:28rpx}
+.invitebtn::after{border:none}

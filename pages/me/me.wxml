@@ -49,6 +49,7 @@
       </view>
 
       <view class="qfoot">数据存在腾讯云 · 换设备输账号密码即可找回</view>
+      <view class="verfoot">Emiya不糊涂 v{{appVersion}}</view>
     </view>
   </block>
 
@@ -118,6 +119,11 @@
         <view class="mleft"><view class="mtitle">导出 / 导入数据</view></view>
         <text class="chevron">›</text>
       </view>
+      <view class="mrow">
+        <text class="micon">ℹ️</text>
+        <view class="mleft"><view class="mtitle">版本</view></view>
+        <text class="msub2">v{{appVersion}}</text>
+      </view>
       <view class="mrow" bindtap="clearCache">
         <text class="micon">🧹</text>
         <view class="mleft"><view class="mtitle">清空本机缓存</view></view>
@@ -127,6 +133,7 @@
     </view>
 
     <view class="logout" bindtap="logout">退出登录</view>
+    <view class="verfoot">Emiya不糊涂 v{{appVersion}}</view>
   </block>
 
   <!-- 创建团队 -->

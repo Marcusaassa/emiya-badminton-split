@@ -1,12 +1,14 @@
 const bill = require('../../utils/bill.js')
 const account = require('../../utils/account.js')
 const perm = require('../../utils/perm.js')
+const version = require('../../utils/version.js')
 
 const TINTS = ['blue', 'green', 'orange', 'purple', 'teal']
 
 Page({
   data: {
     user: null,
+    appVersion: version.displayVersion(),
     teams: [],
     acc: '',
     pwd: '',

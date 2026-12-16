@@ -489,3 +489,5 @@
   color: #8A5200;
   line-height: 1.6;
 }
+
+.verfoot { text-align: center; color: #C7C7CC; font-size: 24rpx; padding: 28rpx 0 40rpx; }

@@ -114,6 +114,14 @@
         </view>
         <text class="chevron">›</text>
       </view>
+      <view class="mrow" bindtap="goPoster">
+        <text class="micon">🏆</text>
+        <view class="mleft">
+          <view class="mtitle">年度海报 / 鸽王通缉令</view>
+          <view class="msub">生成图片发群里</view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
       <view class="mrow" bindtap="goHistory">
         <text class="micon">📤</text>
         <view class="mleft"><view class="mtitle">导出 / 导入数据</view></view>

@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="segrow">
+    <view class="seg {{mode === 'annual' ? 'on' : ''}}" data-m="annual" bindtap="onMode">🏆 年度海报</view>
+    <view class="seg {{mode === 'wanted' ? 'on' : ''}}" data-m="wanted" bindtap="onMode">🕊️ 鸽王通缉令</view>
+  </view>
+  <view class="canvaswrap">
+    <canvas type="2d" id="poster" class="poster"></canvas>
+  </view>
+  <view class="empty" wx:if="{{empty}}">{{empty}}</view>
+  <view class="btnrow">
+    <view class="btn" bindtap="save">💾 保存到相册</view>
+    <view class="btn ghost" bindtap="share">📤 发给朋友</view>
+  </view>
+  <view class="hint">保存后发到群里，效果拉满</view>
+</view>

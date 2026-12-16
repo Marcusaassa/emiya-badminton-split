@@ -145,6 +145,19 @@ async function main() {
   assert.ok(elo.titleOf(0, 30).includes('羽神'))
   console.log('Elo K线 ok')
 
+// 年度海报 / 通缉令
+const poster = require('../utils/poster.js')
+const _bills = [
+  { time: '2026-03-01 20:00', total: 60000, court: 40000, ball: 15000, water: 5000, people: 6, ballCount: 8, duration: 2, place: '洛克公园' },
+  { time: '2026-03-08 20:00', total: 50000, court: 35000, ball: 10000, water: 5000, people: 5, ballCount: 6, duration: 2, place: '洛克公园' }
+]
+const _as = poster.annualStats(_bills, [{ a: '阿强', aScore: 21, b: '小明', bScore: 10, win: 'a', playedAt: new Date('2026-03-01').getTime() }], [{ name: '鸽王', count: 3 }], 2026)
+assert(_as.count === 2 && _as.totalText === '¥1100.00' && _as.champ.name === '阿强' && _as.champ.points === 11, 'annualStats')
+assert(_as.pigeonKing.count === 3 && _as.bestMonth.month === 3, 'annualStats king/month')
+const _w = poster.wantedStats([{ name: '鸽王', count: 3 }])
+assert(_w.reward === 30 && _w.crimes.length === 4, 'wantedStats')
+assert(poster.wantedStats([]) === null, 'wantedStats empty')
+console.log('海报 ok')
   console.log('全部通过')
 }
 

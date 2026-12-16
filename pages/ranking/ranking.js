@@ -99,6 +99,9 @@ Page({
       pad(d.getHours()) + ':' + pad(d.getMinutes())
   },
 
+  goAnnual() { wx.navigateTo({ url: '/pages/poster/poster?mode=annual' }) },
+  goWanted() { wx.navigateTo({ url: '/pages/poster/poster?mode=wanted' }) },
+
   onKind(e) {
     const kind = e.currentTarget.dataset.k
     if (kind === this.data.kind) return

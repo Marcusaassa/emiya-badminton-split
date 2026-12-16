@@ -368,6 +368,10 @@ Page({
 
   /* ---------------- 其他 ---------------- */
 
+  goPoster() {
+    wx.navigateTo({ url: '/pages/poster/poster' })
+  },
+
   goMoments() {
     wx.navigateTo({ url: '/pages/moments/moments' })
   },

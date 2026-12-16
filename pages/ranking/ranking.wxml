@@ -12,6 +12,7 @@
 
   <!-- ================= 比分榜 ================= -->
   <block wx:if="{{kind === 'score'}}">
+    <view class="posterbtn gold" bindtap="goAnnual">🏆 生成年度海报</view>
 
     <view class="card formcard">
       <view class="frow">
@@ -145,6 +146,7 @@
       </view>
     </view>
 
+    <view class="posterbtn" bindtap="goWanted">🕊️ 生成鸽王通缉令</view>
     <view class="sheader">鸽子榜</view>
     <view class="empty" wx:if="{{pigeons.length === 0}}">
       <view class="etitle">暂时没人放过鸽子 🎉</view>

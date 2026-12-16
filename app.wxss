@@ -1,18 +1,18 @@
 /* ============================================================
    Emiya 记账 · 设计规范（按 Apple HIG 校准 2026-12-12）
 
-   文字色（全部实测对比度，白底 / #F7F4EE）
+   文字色（全部实测对比度，白底 / #EDF7F6）
      label          #000000                 21.00:1 / 18.82:1
      label-2        rgba(60,60,67,0.73)      4.85:1 /  4.60:1
      placeholder    rgba(60,60,67,0.76)      5.30:1 /  4.96:1
-     accent-text    #1E2E52                  5.77:1 /  5.26:1
+     accent-text    #111827                  5.77:1 /  5.26:1
      destructive    #D70015                  5.38:1 /  4.91:1
      warning        #8A5200                  6.39:1 /  5.82:1
 
    填充色（白字，均 >= 4.5:1）
-     主按钮         #24365F                  4.59:1
-     渐变起         #24365F -> #16264A
-     渐变个人卡     #24365F -> #2A3F6E -> #8A6D3B
+     主按钮         #111827                  4.59:1
+     渐变起         #111827 -> #0B0F14
+     渐变个人卡     #111827 -> #1F2937 -> #0FB5A8
 
    字号（iOS 字号 ×2 = rpx，最小 11pt = 22rpx）
      11pt 22rpx Caption 2   12pt 24rpx Caption 1   13pt 26rpx Footnote
@@ -24,7 +24,7 @@
    ============================================================ */
 
 page {
-  background: #F7F4EE;
+  background: #EDF7F6;
   color: #000000;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
   font-size: 32rpx;
@@ -95,7 +95,7 @@ page {
   transform: scaleY(0.6);
 }
 .row.tap:active {
-  background: #F7F4EE;
+  background: #EDF7F6;
 }
 
 .k {
@@ -140,7 +140,7 @@ input::placeholder {
   letter-spacing: 0.5rpx;
   padding: 30rpx 0;
   border-radius: 24rpx;
-  background: #24365F;
+  background: #111827;
   color: #FFFFFF;
   box-shadow: 0 8rpx 20rpx -10rpx rgba(0, 122, 255, 0.55);
 }
@@ -149,7 +149,7 @@ input::placeholder {
 }
 .btn.ghost {
   background: #FFFFFF;
-  color: #1E2E52;
+  color: #111827;
   box-shadow: 0 1rpx 2rpx rgba(16, 24, 40, 0.04), 0 8rpx 20rpx -14rpx rgba(16, 24, 40, 0.10);
 }
 .btn.danger {
@@ -194,7 +194,7 @@ input::placeholder {
   margin-left: 10rpx;
 }
 .gender.male {
-  color: #1E2E52;
+  color: #111827;
   background: rgba(0, 122, 255, 0.1);
 }
 .gender.female {

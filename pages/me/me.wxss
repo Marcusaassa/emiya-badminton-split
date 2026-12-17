@@ -91,3 +91,8 @@ page{background:#F2F2F7}
 .qavatarwrap{position:relative}
 .qavatarBadge{position:absolute;right:-6rpx;bottom:-6rpx;font-size:30rpx;background:#fff;border-radius:50%;padding:6rpx;box-shadow:0 2rpx 10rpx rgba(0,0,0,.12)}
 .menucard{margin-top:36rpx}
+
+/* v8.7 纵向排版修正 */
+.tinfo{display:flex;flex-direction:column;justify-content:center}
+.mleft{display:flex;flex-direction:column;justify-content:center}
+.mrow{gap:20rpx}

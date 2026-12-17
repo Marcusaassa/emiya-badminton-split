@@ -601,3 +601,15 @@
 .acard.join{background:rgba(255,255,255,.55);backdrop-filter:blur(24rpx);-webkit-backdrop-filter:blur(24rpx);border:1rpx solid rgba(255,255,255,.75);box-shadow:0 18rpx 42rpx rgba(74,124,168,.18),inset 0 1rpx 0 rgba(255,255,255,.9)}
 .invitebtn{background:linear-gradient(135deg,rgba(143,187,220,.95),rgba(94,151,196,.95));border:1rpx solid rgba(255,255,255,.6);box-shadow:0 12rpx 28rpx rgba(74,124,168,.30),inset 0 1rpx 0 rgba(255,255,255,.65)}
 .logout{background:rgba(255,255,255,.5);backdrop-filter:blur(20rpx);-webkit-backdrop-filter:blur(20rpx);border:1rpx solid rgba(255,255,255,.7)}
+
+/* v8.1 Skyline毛玻璃(hellogitd/uiskills glassmorphism skill) */
+.page{padding-top:110rpx;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60rpx);opacity:.85}
+.blob1{width:520rpx;height:520rpx;background:#7FB8E8;top:-160rpx;right:-140rpx}
+.blob2{width:460rpx;height:460rpx;background:#A8D8F0;top:520rpx;left:-200rpx}
+.blob3{width:420rpx;height:420rpx;background:#8FC7E8;bottom:-120rpx;right:-100rpx}
+.qhero,.teamcard,.menucard,.acard,.logout{position:relative;z-index:1;overflow:hidden}
+.teamcard,.menucard{background:rgba(255,255,255,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1rpx solid rgba(255,255,255,.55);box-shadow:0 22rpx 52rpx rgba(74,124,168,.22),inset 0 1rpx 0 rgba(255,255,255,.85)}
+.acard.join{background:rgba(255,255,255,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1rpx solid rgba(255,255,255,.55)}
+.qhero{background:linear-gradient(150deg,rgba(120,175,220,.72),rgba(94,151,196,.78) 60%,rgba(74,124,168,.85));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1rpx solid rgba(255,255,255,.6)}
+.logout{background:rgba(255,255,255,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}

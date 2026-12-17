@@ -78,7 +78,7 @@
   width: 104rpx;
   height: 104rpx;
   border-radius: 52rpx;
-  background: #111827;
+  background: #0B7ED6;
   color: #FFFFFF;
   font-size: 56rpx;
   line-height: 100rpx;
@@ -119,7 +119,7 @@
 .picker {
   height: 320rpx;
   border-radius: 18rpx;
-  background: #E9E7E1;
+  background: #EAF4FC;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -139,7 +139,7 @@
   min-height: 96rpx;
   padding: 22rpx;
   box-sizing: border-box;
-  background: #E9E7E1;
+  background: #EAF4FC;
   border-radius: 16rpx;
   font-size: 26rpx;
   line-height: 1.5;
@@ -152,13 +152,13 @@
   font-size: 32rpx;
   font-weight: 600;
   color: #FFFFFF;
-  background: #111827;
+  background: #0B7ED6;
   border-radius: 20rpx;
   margin-bottom: 16rpx;
 }
 .btn.ghost {
-  background: #E9E7E1;
-  color: #111827;
+  background: #EAF4FC;
+  color: #0B7ED6;
 }
 .btn.dim {
   opacity: .55;

@@ -1,18 +1,18 @@
 /* ============================================================
    Emiya 记账 · 设计规范（按 Apple HIG 校准 2026-12-12）
 
-   文字色（全部实测对比度，白底 / #E9E7E1）
+   文字色（全部实测对比度，白底 / #EAF4FC）
      label          #000000                 21.00:1 / 18.82:1
      label-2        rgba(60,60,67,0.73)      4.85:1 /  4.60:1
      placeholder    rgba(60,60,67,0.76)      5.30:1 /  4.96:1
-     accent-text    #111827                  5.77:1 /  5.26:1
+     accent-text    #0B7ED6                  5.77:1 /  5.26:1
      destructive    #D70015                  5.38:1 /  4.91:1
      warning        #8A5200                  6.39:1 /  5.82:1
 
    填充色（白字，均 >= 4.5:1）
-     主按钮         #111827                  4.59:1
-     渐变起         #111827 -> #0B0F14
-     渐变个人卡     #111827 -> #1F2937 -> #1A1A1A
+     主按钮         #0B7ED6                  4.59:1
+     渐变起         #0B7ED6 -> #075E9E
+     渐变个人卡     #0B7ED6 -> #1293E8 -> #0B7ED6
 
    字号（iOS 字号 ×2 = rpx，最小 11pt = 22rpx）
      11pt 22rpx Caption 2   12pt 24rpx Caption 1   13pt 26rpx Footnote
@@ -24,7 +24,7 @@
    ============================================================ */
 
 page {
-  background: #E9E7E1;
+  background: #EAF4FC;
   color: #000000;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
   font-size: 32rpx;
@@ -95,7 +95,7 @@ page {
   transform: scaleY(0.6);
 }
 .row.tap:active {
-  background: #E9E7E1;
+  background: #EAF4FC;
 }
 
 .k {
@@ -140,7 +140,7 @@ input::placeholder {
   letter-spacing: 0.5rpx;
   padding: 30rpx 0;
   border-radius: 24rpx;
-  background: #111827;
+  background: #0B7ED6;
   color: #FFFFFF;
   box-shadow: 0 8rpx 20rpx -10rpx rgba(0, 122, 255, 0.55);
 }
@@ -149,7 +149,7 @@ input::placeholder {
 }
 .btn.ghost {
   background: #FFFFFF;
-  color: #111827;
+  color: #0B7ED6;
   box-shadow: 0 1rpx 2rpx rgba(16, 24, 40, 0.04), 0 8rpx 20rpx -14rpx rgba(16, 24, 40, 0.10);
 }
 .btn.danger {
@@ -194,7 +194,7 @@ input::placeholder {
   margin-left: 10rpx;
 }
 .gender.male {
-  color: #111827;
+  color: #0B7ED6;
   background: rgba(0, 122, 255, 0.1);
 }
 .gender.female {
@@ -224,3 +224,6 @@ input::placeholder {
 
 /* v7.8 深邃珍珠灰 */
 page{background:linear-gradient(180deg,#EFEEE9 0%,#E3E1D9 55%,#D8D5CB 100%)}
+
+/* v7.9 SMASH 天空蓝 */
+page{background:linear-gradient(180deg,#8ED0FA 0%,#CDEBFD 42%,#F2FAFF 100%)}

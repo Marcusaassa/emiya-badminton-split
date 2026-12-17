@@ -21,7 +21,7 @@
 }
 .teampick {
   font-size: 28rpx;
-  color: #5E97C4;
+  color: #C15F3C;
   font-weight: 600;
   min-height: 88rpx;
   padding: 26rpx 0 26rpx 16rpx;
@@ -150,7 +150,7 @@
   flex: 1;
 }
 .eact {
-  color: #5E97C4;
+  color: #C15F3C;
 }
 .cloudbar {
   display: flex;
@@ -169,7 +169,7 @@
   flex: 1;
 }
 .cact {
-  color: #5E97C4;
+  color: #C15F3C;
 }
 
 /* 导出选择条 */
@@ -187,7 +187,7 @@
   display: flex;
   align-items: center;
   gap: 12rpx;
-  color: #5E97C4;
+  color: #C15F3C;
 }
 .exmid {
   flex: 1;
@@ -196,7 +196,7 @@
   font-size: 24rpx;
 }
 .exbtn {
-  color: #5E97C4;
+  color: #C15F3C;
   font-weight: 600;
 }
 .excancel {
@@ -214,8 +214,8 @@
   flex-shrink: 0;
 }
 .check.on {
-  background: #5E97C4;
-  border-color: #5E97C4;
+  background: #C15F3C;
+  border-color: #C15F3C;
 }
 .check.on::after {
   content: '';
@@ -366,7 +366,7 @@
   padding: 26rpx 0;
   text-align: center;
   font-size: 30rpx;
-  color: #5E97C4;
+  color: #C15F3C;
 }
 .tool + .tool::before {
   content: '';
@@ -444,7 +444,7 @@
 }
 .sv {
   font-size: 32rpx;
-  color: #5E97C4;
+  color: #C15F3C;
 }
 .btn {
   margin-top: 20rpx;
@@ -453,7 +453,7 @@
   text-align: center;
   font-size: 32rpx;
   color: #FFFFFF;
-  background: #5E97C4;
+  background: #C15F3C;
   border-radius: 20rpx;
   font-weight: 600;
 }
@@ -462,7 +462,7 @@
 }
 .btn.ghost {
   background: #EAF4FC;
-  color: #5E97C4;
+  color: #C15F3C;
 }
 .codebox {
   padding: 22rpx;
@@ -503,19 +503,19 @@
 }
 .mbtn.on {
   background: #D6EAF9;
-  color: #5E97C4;
+  color: #C15F3C;
   font-weight: 600;
 }
 
 .report .rtitle { flex: 1; text-align: center; font-weight: 600; font-size: 30rpx; }
-.rshift { color: #5E97C4; font-size: 40rpx; padding: 0 24rpx; }
+.rshift { color: #C15F3C; font-size: 40rpx; padding: 0 24rpx; }
 .trend { display: flex; align-items: flex-end; padding: 16rpx 24rpx 4rpx; }
 .tcol { flex: 1; display: flex; flex-direction: column; align-items: center; }
 .tbarwrap { height: 120rpx; width: 36rpx; display: flex; align-items: flex-end; }
-.tbar { width: 100%; min-height: 4rpx; background: #5E97C4; border-radius: 6rpx 6rpx 0 0; }
+.tbar { width: 100%; min-height: 4rpx; background: #C15F3C; border-radius: 6rpx 6rpx 0 0; }
 .tlabel { font-size: 22rpx; color: rgba(60,60,67,.6); margin-top: 6rpx; }
 .ractions { justify-content: space-around; }
-.rbtn { color: #5E97C4; font-size: 28rpx; padding: 8rpx 24rpx; }
+.rbtn { color: #C15F3C; font-size: 28rpx; padding: 8rpx 24rpx; }
 
 .reportentry .reicon { font-size: 44rpx; margin-right: 20rpx; }
 .retext { flex: 1; display: flex; flex-direction: column; }

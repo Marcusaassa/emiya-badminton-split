@@ -65,7 +65,7 @@
   margin-top: 20rpx;
   height: 88rpx;
   border-radius: 18rpx;
-  background: #5E97C4;
+  background: #C15F3C;
   color: #FFFFFF;
   font-size: 30rpx;
   font-weight: 600;
@@ -105,7 +105,7 @@
 .wval {
   font-size: 28rpx;
   font-weight: 700;
-  color: #5E97C4;
+  color: #C15F3C;
 }
 
 /* 比赛记录 */
@@ -143,7 +143,7 @@
   color: rgba(60, 60, 67, 0.73);
 }
 .wintxt {
-  color: #5E97C4;
+  color: #C15F3C;
   font-weight: 700;
 }
 .msep {
@@ -190,7 +190,7 @@
   align-items: center;
   justify-content: center;
   font-size: 32rpx;
-  color: #5E97C4;
+  color: #C15F3C;
   line-height: 1;
 }
 .pbtn:active {
@@ -228,7 +228,7 @@
 .tnow {
   margin-left: auto;
   font-size: 24rpx;
-  color: #5E97C4;
+  color: #C15F3C;
   padding: 20rpx 14rpx;
 }
 
@@ -253,7 +253,7 @@
 /* ---- 头像 ---- */
 .pavatar {
   position: relative; width: 104rpx; height: 104rpx; border-radius: 50%;
-  background: linear-gradient(135deg, #5E97C4, #34C759); color: #fff;
+  background: linear-gradient(135deg, #C15F3C, #34C759); color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-size: 44rpx; font-weight: 700; flex-shrink: 0;
   border: 4rpx solid #fff; box-shadow: 0 6rpx 18rpx rgba(0,0,0,.18);

@@ -78,7 +78,7 @@
   width: 104rpx;
   height: 104rpx;
   border-radius: 52rpx;
-  background: #5E97C4;
+  background: #C15F3C;
   color: #FFFFFF;
   font-size: 56rpx;
   line-height: 100rpx;
@@ -152,13 +152,13 @@
   font-size: 32rpx;
   font-weight: 600;
   color: #FFFFFF;
-  background: #5E97C4;
+  background: #C15F3C;
   border-radius: 20rpx;
   margin-bottom: 16rpx;
 }
 .btn.ghost {
   background: #EAF4FC;
-  color: #5E97C4;
+  color: #C15F3C;
 }
 .btn.dim {
   opacity: .55;

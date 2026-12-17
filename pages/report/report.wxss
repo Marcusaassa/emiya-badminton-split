@@ -1,12 +1,12 @@
 .page { padding: 24rpx; }
 .monthbar { display: flex; align-items: center; justify-content: space-between; padding: 8rpx 0 20rpx; }
-.shift { color: #C15F3C; font-size: 56rpx; padding: 0 32rpx; }
+.shift { color: #1B5E4B; font-size: 56rpx; padding: 0 32rpx; }
 .monthmid { display: flex; flex-direction: column; align-items: center; }
 .month { font-size: 44rpx; font-weight: 700; }
 .monthsub { font-size: 24rpx; color: rgba(60,60,67,.6); margin-top: 4rpx; }
 
 .hero {
-  background: linear-gradient(135deg, #C15F3C, #34C759);
+  background: linear-gradient(135deg, #1B5E4B, #2E9E6B);
   border-radius: 28rpx; padding: 44rpx 0 36rpx;
   display: flex; flex-direction: column; align-items: center;
   opacity: 0; transform: translateY(24rpx) scale(.97);
@@ -60,7 +60,7 @@
   width: 100%; min-height: 6rpx; border-radius: 10rpx 10rpx 0 0;
   background: #B9D9FF; transition: height .7s cubic-bezier(.22,1,.36,1);
 }
-.tbar.cur { background: linear-gradient(180deg, #34C759, #C15F3C); }
+.tbar.cur { background: linear-gradient(180deg, #2E9E6B, #1B5E4B); }
 .tlabel { font-size: 24rpx; margin-top: 10rpx; }
 .tcount { font-size: 20rpx; color: rgba(60,60,67,.55); }
 
@@ -72,9 +72,9 @@
 .actions { display: flex; gap: 20rpx; margin: 28rpx 0 12rpx; }
 .btn {
   flex: 1; text-align: center; padding: 26rpx 0; border-radius: 24rpx;
-  background: #fff; color: #C15F3C; font-size: 30rpx; font-weight: 600;
+  background: #fff; color: #1B5E4B; font-size: 30rpx; font-weight: 600;
 }
-.btn.primary { background: #C15F3C; color: #fff; }
+.btn.primary { background: #1B5E4B; color: #fff; }
 
 .segbar { display: flex; background: #E9E9EE; border-radius: 16rpx; padding: 6rpx; margin-bottom: 8rpx; }
 .seg { flex: 1; text-align: center; padding: 14rpx 0; font-size: 28rpx; color: rgba(60,60,67,.7); border-radius: 12rpx; }

@@ -17,11 +17,11 @@
   font-size: 64rpx;
   font-weight: 700;
   letter-spacing: -1.6rpx;
-  color: #000000;
+  color: #16211D;
 }
 .teampick {
   font-size: 28rpx;
-  color: #C15F3C;
+  color: #1B5E4B;
   font-weight: 600;
   min-height: 88rpx;
   padding: 26rpx 0 26rpx 16rpx;
@@ -74,7 +74,7 @@
   right: 0;
   bottom: 0;
   height: 1rpx;
-  background: #E5E5EA;
+  background: #E7E5DE;
 }
 .grow:last-child::after {
   display: none;
@@ -94,13 +94,13 @@
 }
 .glabel {
   font-size: 32rpx;
-  color: #000000;
+  color: #16211D;
 }
 .gbig {
   font-size: 56rpx;
   font-weight: 700;
   letter-spacing: -1.6rpx;
-  color: #000000;
+  color: #16211D;
   font-variant-numeric: tabular-nums;
 }
 .gval {
@@ -124,7 +124,7 @@
   border-radius: 20rpx;
 }
 .quip:active {
-  background: #EAF4FC;
+  background: #F7F5F0;
 }
 .qtext {
   font-size: 24rpx;
@@ -150,7 +150,7 @@
   flex: 1;
 }
 .eact {
-  color: #C15F3C;
+  color: #1B5E4B;
 }
 .cloudbar {
   display: flex;
@@ -169,7 +169,7 @@
   flex: 1;
 }
 .cact {
-  color: #C15F3C;
+  color: #1B5E4B;
 }
 
 /* 导出选择条 */
@@ -187,7 +187,7 @@
   display: flex;
   align-items: center;
   gap: 12rpx;
-  color: #C15F3C;
+  color: #1B5E4B;
 }
 .exmid {
   flex: 1;
@@ -196,7 +196,7 @@
   font-size: 24rpx;
 }
 .exbtn {
-  color: #C15F3C;
+  color: #1B5E4B;
   font-weight: 600;
 }
 .excancel {
@@ -209,13 +209,13 @@
   width: 44rpx;
   height: 44rpx;
   border-radius: 50%;
-  border: 2rpx solid #C7C7CC;
+  border: 2rpx solid #C9CFC9;
   box-sizing: border-box;
   flex-shrink: 0;
 }
 .check.on {
-  background: #C15F3C;
-  border-color: #C15F3C;
+  background: #1B5E4B;
+  border-color: #1B5E4B;
 }
 .check.on::after {
   content: '';
@@ -236,7 +236,7 @@
 }
 .etitle {
   font-size: 32rpx;
-  color: #000000;
+  color: #16211D;
   font-weight: 600;
 }
 .esub {
@@ -281,13 +281,13 @@
   right: 0;
   bottom: 0;
   height: 1rpx;
-  background: #E5E5EA;
+  background: #E7E5DE;
 }
 .swipe:last-child .row::after {
   display: none;
 }
 .row:active {
-  background: #EAF4FC;
+  background: #F7F5F0;
 }
 .row.picked {
   background: #F0F6FF;
@@ -302,7 +302,7 @@
   gap: 10rpx;
   font-size: 32rpx;
   font-weight: 600;
-  color: #000000;
+  color: #16211D;
   letter-spacing: -0.4rpx;
 }
 .rweek {
@@ -329,12 +329,12 @@
 .rval {
   font-size: 34rpx;
   font-weight: 600;
-  color: #000000;
+  color: #16211D;
   font-variant-numeric: tabular-nums;
 }
 .chevron {
   font-size: 34rpx;
-  color: #C7C7CC;
+  color: #C9CFC9;
   line-height: 1;
 }
 
@@ -349,7 +349,7 @@
   color: #D70015;
 }
 .clear:active {
-  background: #EAF4FC;
+  background: #F7F5F0;
 }
 
 /* 底部工具 */
@@ -366,7 +366,7 @@
   padding: 26rpx 0;
   text-align: center;
   font-size: 30rpx;
-  color: #C15F3C;
+  color: #1B5E4B;
 }
 .tool + .tool::before {
   content: '';
@@ -375,10 +375,10 @@
   top: 20rpx;
   bottom: 20rpx;
   width: 1rpx;
-  background: #E5E5EA;
+  background: #E7E5DE;
 }
 .tool:active {
-  background: #EAF4FC;
+  background: #F7F5F0;
 }
 
 .readonly {
@@ -421,7 +421,7 @@
 .sheettitle {
   font-size: 34rpx;
   font-weight: 700;
-  color: #000000;
+  color: #16211D;
   margin-bottom: 10rpx;
   letter-spacing: -0.5rpx;
 }
@@ -436,15 +436,15 @@
   align-items: center;
   justify-content: space-between;
   min-height: 96rpx;
-  border-bottom: 1rpx solid #E5E5EA;
+  border-bottom: 1rpx solid #E7E5DE;
 }
 .sk {
   font-size: 32rpx;
-  color: #000000;
+  color: #16211D;
 }
 .sv {
   font-size: 32rpx;
-  color: #C15F3C;
+  color: #1B5E4B;
 }
 .btn {
   margin-top: 20rpx;
@@ -453,7 +453,7 @@
   text-align: center;
   font-size: 32rpx;
   color: #FFFFFF;
-  background: #C15F3C;
+  background: #1B5E4B;
   border-radius: 20rpx;
   font-weight: 600;
 }
@@ -461,12 +461,12 @@
   opacity: 0.85;
 }
 .btn.ghost {
-  background: #EAF4FC;
-  color: #C15F3C;
+  background: #F7F5F0;
+  color: #1B5E4B;
 }
 .codebox {
   padding: 22rpx;
-  background: #EAF4FC;
+  background: #F7F5F0;
   border-radius: 16rpx;
   font-size: 24rpx;
   line-height: 1.6;
@@ -480,7 +480,7 @@
   min-height: 180rpx;
   padding: 22rpx;
   box-sizing: border-box;
-  background: #EAF4FC;
+  background: #F7F5F0;
   border-radius: 16rpx;
   font-size: 24rpx;
   line-height: 1.6;
@@ -496,26 +496,26 @@
   text-align: center;
   font-size: 24rpx;
   color: rgba(60, 60, 67, 0.73);
-  background: #EAF4FC;
+  background: #F7F5F0;
   border-radius: 14rpx;
   min-height: 88rpx;
   padding: 26rpx 0;
 }
 .mbtn.on {
   background: #D6EAF9;
-  color: #C15F3C;
+  color: #1B5E4B;
   font-weight: 600;
 }
 
 .report .rtitle { flex: 1; text-align: center; font-weight: 600; font-size: 30rpx; }
-.rshift { color: #C15F3C; font-size: 40rpx; padding: 0 24rpx; }
+.rshift { color: #1B5E4B; font-size: 40rpx; padding: 0 24rpx; }
 .trend { display: flex; align-items: flex-end; padding: 16rpx 24rpx 4rpx; }
 .tcol { flex: 1; display: flex; flex-direction: column; align-items: center; }
 .tbarwrap { height: 120rpx; width: 36rpx; display: flex; align-items: flex-end; }
-.tbar { width: 100%; min-height: 4rpx; background: #C15F3C; border-radius: 6rpx 6rpx 0 0; }
+.tbar { width: 100%; min-height: 4rpx; background: #1B5E4B; border-radius: 6rpx 6rpx 0 0; }
 .tlabel { font-size: 22rpx; color: rgba(60,60,67,.6); margin-top: 6rpx; }
 .ractions { justify-content: space-around; }
-.rbtn { color: #C15F3C; font-size: 28rpx; padding: 8rpx 24rpx; }
+.rbtn { color: #1B5E4B; font-size: 28rpx; padding: 8rpx 24rpx; }
 
 .reportentry .reicon { font-size: 44rpx; margin-right: 20rpx; }
 .retext { flex: 1; display: flex; flex-direction: column; }

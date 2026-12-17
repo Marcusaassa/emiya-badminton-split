@@ -1,5 +1,5 @@
 /* v8.5 iOS风格干净重写 */
-page{background:#FAF9F6}
+page{background:#F7F5F0}
 .page{min-height:100vh;padding:110rpx 32rpx 80rpx;box-sizing:border-box}
 .blob,.courtline,.courtline2{display:none}
 /* 头部 */
@@ -9,78 +9,78 @@ page{background:#FAF9F6}
 .qavatarEmoji{font-size:72rpx}
 .qavatarBadge{position:absolute}
 .qnick{font-size:54rpx;font-weight:700;color:#000;margin-top:30rpx;letter-spacing:0}
-.qsub2,.qsub{font-size:28rpx;color:#8E8E93;margin-top:10rpx}
+.qsub2,.qsub{font-size:28rpx;color:#7D8580;margin-top:10rpx}
 .qstats{display:flex;gap:16rpx;margin-top:36rpx}
 .qstat{flex:1;background:#fff;border-radius:24rpx;padding:26rpx 0;text-align:center}
 .qsn{font-size:40rpx;font-weight:700;color:#000}
-.qsl{font-size:24rpx;color:#8E8E93;margin-top:6rpx}
+.qsl{font-size:24rpx;color:#7D8580;margin-top:6rpx}
 /* 分组 */
-.sechead{display:flex;align-items:center;gap:12rpx;font-size:26rpx;color:#8E8E93;margin:52rpx 8rpx 18rpx}
+.sechead{display:flex;align-items:center;gap:12rpx;font-size:26rpx;color:#7D8580;margin:52rpx 8rpx 18rpx}
 .secnum{background:#FF3B30;color:#fff;font-size:22rpx;border-radius:999rpx;padding:2rpx 14rpx}
 .teamcard{background:#fff;border-radius:24rpx;padding:30rpx;margin-bottom:20rpx}
 .tinfo{display:flex;align-items:center;gap:22rpx}
-.tavatar{width:88rpx;height:88rpx;border-radius:22rpx;background:#FAF9F6;display:flex;align-items:center;justify-content:center;font-size:48rpx;flex-shrink:0}
+.tavatar{width:88rpx;height:88rpx;border-radius:22rpx;background:#F7F5F0;display:flex;align-items:center;justify-content:center;font-size:48rpx;flex-shrink:0}
 .tname{font-size:34rpx;font-weight:600;color:#000}
-.tmeta{font-size:25rpx;color:#8E8E93;margin-top:6rpx}
-.thint{font-size:25rpx;color:#8E8E93;margin-top:20rpx}
-.invitebtn{background:#C15F3C;color:#fff;font-size:27rpx;font-weight:600;border-radius:999rpx;padding:16rpx 36rpx;margin-top:22rpx;display:inline-block}
+.tmeta{font-size:25rpx;color:#7D8580;margin-top:6rpx}
+.thint{font-size:25rpx;color:#7D8580;margin-top:20rpx}
+.invitebtn{background:#1B5E4B;color:#fff;font-size:27rpx;font-weight:600;border-radius:999rpx;padding:16rpx 36rpx;margin-top:22rpx;display:inline-block}
 .pendbadge{background:#FF9500;color:#fff;font-size:22rpx;border-radius:999rpx;padding:4rpx 16rpx}
 .actions{display:flex;gap:20rpx}
 .acard{flex:1;border-radius:24rpx;padding:34rpx 28rpx;display:flex;align-items:center;gap:18rpx}
-.acard.create{background:#C15F3C}
+.acard.create{background:#1B5E4B}
 .acard.join{background:#fff}
 .aicon{font-size:40rpx}
 .atext{font-size:31rpx;font-weight:600;color:#000}
 .acard.create .atext{color:#fff}
-.acard.join .atext{color:#C15F3C}
+.acard.join .atext{color:#1B5E4B}
 .menucard{background:#fff;border-radius:24rpx;padding:6rpx 30rpx}
-.mrow{display:flex;align-items:center;justify-content:space-between;padding:30rpx 0;border-bottom:1rpx solid #E5E5EA}
+.mrow{display:flex;align-items:center;justify-content:space-between;padding:30rpx 0;border-bottom:1rpx solid #E7E5DE}
 .mrow:last-child{border-bottom:none}
 .mleft{display:flex;align-items:center;gap:20rpx}
 .micon{font-size:36rpx}
 .mtitle{font-size:32rpx;color:#000}
-.msub{font-size:25rpx;color:#8E8E93;margin-top:4rpx}
-.chevron{color:#C7C7CC;font-size:32rpx}
+.msub{font-size:25rpx;color:#7D8580;margin-top:4rpx}
+.chevron{color:#C9CFC9;font-size:32rpx}
 .logout{background:#fff;border-radius:24rpx;padding:32rpx;text-align:center;font-size:32rpx;color:#FF3B30;margin-top:44rpx}
-.tip{font-size:25rpx;color:#8E8E93;text-align:center;margin-top:28rpx}
+.tip{font-size:25rpx;color:#7D8580;text-align:center;margin-top:28rpx}
 /* 登录 */
 .qlogin{padding-top:80rpx}
 .qavatar-wrap{width:160rpx;height:160rpx;border-radius:40rpx;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 8rpx 32rpx rgba(0,0,0,.08)}
 .qavatar{width:120rpx;height:120rpx}
 .qtitle{font-size:52rpx;font-weight:700;color:#000;text-align:center;margin-top:40rpx}
 .qlogin .qsub{text-align:center}
-.qbtn{background:#C15F3C;color:#fff;font-size:34rpx;font-weight:600;border-radius:28rpx;padding:34rpx;text-align:center;margin-top:56rpx}
+.qbtn{background:#1B5E4B;color:#fff;font-size:34rpx;font-weight:600;border-radius:28rpx;padding:34rpx;text-align:center;margin-top:56rpx}
 .qbtn.dim{opacity:.5}
-.qhelp{font-size:26rpx;color:#8E8E93;text-align:center;margin-top:20rpx}
+.qhelp{font-size:26rpx;color:#7D8580;text-align:center;margin-top:20rpx}
 .qfield{display:flex;align-items:center;gap:16rpx;background:#fff;border-radius:24rpx;padding:28rpx;margin-top:44rpx}
 .qicon{font-size:34rpx}
 .qinput{flex:1;font-size:31rpx;color:#000}
-.qdiv{display:flex;align-items:center;gap:24rpx;color:#C7C7CC;font-size:25rpx;margin:44rpx 0}
-.qfoot{font-size:25rpx;color:#8E8E93;text-align:center;margin-top:40rpx}
-.ghostbtn{border:1rpx solid #D1D1D6;color:#C15F3C;border-radius:28rpx;padding:30rpx;text-align:center;font-size:32rpx;background:#fff}
+.qdiv{display:flex;align-items:center;gap:24rpx;color:#C9CFC9;font-size:25rpx;margin:44rpx 0}
+.qfoot{font-size:25rpx;color:#7D8580;text-align:center;margin-top:40rpx}
+.ghostbtn{border:1rpx solid #D1D1D6;color:#1B5E4B;border-radius:28rpx;padding:30rpx;text-align:center;font-size:32rpx;background:#fff}
 /* 弹窗 */
 .mask,.avmask{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99}
 .sheet,.avsheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:36rpx 36rpx 0 0;padding:40rpx 36rpx 64rpx;z-index:100}
 .sheetbar{width:72rpx;height:8rpx;border-radius:999rpx;background:#D1D1D6;margin:0 auto 32rpx}
 .shead{font-size:38rpx;font-weight:700;color:#000}
-.ssub{font-size:27rpx;color:#8E8E93;margin-top:12rpx}
+.ssub{font-size:27rpx;color:#7D8580;margin-top:12rpx}
 .bigfield{margin-top:32rpx}
-.biginput{background:#FAF9F6;border-radius:20rpx;padding:28rpx;font-size:32rpx;color:#000}
+.biginput{background:#F7F5F0;border-radius:20rpx;padding:28rpx;font-size:32rpx;color:#000}
 .codeinput-wrap{display:flex;gap:16rpx;margin-top:32rpx}
-.codeinput{flex:1;background:#FAF9F6;border-radius:20rpx;padding:28rpx;font-size:34rpx;color:#000;text-align:center}
-.btn{background:#C15F3C;color:#fff;font-size:33rpx;font-weight:600;border-radius:28rpx;padding:32rpx;text-align:center;margin-top:36rpx}
-.btn.ghost{background:#FAF9F6;color:#000}
+.codeinput{flex:1;background:#F7F5F0;border-radius:20rpx;padding:28rpx;font-size:34rpx;color:#000;text-align:center}
+.btn{background:#1B5E4B;color:#fff;font-size:33rpx;font-weight:600;border-radius:28rpx;padding:32rpx;text-align:center;margin-top:36rpx}
+.btn.ghost{background:#F7F5F0;color:#000}
 .avtitle{font-size:36rpx;font-weight:700;color:#000;text-align:center}
 .avgrid{display:flex;flex-wrap:wrap;gap:24rpx;margin-top:40rpx;justify-content:center}
-.avcell{width:120rpx;height:120rpx;border-radius:50%;background:#FAF9F6;display:flex;align-items:center;justify-content:center;font-size:60rpx}
-.avupload{background:#C15F3C;color:#fff;font-size:32rpx;font-weight:600;border-radius:28rpx;padding:30rpx;text-align:center;margin-top:44rpx}
-.avcancel{font-size:32rpx;color:#8E8E93;text-align:center;padding:30rpx}
+.avcell{width:120rpx;height:120rpx;border-radius:50%;background:#F7F5F0;display:flex;align-items:center;justify-content:center;font-size:60rpx}
+.avupload{background:#1B5E4B;color:#fff;font-size:32rpx;font-weight:600;border-radius:28rpx;padding:30rpx;text-align:center;margin-top:44rpx}
+.avcancel{font-size:32rpx;color:#7D8580;text-align:center;padding:30rpx}
 
 /* v8.6 补齐结构类 */
 .trow{display:flex;align-items:center;gap:22rpx}
 .tinfo{flex:1;min-width:0}
-.trole{font-size:24rpx;color:#8E8E93;background:#FAF9F6;border-radius:999rpx;padding:8rpx 20rpx;flex-shrink:0}
-.trole.adm{color:#C15F3C;background:#F7E8E0}
+.trole{font-size:24rpx;color:#7D8580;background:#F7F5F0;border-radius:999rpx;padding:8rpx 20rpx;flex-shrink:0}
+.trole.adm{color:#1B5E4B;background:#E4EFE9}
 .trole.pend{color:#FF9500;background:#FFF4E5}
 .trow2{display:flex;align-items:center;justify-content:space-between;gap:20rpx;margin-top:22rpx}
 .thint{margin-top:0;flex:1}

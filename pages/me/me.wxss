@@ -75,3 +75,19 @@ page{background:#F2F2F7}
 .avcell{width:120rpx;height:120rpx;border-radius:50%;background:#F2F2F7;display:flex;align-items:center;justify-content:center;font-size:60rpx}
 .avupload{background:#007AFF;color:#fff;font-size:32rpx;font-weight:600;border-radius:28rpx;padding:30rpx;text-align:center;margin-top:44rpx}
 .avcancel{font-size:32rpx;color:#8E8E93;text-align:center;padding:30rpx}
+
+/* v8.6 补齐结构类 */
+.trow{display:flex;align-items:center;gap:22rpx}
+.tinfo{flex:1;min-width:0}
+.trole{font-size:24rpx;color:#8E8E93;background:#F2F2F7;border-radius:999rpx;padding:8rpx 20rpx;flex-shrink:0}
+.trole.adm{color:#007AFF;background:#E8F2FF}
+.trole.pend{color:#FF9500;background:#FFF4E5}
+.trow2{display:flex;align-items:center;justify-content:space-between;gap:20rpx;margin-top:22rpx}
+.thint{margin-top:0;flex:1}
+.invitebtn{margin-top:0;flex-shrink:0;line-height:1.4}
+.mleft{flex:1;min-width:0}
+.qstats .qdiv{display:none}
+.qstat{display:flex;flex-direction:column;align-items:center}
+.qavatarwrap{position:relative}
+.qavatarBadge{position:absolute;right:-6rpx;bottom:-6rpx;font-size:30rpx;background:#fff;border-radius:50%;padding:6rpx;box-shadow:0 2rpx 10rpx rgba(0,0,0,.12)}
+.menucard{margin-top:36rpx}

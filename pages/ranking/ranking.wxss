@@ -32,7 +32,7 @@
 .fname {
   width: 150rpx;
   height: 76rpx;
-  background: #F7F5F0;
+  background: #FAFAFC;
   border-radius: 14rpx;
   font-size: 30rpx;
   text-align: center;
@@ -50,7 +50,7 @@
 .fscore {
   width: 96rpx;
   height: 76rpx;
-  background: #F7F5F0;
+  background: #FAFAFC;
   border-radius: 14rpx;
   font-size: 36rpx;
   font-weight: 700;
@@ -65,7 +65,7 @@
   margin-top: 20rpx;
   height: 88rpx;
   border-radius: 18rpx;
-  background: #1B5E4B;
+  background: #4F46E5;
   color: #FFFFFF;
   font-size: 30rpx;
   font-weight: 600;
@@ -105,7 +105,7 @@
 .wval {
   font-size: 28rpx;
   font-weight: 700;
-  color: #1B5E4B;
+  color: #4F46E5;
 }
 
 /* 比赛记录 */
@@ -130,7 +130,7 @@
 }
 .mside.won {
   font-weight: 700;
-  color: #16211D;
+  color: #17171C;
 }
 .mscore {
   flex: none;
@@ -143,7 +143,7 @@
   color: rgba(60, 60, 67, 0.73);
 }
 .wintxt {
-  color: #1B5E4B;
+  color: #4F46E5;
   font-weight: 700;
 }
 .msep {
@@ -172,7 +172,7 @@
 .pname {
   flex: 1;
   font-size: 30rpx;
-  color: #16211D;
+  color: #17171C;
   min-width: 0;
 }
 .pcount {
@@ -190,7 +190,7 @@
   align-items: center;
   justify-content: center;
   font-size: 32rpx;
-  color: #1B5E4B;
+  color: #4F46E5;
   line-height: 1;
 }
 .pbtn:active {
@@ -220,15 +220,15 @@
 }
 .tval {
   font-size: 26rpx;
-  color: #16211D;
-  background: #F7F5F0;
+  color: #17171C;
+  background: #FAFAFC;
   border-radius: 10rpx;
   padding: 10rpx 18rpx;
 }
 .tnow {
   margin-left: auto;
   font-size: 24rpx;
-  color: #1B5E4B;
+  color: #4F46E5;
   padding: 20rpx 14rpx;
 }
 
@@ -253,7 +253,7 @@
 /* ---- 头像 ---- */
 .pavatar {
   position: relative; width: 104rpx; height: 104rpx; border-radius: 50%;
-  background: linear-gradient(135deg, #1B5E4B, #2E9E6B); color: #fff;
+  background: linear-gradient(135deg, #4F46E5, #2E9E6B); color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-size: 44rpx; font-weight: 700; flex-shrink: 0;
   border: 4rpx solid #fff; box-shadow: 0 6rpx 18rpx rgba(0,0,0,.18);
@@ -298,14 +298,14 @@
 .kprice { display: flex; flex-direction: column; align-items: flex-end; }
 .kelo { font-size: 48rpx; font-weight: 800; }
 .kdelta { font-size: 26rpx; font-weight: 700; }
-.up { color: #FF2D55; } .down { color: #1B5E4B; }
+.up { color: #FF2D55; } .down { color: #4F46E5; }
 .formdots { display: flex; align-items: center; gap: 8rpx; margin: 16rpx 0 4rpx; }
 .fdot {
   width: 38rpx; height: 38rpx; border-radius: 50%; color: #fff;
   font-size: 22rpx; font-weight: 800;
   display: flex; align-items: center; justify-content: center;
 }
-.fdot.w { background: #FF2D55; } .fdot.l { background: #1B5E4B; } .fdot.d { background: #7D8580; }
+.fdot.w { background: #FF2D55; } .fdot.l { background: #4F46E5; } .fdot.d { background: #8A8A96; }
 .klegend { font-size: 21rpx; color: rgba(60,60,67,.5); margin-left: 10rpx; }
 .kline { width: 100%; height: 380rpx; }
 

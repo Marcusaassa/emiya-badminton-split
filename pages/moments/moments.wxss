@@ -15,7 +15,7 @@
 .mtitle {
   font-size: 56rpx;
   font-weight: 700;
-  color: #16211D;
+  color: #17171C;
   letter-spacing: -1.2rpx;
 }
 .mteam {
@@ -47,7 +47,7 @@
 .ccap {
   display: block;
   font-size: 24rpx;
-  color: #16211D;
+  color: #17171C;
   line-height: 1.4;
   margin-bottom: 4rpx;
 }
@@ -62,7 +62,7 @@
 }
 .el {
   font-size: 32rpx;
-  color: #16211D;
+  color: #17171C;
   font-weight: 600;
 }
 .es {
@@ -78,7 +78,7 @@
   width: 104rpx;
   height: 104rpx;
   border-radius: 52rpx;
-  background: #1B5E4B;
+  background: #4F46E5;
   color: #FFFFFF;
   font-size: 56rpx;
   line-height: 100rpx;
@@ -113,13 +113,13 @@
 .sheettitle {
   font-size: 34rpx;
   font-weight: 700;
-  color: #16211D;
+  color: #17171C;
   margin-bottom: 20rpx;
 }
 .picker {
   height: 320rpx;
   border-radius: 18rpx;
-  background: #F7F5F0;
+  background: #FAFAFC;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -139,7 +139,7 @@
   min-height: 96rpx;
   padding: 22rpx;
   box-sizing: border-box;
-  background: #F7F5F0;
+  background: #FAFAFC;
   border-radius: 16rpx;
   font-size: 26rpx;
   line-height: 1.5;
@@ -152,13 +152,13 @@
   font-size: 32rpx;
   font-weight: 600;
   color: #FFFFFF;
-  background: #1B5E4B;
+  background: #4F46E5;
   border-radius: 20rpx;
   margin-bottom: 16rpx;
 }
 .btn.ghost {
-  background: #F7F5F0;
-  color: #1B5E4B;
+  background: #FAFAFC;
+  color: #4F46E5;
 }
 .btn.dim {
   opacity: .55;

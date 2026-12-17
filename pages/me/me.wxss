@@ -105,7 +105,7 @@
   color: #FFFFFF;
   border-radius: 52rpx;
   margin-top: 14rpx;
-  background: linear-gradient(135deg, #0B7ED6 0%, #075E9E 100%);
+  background: linear-gradient(135deg, #5E97C4 0%, #4A7CA8 100%);
   box-shadow: 0 10rpx 26rpx rgba(17, 24, 39, 0.32);
 }
 .qbtn:active {
@@ -122,7 +122,7 @@
   line-height: 1.5;
 }
 .qlink {
-  color: #0B7ED6;
+  color: #5E97C4;
   font-weight: 600;
 }
 .qfoot {
@@ -139,7 +139,7 @@
   margin: 24rpx 32rpx 0;
   padding: 44rpx 32rpx 0;
   border-radius: 30rpx;
-  background: linear-gradient(150deg, #0B7ED6 0%, #1293E8 52%, #0B7ED6 100%);
+  background: linear-gradient(150deg, #5E97C4 0%, #7AABD2 52%, #5E97C4 100%);
   box-shadow: 0 16rpx 40rpx rgba(17, 24, 39, 0.30);
   display: flex;
   flex-direction: column;
@@ -231,7 +231,7 @@
   flex-shrink: 0;
 }
 .tavatar.blue {
-  background: linear-gradient(135deg, #0B7ED6 0%, #075E9E 100%);
+  background: linear-gradient(135deg, #5E97C4 0%, #4A7CA8 100%);
 }
 .tavatar.green {
   background: linear-gradient(135deg, #5BD08A 0%, #34C759 100%);
@@ -272,7 +272,7 @@
   flex-shrink: 0;
 }
 .trole.adm {
-  color: #0B7ED6;
+  color: #5E97C4;
   background: #D6EAF9;
   font-weight: 600;
 }
@@ -303,7 +303,7 @@
   opacity: 0.85;
 }
 .acard.create {
-  background: linear-gradient(135deg, #0B7ED6 0%, #075E9E 100%);
+  background: linear-gradient(135deg, #5E97C4 0%, #4A7CA8 100%);
   box-shadow: 0 6rpx 18rpx rgba(17, 24, 39, 0.28);
 }
 .acard.create .aicon,
@@ -317,7 +317,7 @@
 }
 .acard.join .aicon,
 .acard.join .atext {
-  color: #0B7ED6;
+  color: #5E97C4;
 }
 .aicon {
   font-size: 42rpx;
@@ -465,7 +465,7 @@
   font-size: 32rpx;
   font-weight: 600;
   color: #FFFFFF;
-  background: #0B7ED6;
+  background: #5E97C4;
   border-radius: 22rpx;
   margin-bottom: 16rpx;
 }
@@ -474,7 +474,7 @@
 }
 .btn.ghost {
   background: #EAF4FC;
-  color: #0B7ED6;
+  color: #5E97C4;
 }
 .btn.dim {
   opacity: 0.55;
@@ -493,7 +493,7 @@
 .verfoot { text-align: center; color: #C7C7CC; font-size: 24rpx; padding: 28rpx 0 40rpx; }
 
 .autobtn { margin-top: 36rpx; }
-.ghostbtn { background: #fff; color: #0B7ED6; margin-top: 20rpx; }
+.ghostbtn { background: #fff; color: #5E97C4; margin-top: 20rpx; }
 
 .invitebtn{margin-left:16rpx;padding:0 24rpx;height:56rpx;line-height:56rpx;font-size:26rpx;color:#fff;background:linear-gradient(135deg,#2B2B2B,#111111);border-radius:28rpx}
 .invitebtn::after{border:none}
@@ -571,7 +571,7 @@
 .avgrid{display:flex;flex-wrap:wrap;gap:22rpx;justify-content:center}
 .avcell{width:128rpx;height:128rpx;border-radius:50%;background:#DCEFFB;display:flex;align-items:center;justify-content:center;font-size:68rpx}
 .avcell:active{background:#E3E0D8}
-.avupload{margin-top:36rpx;height:96rpx;line-height:96rpx;text-align:center;background:#0B7ED6;color:#fff;border-radius:48rpx;font-size:31rpx;font-weight:600}
+.avupload{margin-top:36rpx;height:96rpx;line-height:96rpx;text-align:center;background:#5E97C4;color:#fff;border-radius:48rpx;font-size:31rpx;font-weight:600}
 .avcancel{margin-top:22rpx;height:88rpx;line-height:88rpx;text-align:center;background:#F2F5F4;color:#333;border-radius:44rpx;font-size:30rpx}
 
 /* v7.8 深邃版 */
@@ -583,12 +583,21 @@
 .qnick{font-family:Georgia,'Times New Roman',serif;letter-spacing:1rpx}
 
 /* v7.9 SMASH 风 */
-.qhero{background:linear-gradient(160deg,#19A7F5 0%,#0B7ED6 58%,#075E9E 100%);box-shadow:0 28rpx 64rpx rgba(11,126,214,.40);border-radius:40rpx}
+.qhero{background:linear-gradient(160deg,#8FBBDC 0%,#5E97C4 58%,#4A7CA8 100%);box-shadow:0 28rpx 64rpx rgba(11,126,214,.40);border-radius:40rpx}
 .teamcard,.menucard{background:rgba(255,255,255,.92);border-radius:36rpx;box-shadow:0 20rpx 48rpx rgba(11,90,150,.18);border:1rpx solid rgba(255,255,255,.85)}
 .acard{border-radius:36rpx}
-.acard.create{background:linear-gradient(140deg,#19A7F5,#0B7ED6);box-shadow:0 20rpx 44rpx rgba(11,126,214,.38)}
+.acard.create{background:linear-gradient(140deg,#8FBBDC,#5E97C4);box-shadow:0 20rpx 44rpx rgba(11,126,214,.38)}
 .acard.join{background:rgba(255,255,255,.92);box-shadow:0 16rpx 38rpx rgba(11,90,150,.16)}
-.invitebtn{background:linear-gradient(135deg,#19A7F5,#0B7ED6);border-radius:40rpx;box-shadow:0 10rpx 26rpx rgba(11,126,214,.35)}
+.invitebtn{background:linear-gradient(135deg,#8FBBDC,#5E97C4);border-radius:40rpx;box-shadow:0 10rpx 26rpx rgba(11,126,214,.35)}
 .qnick{font-family:inherit;font-weight:800;letter-spacing:0}
 .sechead{font-family:inherit;font-weight:800;letter-spacing:0}
 .qavatarwrap{background:rgba(255,255,255,.28);border:3rpx solid rgba(255,255,255,.65)}
+
+/* v8.0 玻璃感 */
+.page{position:relative}
+.qhero{background:linear-gradient(150deg,rgba(143,187,220,.85),rgba(94,151,196,.88) 60%,rgba(74,124,168,.92));backdrop-filter:blur(24rpx);-webkit-backdrop-filter:blur(24rpx);border:1rpx solid rgba(255,255,255,.65);box-shadow:0 28rpx 64rpx rgba(74,124,168,.35),inset 0 1rpx 0 rgba(255,255,255,.75)}
+.teamcard,.menucard{background:rgba(255,255,255,.55);backdrop-filter:blur(28rpx);-webkit-backdrop-filter:blur(28rpx);border:1rpx solid rgba(255,255,255,.75);box-shadow:0 22rpx 52rpx rgba(74,124,168,.20),inset 0 1rpx 0 rgba(255,255,255,.9)}
+.acard.create{background:linear-gradient(140deg,rgba(143,187,220,.92),rgba(94,151,196,.95));backdrop-filter:blur(20rpx);-webkit-backdrop-filter:blur(20rpx);border:1rpx solid rgba(255,255,255,.65);box-shadow:0 20rpx 44rpx rgba(74,124,168,.32),inset 0 1rpx 0 rgba(255,255,255,.7)}
+.acard.join{background:rgba(255,255,255,.55);backdrop-filter:blur(24rpx);-webkit-backdrop-filter:blur(24rpx);border:1rpx solid rgba(255,255,255,.75);box-shadow:0 18rpx 42rpx rgba(74,124,168,.18),inset 0 1rpx 0 rgba(255,255,255,.9)}
+.invitebtn{background:linear-gradient(135deg,rgba(143,187,220,.95),rgba(94,151,196,.95));border:1rpx solid rgba(255,255,255,.6);box-shadow:0 12rpx 28rpx rgba(74,124,168,.30),inset 0 1rpx 0 rgba(255,255,255,.65)}
+.logout{background:rgba(255,255,255,.5);backdrop-filter:blur(20rpx);-webkit-backdrop-filter:blur(20rpx);border:1rpx solid rgba(255,255,255,.7)}

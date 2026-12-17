@@ -69,7 +69,7 @@
   margin: 24rpx 32rpx 0;
   padding: 36rpx 32rpx 40rpx;
   border-radius: 28rpx;
-  background: linear-gradient(135deg, #0B7ED6 0%, #075E9E 100%);
+  background: linear-gradient(135deg, #5E97C4 0%, #4A7CA8 100%);
   text-align: center;
   animation: heroGlow 3.6s ease-in-out infinite;
 }
@@ -184,7 +184,7 @@
   font-size: 32rpx;
   padding: 26rpx 0;
   border-radius: 22rpx;
-  background: #0B7ED6;
+  background: #5E97C4;
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -242,7 +242,7 @@
 }
 .chip.on {
   background: #D6EAF9;
-  color: #0B7ED6;
+  color: #5E97C4;
   font-weight: 500;
 }
 .chip.arrive.on {
@@ -333,7 +333,7 @@
 .datecard { padding-bottom: 10rpx; }
 .dateval {
   background: #EAF4FC; border-radius: 12rpx; padding: 10rpx 18rpx;
-  font-size: 29rpx; font-weight: 600; color: #0B7ED6; margin-left: 12rpx;
+  font-size: 29rpx; font-weight: 600; color: #5E97C4; margin-left: 12rpx;
 }
 .shiftrow { display: flex; align-items: center; gap: 12rpx; padding: 8rpx 0 14rpx 64rpx; }
 .shiftbtn {

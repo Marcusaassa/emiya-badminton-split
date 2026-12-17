@@ -1,5 +1,5 @@
 <view class="page">
-  <view class="blob blob1"></view><view class="blob blob2"></view><view class="blob blob3"></view>
+  <view class="blob blob1"></view><view class="blob blob2"></view><view class="blob blob3"></view><view class="courtline"></view><view class="courtline2"></view>
 
   <!-- 未登录 -->
   <block wx:if="{{!user}}">

@@ -40,7 +40,7 @@
         <text class="qavatarEmoji" wx:else>{{avatarEmoji}}</text>
         <text class="qavatarBadge">📷</text>
       </view>
-      <view class="qnick">{{user.nick}}</view>
+      <view class="qnick">{{user.nick}} <text class="verbadge">v{{appVersion}}</text></view>
 
       <view class="qstats">
         <view class="qstat">

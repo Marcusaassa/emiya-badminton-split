@@ -103,3 +103,9 @@ page{background:#FAFAFC}
 .qstat:nth-child(5){background:#FDF0E4}
 .teamcard{background:#F4F3FF}
 .acard.join{background:#FDECEF}
+
+/* v9.1 自查修复 */
+.verbadge{font-size:24rpx;font-weight:600;color:#4F46E5;background:#ECEBFF;border-radius:999rpx;padding:6rpx 18rpx}
+.qhero{background:linear-gradient(150deg,#6D64F2,#4F46E5 60%,#3B34C4);border-radius:40rpx;padding:44rpx 36rpx;margin-bottom:8rpx}
+.qnick{color:#fff}
+.qstats .qstat{background:rgba(255,255,255,.92)}

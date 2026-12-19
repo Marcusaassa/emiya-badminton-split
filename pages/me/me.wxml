@@ -35,6 +35,7 @@
   <!-- 已登录 -->
   <block wx:else>
     <view class="qhero">
+      <view class="qsettings" bindtap="goSettings">⚙️ 设置</view>
       <view class="qavatarwrap" bindtap="pickAvatar">
         <image class="qavatar2" wx:if="{{avatarImg}}" src="{{avatarImg}}" mode="aspectFill" />
         <text class="qavatarEmoji" wx:else>{{avatarEmoji}}</text>

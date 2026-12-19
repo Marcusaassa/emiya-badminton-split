@@ -56,7 +56,7 @@
 }
 .v {
   font-size: 32rpx;
-  color: #17171C;
+  color: #332015;
   text-align: right;
   flex: 1;
   min-width: 0;
@@ -69,7 +69,7 @@
   margin: 24rpx 32rpx 0;
   padding: 36rpx 32rpx 40rpx;
   border-radius: 28rpx;
-  background: linear-gradient(135deg, #4F46E5 0%, #3B34C4 100%);
+  background: linear-gradient(135deg, #FF6B1A 0%, #FF9A3D 100%);
   text-align: center;
   animation: heroGlow 3.6s ease-in-out infinite;
 }
@@ -184,7 +184,7 @@
   font-size: 32rpx;
   padding: 26rpx 0;
   border-radius: 22rpx;
-  background: #4F46E5;
+  background: #FF6B1A;
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -229,7 +229,7 @@
 .rname {
   flex: 1;
   font-size: 30rpx;
-  color: #17171C;
+  color: #332015;
   min-width: 0;
 }
 .chip {
@@ -242,7 +242,7 @@
 }
 .chip.on {
   background: #D6EAF9;
-  color: #4F46E5;
+  color: #FF6B1A;
   font-weight: 500;
 }
 .chip.arrive.on {
@@ -254,7 +254,7 @@
   height: 52rpx;
   text-align: center;
   font-size: 28rpx;
-  background: #FAFAFC;
+  background: #FFF4E8;
   border-radius: 10rpx;
 }
 .rhunit {
@@ -290,7 +290,7 @@
 .whoBubble {
   position: relative;
   max-width: 300rpx;
-  background: linear-gradient(135deg, #EAF2FF 0%, #F1EEFF 100%);
+  background: linear-gradient(135deg, #EAF2FF 0%, #FFF0E2 100%);
   border: 2rpx solid rgba(0, 122, 255, 0.12);
   color: #2C3E50;
   font-size: 22rpx;
@@ -307,7 +307,7 @@
   top: 18rpx;
   width: 16rpx;
   height: 16rpx;
-  background: #F0F0FF;
+  background: #FFF0E2;
   border-right: 2rpx solid rgba(0, 122, 255, 0.12);
   border-bottom: 2rpx solid rgba(0, 122, 255, 0.12);
   transform: rotate(-45deg);
@@ -332,8 +332,8 @@
 }
 .datecard { padding-bottom: 10rpx; }
 .dateval {
-  background: #FAFAFC; border-radius: 12rpx; padding: 10rpx 18rpx;
-  font-size: 29rpx; font-weight: 600; color: #4F46E5; margin-left: 12rpx;
+  background: #FFF4E8; border-radius: 12rpx; padding: 10rpx 18rpx;
+  font-size: 29rpx; font-weight: 600; color: #FF6B1A; margin-left: 12rpx;
 }
 .shiftrow { display: flex; align-items: center; gap: 12rpx; padding: 8rpx 0 14rpx 64rpx; }
 .shiftbtn {

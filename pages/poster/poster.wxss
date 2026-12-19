@@ -4,8 +4,8 @@
 .seg.on { background: #fff; color: #1C1C1E; font-weight: 600; box-shadow: 0 2rpx 8rpx rgba(0,0,0,.08); }
 .canvaswrap { display: flex; justify-content: center; }
 .poster { width: 660rpx; height: 880rpx; border-radius: 24rpx; box-shadow: 0 12rpx 40rpx rgba(0,0,0,.18); }
-.empty { text-align: center; color: #8A8A8E; font-size: 28rpx; padding: 32rpx 0 0; }
+.empty { text-align: center; color: #9A7B68; font-size: 28rpx; padding: 32rpx 0 0; }
 .btnrow { display: flex; gap: 20rpx; margin-top: 32rpx; }
-.btn { flex: 1; text-align: center; background: #4F46E5; color: #fff; font-size: 30rpx; font-weight: 600; padding: 26rpx 0; border-radius: 20rpx; }
-.btn.ghost { background: #fff; color: #4F46E5; }
+.btn { flex: 1; text-align: center; background: #FF6B1A; color: #fff; font-size: 30rpx; font-weight: 600; padding: 26rpx 0; border-radius: 20rpx; }
+.btn.ghost { background: #fff; color: #FF6B1A; }
 .hint { text-align: center; color: #AEAEB2; font-size: 24rpx; padding: 24rpx 0; }

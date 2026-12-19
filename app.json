@@ -13,14 +13,14 @@
   ],
   "window": {
     "navigationBarTitleText": "Emiya专属记账平台❤",
-    "navigationBarBackgroundColor": "#FAFAFC",
+    "navigationBarBackgroundColor": "#FFF4E8",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#FAFAFC",
+    "backgroundColor": "#FFF4E8",
     "backgroundTextStyle": "light"
   },
   "tabBar": {
-    "color": "#8A8A8E",
-    "selectedColor": "#4F46E5",
+    "color": "#9A7B68",
+    "selectedColor": "#FF6B1A",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "black",
     "list": [

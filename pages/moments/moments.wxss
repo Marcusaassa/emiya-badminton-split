@@ -15,7 +15,7 @@
 .mtitle {
   font-size: 56rpx;
   font-weight: 700;
-  color: #332015;
+  color: #000000;
   letter-spacing: -1.2rpx;
 }
 .mteam {
@@ -34,7 +34,7 @@
   margin: 0 8rpx 16rpx;
   border-radius: 18rpx;
   overflow: hidden;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
 }
 .pic {
   width: 100%;
@@ -47,7 +47,7 @@
 .ccap {
   display: block;
   font-size: 24rpx;
-  color: #332015;
+  color: #000000;
   line-height: 1.4;
   margin-bottom: 4rpx;
 }
@@ -62,7 +62,7 @@
 }
 .el {
   font-size: 32rpx;
-  color: #332015;
+  color: #000000;
   font-weight: 600;
 }
 .es {
@@ -78,7 +78,7 @@
   width: 104rpx;
   height: 104rpx;
   border-radius: 52rpx;
-  background: #FF6B1A;
+  background: #007AFF;
   color: #FFFFFF;
   font-size: 56rpx;
   line-height: 100rpx;
@@ -100,7 +100,7 @@
   position: fixed;
   left: 0; right: 0; bottom: 0;
   z-index: 11;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 32rpx 32rpx 0 0;
   padding: 16rpx 32rpx 48rpx;
 }
@@ -113,13 +113,13 @@
 .sheettitle {
   font-size: 34rpx;
   font-weight: 700;
-  color: #332015;
+  color: #000000;
   margin-bottom: 20rpx;
 }
 .picker {
   height: 320rpx;
   border-radius: 18rpx;
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -139,7 +139,7 @@
   min-height: 96rpx;
   padding: 22rpx;
   box-sizing: border-box;
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
   border-radius: 16rpx;
   font-size: 26rpx;
   line-height: 1.5;
@@ -152,13 +152,13 @@
   font-size: 32rpx;
   font-weight: 600;
   color: #FFFFFF;
-  background: #FF6B1A;
+  background: #007AFF;
   border-radius: 20rpx;
   margin-bottom: 16rpx;
 }
 .btn.ghost {
-  background: rgba(255,244,232,0.52);
-  color: #FF6B1A;
+  background: #F2F2F7;
+  color: #007AFF;
 }
 .btn.dim {
   opacity: .55;
@@ -167,18 +167,18 @@
   margin: 0 32rpx 18rpx;
   padding: 18rpx 22rpx;
   border-radius: 14rpx;
-  background: #FFF3E0;
+  background: #F2F2F7;
   font-size: 24rpx;
-  color: #8A5200;
+  color: #636366;
   line-height: 1.6;
 }
 
 /* v9.4 半透明玻璃感:奶油橘渐变+光晕忙碌背景,卡片半透明才显形 */
 page{background:
- radial-gradient(circle at 12% 6%, rgba(255,154,61,0.55) 0%, rgba(255,154,61,0) 42%),
- radial-gradient(circle at 88% 18%, rgba(255,107,26,0.42) 0%, rgba(255,107,26,0) 46%),
- radial-gradient(circle at 78% 82%, rgba(255,196,110,0.50) 0%, rgba(255,196,110,0) 48%),
- radial-gradient(circle at 8% 92%, rgba(255,122,41,0.34) 0%, rgba(255,122,41,0) 44%),
- linear-gradient(165deg,#FFE3C2 0%,#FFF0DE 38%,#FFD9B0 72%,#FFF4E8 100%);
- color:#332015}
-.sheet{background:rgba(255,250,244,0.90)}
+ radial-gradient(circle at 12% 6%, rgba(0,122,255,0.077) 0%, rgba(0,122,255,0) 42%),
+ radial-gradient(circle at 88% 18%, rgba(0,122,255,0.06) 0%, rgba(0,122,255,0.0) 46%),
+ radial-gradient(circle at 78% 82%, rgba(90,200,250,0.080) 0%, rgba(90,200,250,0) 48%),
+ radial-gradient(circle at 8% 92%, rgba(0,122,255,0.048) 0%, rgba(0,122,255,0) 44%),
+ linear-gradient(165deg,#E9E9EE 0%,#F2F2F7 38%,#E5E5EA 72%,#F2F2F7 100%);
+ color:#000000}
+.sheet{background:rgba(255,255,255,0.92)}

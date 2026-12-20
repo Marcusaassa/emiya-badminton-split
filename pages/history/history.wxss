@@ -17,11 +17,11 @@
   font-size: 64rpx;
   font-weight: 700;
   letter-spacing: -1.6rpx;
-  color: #332015;
+  color: #000000;
 }
 .teampick {
   font-size: 28rpx;
-  color: #FF6B1A;
+  color: #007AFF;
   font-weight: 600;
   min-height: 88rpx;
   padding: 26rpx 0 26rpx 16rpx;
@@ -45,7 +45,7 @@
   border-radius: 15rpx;
 }
 .seg.on {
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   font-weight: 600;
   box-shadow: 0 1rpx 5rpx rgba(0, 0, 0, 0.12);
 }
@@ -53,7 +53,7 @@
 /* 分组卡片 */
 .group {
   margin: 0 32rpx 22rpx;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 20rpx;
   overflow: hidden;
 }
@@ -94,13 +94,13 @@
 }
 .glabel {
   font-size: 32rpx;
-  color: #332015;
+  color: #000000;
 }
 .gbig {
   font-size: 56rpx;
   font-weight: 700;
   letter-spacing: -1.6rpx;
-  color: #332015;
+  color: #000000;
   font-variant-numeric: tabular-nums;
 }
 .gval {
@@ -120,11 +120,11 @@
 .quip {
   margin: 0 32rpx 22rpx;
   padding: 22rpx 26rpx;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 20rpx;
 }
 .quip:active {
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
 }
 .qtext {
   font-size: 24rpx;
@@ -138,10 +138,10 @@
   align-items: center;
   margin: 0 32rpx 22rpx;
   padding: 20rpx 26rpx;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 20rpx;
   font-size: 24rpx;
-  color: #8A5200;
+  color: #636366;
 }
 .expirebar.urgent {
   color: #C0392B;
@@ -150,14 +150,14 @@
   flex: 1;
 }
 .eact {
-  color: #FF6B1A;
+  color: #007AFF;
 }
 .cloudbar {
   display: flex;
   align-items: center;
   margin: 0 32rpx 22rpx;
   padding: 20rpx 26rpx;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 20rpx;
   font-size: 24rpx;
   color: rgba(60, 60, 67, 0.73);
@@ -169,7 +169,7 @@
   flex: 1;
 }
 .cact {
-  color: #FF6B1A;
+  color: #007AFF;
 }
 
 /* 导出选择条 */
@@ -179,7 +179,7 @@
   gap: 16rpx;
   margin: 0 32rpx 22rpx;
   padding: 18rpx 26rpx;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 20rpx;
   font-size: 26rpx;
 }
@@ -187,7 +187,7 @@
   display: flex;
   align-items: center;
   gap: 12rpx;
-  color: #FF6B1A;
+  color: #007AFF;
 }
 .exmid {
   flex: 1;
@@ -196,7 +196,7 @@
   font-size: 24rpx;
 }
 .exbtn {
-  color: #FF6B1A;
+  color: #007AFF;
   font-weight: 600;
 }
 .excancel {
@@ -209,13 +209,13 @@
   width: 44rpx;
   height: 44rpx;
   border-radius: 50%;
-  border: 2rpx solid #C9CFC9;
+  border: 2rpx solid #C7C7CC;
   box-sizing: border-box;
   flex-shrink: 0;
 }
 .check.on {
-  background: #FF6B1A;
-  border-color: #FF6B1A;
+  background: #007AFF;
+  border-color: #007AFF;
 }
 .check.on::after {
   content: '';
@@ -236,7 +236,7 @@
 }
 .etitle {
   font-size: 32rpx;
-  color: #332015;
+  color: #000000;
   font-weight: 600;
 }
 .esub {
@@ -271,7 +271,7 @@
   align-items: center;
   gap: 16rpx;
   padding: 24rpx 28rpx 24rpx 32rpx;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   transition: transform 0.2s ease;
 }
 .row::after {
@@ -287,7 +287,7 @@
   display: none;
 }
 .row:active {
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
 }
 .row.picked {
   background: #F0F6FF;
@@ -302,7 +302,7 @@
   gap: 10rpx;
   font-size: 32rpx;
   font-weight: 600;
-  color: #332015;
+  color: #000000;
   letter-spacing: -0.4rpx;
 }
 .rweek {
@@ -313,8 +313,8 @@
 .ptag {
   font-size: 22rpx;
   font-weight: 400;
-  color: #8A5200;
-  background: #FFF3E0;
+  color: #636366;
+  background: #F2F2F7;
   padding: 2rpx 10rpx;
   border-radius: 6rpx;
 }
@@ -329,12 +329,12 @@
 .rval {
   font-size: 34rpx;
   font-weight: 600;
-  color: #332015;
+  color: #000000;
   font-variant-numeric: tabular-nums;
 }
 .chevron {
   font-size: 34rpx;
-  color: #C9CFC9;
+  color: #C7C7CC;
   line-height: 1;
 }
 
@@ -342,21 +342,21 @@
 .clear {
   margin: 22rpx 32rpx 0;
   padding: 26rpx 0;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 20rpx;
   text-align: center;
   font-size: 32rpx;
   color: #D70015;
 }
 .clear:active {
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
 }
 
 /* 底部工具 */
 .toolbar {
   display: flex;
   margin: 22rpx 32rpx 0;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 20rpx;
   overflow: hidden;
 }
@@ -366,7 +366,7 @@
   padding: 26rpx 0;
   text-align: center;
   font-size: 30rpx;
-  color: #FF6B1A;
+  color: #007AFF;
 }
 .tool + .tool::before {
   content: '';
@@ -378,7 +378,7 @@
   background: #ECECF2;
 }
 .tool:active {
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
 }
 
 .readonly {
@@ -405,7 +405,7 @@
   right: 0;
   bottom: 0;
   z-index: 11;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 32rpx 32rpx 0 0;
   padding: 16rpx 32rpx 48rpx;
   max-height: 82vh;
@@ -421,7 +421,7 @@
 .sheettitle {
   font-size: 34rpx;
   font-weight: 700;
-  color: #332015;
+  color: #000000;
   margin-bottom: 10rpx;
   letter-spacing: -0.5rpx;
 }
@@ -440,11 +440,11 @@
 }
 .sk {
   font-size: 32rpx;
-  color: #332015;
+  color: #000000;
 }
 .sv {
   font-size: 32rpx;
-  color: #FF6B1A;
+  color: #007AFF;
 }
 .btn {
   margin-top: 20rpx;
@@ -453,7 +453,7 @@
   text-align: center;
   font-size: 32rpx;
   color: #FFFFFF;
-  background: #FF6B1A;
+  background: #007AFF;
   border-radius: 20rpx;
   font-weight: 600;
 }
@@ -461,12 +461,12 @@
   opacity: 0.85;
 }
 .btn.ghost {
-  background: rgba(255,244,232,0.52);
-  color: #FF6B1A;
+  background: #F2F2F7;
+  color: #007AFF;
 }
 .codebox {
   padding: 22rpx;
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
   border-radius: 16rpx;
   font-size: 24rpx;
   line-height: 1.6;
@@ -480,7 +480,7 @@
   min-height: 180rpx;
   padding: 22rpx;
   box-sizing: border-box;
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
   border-radius: 16rpx;
   font-size: 24rpx;
   line-height: 1.6;
@@ -496,26 +496,26 @@
   text-align: center;
   font-size: 24rpx;
   color: rgba(60, 60, 67, 0.73);
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
   border-radius: 14rpx;
   min-height: 88rpx;
   padding: 26rpx 0;
 }
 .mbtn.on {
   background: #D6EAF9;
-  color: #FF6B1A;
+  color: #007AFF;
   font-weight: 600;
 }
 
 .report .rtitle { flex: 1; text-align: center; font-weight: 600; font-size: 30rpx; }
-.rshift { color: #FF6B1A; font-size: 40rpx; padding: 0 24rpx; }
+.rshift { color: #007AFF; font-size: 40rpx; padding: 0 24rpx; }
 .trend { display: flex; align-items: flex-end; padding: 16rpx 24rpx 4rpx; }
 .tcol { flex: 1; display: flex; flex-direction: column; align-items: center; }
 .tbarwrap { height: 120rpx; width: 36rpx; display: flex; align-items: flex-end; }
-.tbar { width: 100%; min-height: 4rpx; background: #FF6B1A; border-radius: 6rpx 6rpx 0 0; }
+.tbar { width: 100%; min-height: 4rpx; background: #007AFF; border-radius: 6rpx 6rpx 0 0; }
 .tlabel { font-size: 22rpx; color: rgba(60,60,67,.6); margin-top: 6rpx; }
 .ractions { justify-content: space-around; }
-.rbtn { color: #FF6B1A; font-size: 28rpx; padding: 8rpx 24rpx; }
+.rbtn { color: #007AFF; font-size: 28rpx; padding: 8rpx 24rpx; }
 
 .reportentry .reicon { font-size: 44rpx; margin-right: 20rpx; }
 .retext { flex: 1; display: flex; flex-direction: column; }
@@ -525,10 +525,10 @@
 
 /* v9.4 半透明玻璃感:奶油橘渐变+光晕忙碌背景,卡片半透明才显形 */
 page{background:
- radial-gradient(circle at 12% 6%, rgba(255,154,61,0.55) 0%, rgba(255,154,61,0) 42%),
- radial-gradient(circle at 88% 18%, rgba(255,107,26,0.42) 0%, rgba(255,107,26,0) 46%),
- radial-gradient(circle at 78% 82%, rgba(255,196,110,0.50) 0%, rgba(255,196,110,0) 48%),
- radial-gradient(circle at 8% 92%, rgba(255,122,41,0.34) 0%, rgba(255,122,41,0) 44%),
- linear-gradient(165deg,#FFE3C2 0%,#FFF0DE 38%,#FFD9B0 72%,#FFF4E8 100%);
- color:#332015}
-.sheet{background:rgba(255,250,244,0.90)}
+ radial-gradient(circle at 12% 6%, rgba(0,122,255,0.077) 0%, rgba(0,122,255,0) 42%),
+ radial-gradient(circle at 88% 18%, rgba(0,122,255,0.06) 0%, rgba(0,122,255,0.0) 46%),
+ radial-gradient(circle at 78% 82%, rgba(90,200,250,0.080) 0%, rgba(90,200,250,0) 48%),
+ radial-gradient(circle at 8% 92%, rgba(0,122,255,0.048) 0%, rgba(0,122,255,0) 44%),
+ linear-gradient(165deg,#E9E9EE 0%,#F2F2F7 38%,#E5E5EA 72%,#F2F2F7 100%);
+ color:#000000}
+.sheet{background:rgba(255,255,255,0.92)}

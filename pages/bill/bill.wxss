@@ -21,7 +21,7 @@
 
 /* 卡片 */
 .card {
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 20rpx;
   margin: 24rpx 32rpx 0;
   overflow: hidden;
@@ -51,12 +51,12 @@
 }
 .k {
   font-size: 32rpx;
-  color: #3A4540;
+  color: #1C1C1E;
   flex: none;
 }
 .v {
   font-size: 32rpx;
-  color: #332015;
+  color: #000000;
   text-align: right;
   flex: 1;
   min-width: 0;
@@ -69,7 +69,7 @@
   margin: 24rpx 32rpx 0;
   padding: 36rpx 32rpx 40rpx;
   border-radius: 28rpx;
-  background: linear-gradient(135deg, #FF6B1A 0%, #FF9A3D 100%);
+  background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
   text-align: center;
   animation: heroGlow 3.6s ease-in-out infinite;
 }
@@ -85,7 +85,7 @@
   margin-left: -230rpx;
   margin-top: -230rpx;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 62%);
+  background: radial-gradient(circle, rgba(255,255,255,0.78) 0%, rgba(255, 255, 255, 0) 62%);
   animation: heroBreath 3.6s ease-in-out infinite;
   pointer-events: none;
 }
@@ -147,7 +147,7 @@
 .herodet {
   margin-top: 10rpx;
   font-size: 22rpx;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255,255,255,0.78);
 }
 
 .sheader {
@@ -184,7 +184,7 @@
   font-size: 32rpx;
   padding: 26rpx 0;
   border-radius: 22rpx;
-  background: #FF6B1A;
+  background: #007AFF;
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -229,7 +229,7 @@
 .rname {
   flex: 1;
   font-size: 30rpx;
-  color: #332015;
+  color: #000000;
   min-width: 0;
 }
 .chip {
@@ -242,7 +242,7 @@
 }
 .chip.on {
   background: #D6EAF9;
-  color: #FF6B1A;
+  color: #007AFF;
   font-weight: 500;
 }
 .chip.arrive.on {
@@ -254,7 +254,7 @@
   height: 52rpx;
   text-align: center;
   font-size: 28rpx;
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
   border-radius: 10rpx;
 }
 .rhunit {
@@ -290,7 +290,7 @@
 .whoBubble {
   position: relative;
   max-width: 300rpx;
-  background: linear-gradient(135deg, #EAF2FF 0%, #FFF0E2 100%);
+  background: linear-gradient(135deg, #EAF2FF 0%, #F2F2F7 100%);
   border: 2rpx solid rgba(0, 122, 255, 0.12);
   color: #2C3E50;
   font-size: 22rpx;
@@ -307,7 +307,7 @@
   top: 18rpx;
   width: 16rpx;
   height: 16rpx;
-  background: rgba(255,240,226,0.52);
+  background: rgba(0,122,255,0.10);
   border-right: 2rpx solid rgba(0, 122, 255, 0.12);
   border-bottom: 2rpx solid rgba(0, 122, 255, 0.12);
   transform: rotate(-45deg);
@@ -332,21 +332,21 @@
 }
 .datecard { padding-bottom: 10rpx; }
 .dateval {
-  background: rgba(255,244,232,0.52); border-radius: 12rpx; padding: 10rpx 18rpx;
-  font-size: 29rpx; font-weight: 600; color: #FF6B1A; margin-left: 12rpx;
+  background: #F2F2F7; border-radius: 12rpx; padding: 10rpx 18rpx;
+  font-size: 29rpx; font-weight: 600; color: #007AFF; margin-left: 12rpx;
 }
 .shiftrow { display: flex; align-items: center; gap: 12rpx; padding: 8rpx 0 14rpx 64rpx; }
 .shiftbtn {
-  background: #FFF4E0; color: #B8860B; font-size: 24rpx; font-weight: 600;
+  background: #F2F2F7; color: #B8860B; font-size: 24rpx; font-weight: 600;
   padding: 8rpx 20rpx; border-radius: 999rpx;
 }
 .shifthint { font-size: 23rpx; color: rgba(60,60,67,.5); margin-left: 6rpx; }
 
 /* v9.4 半透明玻璃感:奶油橘渐变+光晕忙碌背景,卡片半透明才显形 */
 page{background:
- radial-gradient(circle at 12% 6%, rgba(255,154,61,0.55) 0%, rgba(255,154,61,0) 42%),
- radial-gradient(circle at 88% 18%, rgba(255,107,26,0.42) 0%, rgba(255,107,26,0) 46%),
- radial-gradient(circle at 78% 82%, rgba(255,196,110,0.50) 0%, rgba(255,196,110,0) 48%),
- radial-gradient(circle at 8% 92%, rgba(255,122,41,0.34) 0%, rgba(255,122,41,0) 44%),
- linear-gradient(165deg,#FFE3C2 0%,#FFF0DE 38%,#FFD9B0 72%,#FFF4E8 100%);
- color:#332015}
+ radial-gradient(circle at 12% 6%, rgba(0,122,255,0.077) 0%, rgba(0,122,255,0) 42%),
+ radial-gradient(circle at 88% 18%, rgba(0,122,255,0.06) 0%, rgba(0,122,255,0.0) 46%),
+ radial-gradient(circle at 78% 82%, rgba(90,200,250,0.080) 0%, rgba(90,200,250,0) 48%),
+ radial-gradient(circle at 8% 92%, rgba(0,122,255,0.048) 0%, rgba(0,122,255,0) 44%),
+ linear-gradient(165deg,#E9E9EE 0%,#F2F2F7 38%,#E5E5EA 72%,#F2F2F7 100%);
+ color:#000000}

@@ -10,12 +10,12 @@
   flex: 1;
   text-align: center;
   font-size: 28rpx;
-  color: #3A4540;
+  color: #1C1C1E;
   padding: 16rpx 0;
   border-radius: 12rpx;
 }
 .seg.on {
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   font-weight: 600;
   box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
 }
@@ -32,7 +32,7 @@
 .fname {
   width: 150rpx;
   height: 76rpx;
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
   border-radius: 14rpx;
   font-size: 30rpx;
   text-align: center;
@@ -50,7 +50,7 @@
 .fscore {
   width: 96rpx;
   height: 76rpx;
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
   border-radius: 14rpx;
   font-size: 36rpx;
   font-weight: 700;
@@ -65,7 +65,7 @@
   margin-top: 20rpx;
   height: 88rpx;
   border-radius: 18rpx;
-  background: #FF6B1A;
+  background: #007AFF;
   color: #FFFFFF;
   font-size: 30rpx;
   font-weight: 600;
@@ -94,18 +94,18 @@
   display: flex;
   align-items: baseline;
   gap: 8rpx;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 999rpx;
   padding: 12rpx 26rpx;
 }
 .wname {
   font-size: 26rpx;
-  color: #3A4540;
+  color: #1C1C1E;
 }
 .wval {
   font-size: 28rpx;
   font-weight: 700;
-  color: #FF6B1A;
+  color: #007AFF;
 }
 
 /* 比赛记录 */
@@ -119,7 +119,7 @@
 .mside {
   flex: 1;
   font-size: 30rpx;
-  color: #3A4540;
+  color: #1C1C1E;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -130,7 +130,7 @@
 }
 .mside.won {
   font-weight: 700;
-  color: #332015;
+  color: #000000;
 }
 .mscore {
   flex: none;
@@ -143,7 +143,7 @@
   color: rgba(60, 60, 67, 0.73);
 }
 .wintxt {
-  color: #FF6B1A;
+  color: #007AFF;
   font-weight: 700;
 }
 .msep {
@@ -172,13 +172,13 @@
 .pname {
   flex: 1;
   font-size: 30rpx;
-  color: #332015;
+  color: #000000;
   min-width: 0;
 }
 .pcount {
   font-size: 28rpx;
   font-weight: 600;
-  color: #3A4540;
+  color: #1C1C1E;
   margin-right: 4rpx;
 }
 .pbtn {
@@ -190,7 +190,7 @@
   align-items: center;
   justify-content: center;
   font-size: 32rpx;
-  color: #FF6B1A;
+  color: #007AFF;
   line-height: 1;
 }
 .pbtn:active {
@@ -220,15 +220,15 @@
 }
 .tval {
   font-size: 26rpx;
-  color: #332015;
-  background: rgba(255,244,232,0.52);
+  color: #000000;
+  background: #F2F2F7;
   border-radius: 10rpx;
   padding: 10rpx 18rpx;
 }
 .tnow {
   margin-left: auto;
   font-size: 24rpx;
-  color: #FF6B1A;
+  color: #007AFF;
   padding: 20rpx 14rpx;
 }
 
@@ -237,7 +237,7 @@
   display: flex;
   flex-direction: column;
   gap: 10rpx;
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 20rpx;
   padding: 22rpx 28rpx;
 }
@@ -253,7 +253,7 @@
 /* ---- 头像 ---- */
 .pavatar {
   position: relative; width: 104rpx; height: 104rpx; border-radius: 50%;
-  background: linear-gradient(135deg, #FF7A29, #FF9A3D); color: #fff;
+  background: linear-gradient(135deg, #0A84FF, #5AC8FA); color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-size: 44rpx; font-weight: 700; flex-shrink: 0;
   border: 4rpx solid #fff; box-shadow: 0 6rpx 18rpx rgba(0,0,0,.18);
@@ -263,7 +263,7 @@
 .pavatarimg { width: 100%; height: 100%; border-radius: 50%; }
 .cam {
   position: absolute; right: -6rpx; bottom: -6rpx; font-size: 26rpx;
-  background: rgba(255,255,255,0.58); border-radius: 50%; width: 40rpx; height: 40rpx;
+  background: rgba(255,255,255,0.78); border-radius: 50%; width: 40rpx; height: 40rpx;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2rpx 8rpx rgba(0,0,0,.2);
 }
@@ -298,21 +298,21 @@
 .kprice { display: flex; flex-direction: column; align-items: flex-end; }
 .kelo { font-size: 48rpx; font-weight: 800; }
 .kdelta { font-size: 26rpx; font-weight: 700; }
-.up { color: #FF2D55; } .down { color: #FF6B1A; }
+.up { color: #FF2D55; } .down { color: #007AFF; }
 .formdots { display: flex; align-items: center; gap: 8rpx; margin: 16rpx 0 4rpx; }
 .fdot {
   width: 38rpx; height: 38rpx; border-radius: 50%; color: #fff;
   font-size: 22rpx; font-weight: 800;
   display: flex; align-items: center; justify-content: center;
 }
-.fdot.w { background: #FF2D55; } .fdot.l { background: #FF6B1A; } .fdot.d { background: #7A5A44; }
+.fdot.w { background: #FF2D55; } .fdot.l { background: #007AFF; } .fdot.d { background: #8E8E93; }
 .klegend { font-size: 21rpx; color: rgba(60,60,67,.5); margin-left: 10rpx; }
 .kline { width: 100%; height: 380rpx; }
 
 /* ---- 段位榜 ---- */
 .brow { display: flex; align-items: center; gap: 16rpx; padding: 18rpx 8rpx; border-bottom: 1rpx solid rgba(60,60,67,.08); border-radius: 16rpx; }
 .brow:last-child { border-bottom: none; }
-.brow.sel { background: #FFF7E0; }
+.brow.sel { background: #EAF2FF; }
 .brank { width: 56rpx; text-align: center; font-size: 34rpx; font-weight: 800; color: rgba(60,60,67,.55); }
 .bmain { flex: 1; display: flex; flex-direction: column; }
 .bname { font-size: 31rpx; font-weight: 600; }
@@ -327,9 +327,9 @@
 
 /* v9.4 半透明玻璃感:奶油橘渐变+光晕忙碌背景,卡片半透明才显形 */
 page{background:
- radial-gradient(circle at 12% 6%, rgba(255,154,61,0.55) 0%, rgba(255,154,61,0) 42%),
- radial-gradient(circle at 88% 18%, rgba(255,107,26,0.42) 0%, rgba(255,107,26,0) 46%),
- radial-gradient(circle at 78% 82%, rgba(255,196,110,0.50) 0%, rgba(255,196,110,0) 48%),
- radial-gradient(circle at 8% 92%, rgba(255,122,41,0.34) 0%, rgba(255,122,41,0) 44%),
- linear-gradient(165deg,#FFE3C2 0%,#FFF0DE 38%,#FFD9B0 72%,#FFF4E8 100%);
- color:#332015}
+ radial-gradient(circle at 12% 6%, rgba(0,122,255,0.077) 0%, rgba(0,122,255,0) 42%),
+ radial-gradient(circle at 88% 18%, rgba(0,122,255,0.06) 0%, rgba(0,122,255,0.0) 46%),
+ radial-gradient(circle at 78% 82%, rgba(90,200,250,0.080) 0%, rgba(90,200,250,0) 48%),
+ radial-gradient(circle at 8% 92%, rgba(0,122,255,0.048) 0%, rgba(0,122,255,0) 44%),
+ linear-gradient(165deg,#E9E9EE 0%,#F2F2F7 38%,#E5E5EA 72%,#F2F2F7 100%);
+ color:#000000}

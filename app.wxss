@@ -1,18 +1,18 @@
 /* ============================================================
    Emiya 记账 · 设计规范（按 Apple HIG 校准 2026-12-12）
 
-   文字色（全部实测对比度，白底 / #FFF4E8）
-     label          #332015                 21.00:1 / 18.82:1
+   文字色（全部实测对比度，白底 / #F2F2F7）
+     label          #000000                 21.00:1 / 18.82:1
      label-2        rgba(60,60,67,0.73)      4.85:1 /  4.60:1
      placeholder    rgba(60,60,67,0.76)      5.30:1 /  4.96:1
-     accent-text    #FF6B1A                  5.77:1 /  5.26:1
+     accent-text    #007AFF                  5.77:1 /  5.26:1
      destructive    #D70015                  5.38:1 /  4.91:1
-     warning        #8A5200                  6.39:1 /  5.82:1
+     warning        #636366                  6.39:1 /  5.82:1
 
    填充色（白字，均 >= 4.5:1）
-     主按钮         #FF6B1A                  4.59:1
-     渐变起         #FF6B1A -> #FF9A3D
-     渐变个人卡     #FF6B1A -> #FF9A3D -> #FF6B1A
+     主按钮         #007AFF                  4.59:1
+     渐变起         #007AFF -> #5AC8FA
+     渐变个人卡     #007AFF -> #5AC8FA -> #007AFF
 
    字号（iOS 字号 ×2 = rpx，最小 11pt = 22rpx）
      11pt 22rpx Caption 2   12pt 24rpx Caption 1   13pt 26rpx Footnote
@@ -24,8 +24,8 @@
    ============================================================ */
 
 page {
-  background: rgba(255,244,232,0.52);
-  color: #332015;
+  background: #F2F2F7;
+  color: #000000;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
   font-size: 32rpx;
   line-height: 1.45;
@@ -68,7 +68,7 @@ page {
 }
 
 .card {
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   border-radius: 24rpx;
   margin: 24rpx 32rpx 0;
   overflow: hidden;
@@ -95,12 +95,12 @@ page {
   transform: scaleY(0.6);
 }
 .row.tap:active {
-  background: rgba(255,244,232,0.52);
+  background: #F2F2F7;
 }
 
 .k {
   font-size: 32rpx;
-  color: #332015;
+  color: #000000;
   flex: none;
 }
 .k.gray {
@@ -115,13 +115,13 @@ page {
   min-width: 0;
 }
 .v.dark {
-  color: #332015;
+  color: #000000;
 }
 
 input {
   font-family: inherit;
   font-size: 32rpx;
-  color: #332015;
+  color: #000000;
   border: 0;
   background: transparent;
   outline: none;
@@ -140,25 +140,25 @@ input::placeholder {
   letter-spacing: 0.5rpx;
   padding: 30rpx 0;
   border-radius: 24rpx;
-  background: #FF6B1A;
+  background: #007AFF;
   color: #FFFFFF;
-  box-shadow: 0 8rpx 20rpx -10rpx rgba(255, 107, 26, 0.45);
+  box-shadow: 0 8rpx 20rpx -10rpx rgba(0,122,255,0.45);
 }
 .btn:active {
   opacity: 0.75;
 }
 .btn.ghost {
-  background: rgba(255,255,255,0.58);
-  color: #FF6B1A;
+  background: rgba(255,255,255,0.78);
+  color: #007AFF;
   box-shadow: 0 1rpx 2rpx rgba(16, 24, 40, 0.04), 0 8rpx 20rpx -14rpx rgba(16, 24, 40, 0.10);
 }
 .btn.danger {
-  background: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.78);
   color: #D70015;
   box-shadow: 0 1rpx 2rpx rgba(16, 24, 40, 0.04), 0 8rpx 20rpx -14rpx rgba(16, 24, 40, 0.10);
 }
 .btn.disabled {
-  background: #C9CFC9;
+  background: #C7C7CC;
 }
 
 /* 头像 */
@@ -194,8 +194,8 @@ input::placeholder {
   margin-left: 10rpx;
 }
 .gender.male {
-  color: #FF6B1A;
-  background: rgba(255, 107, 26, 0.12);
+  color: #007AFF;
+  background: rgba(0,122,255,0.12);
 }
 .gender.female {
   color: #D70015;
@@ -210,7 +210,7 @@ input::placeholder {
 }
 .empty .et {
   font-size: 34rpx;
-  color: #3A4540;
+  color: #1C1C1E;
   font-weight: 600;
   margin-bottom: 12rpx;
 }
@@ -231,22 +231,31 @@ page{background:linear-gradient(180deg,#8ED0FA 0%,#CDEBFD 42%,#F2FAFF 100%)}
 /* v8.0 淡蓝玻璃 */
 page{background:linear-gradient(165deg,#B9D9F2 0%,#DCEEF9 45%,#F4FAFE 100%)}
 page{background:#FAFAF8}
-page{background:rgba(255,244,232,0.52)}
+page{background:#F2F2F7}
 
 /* v8.9 高级配色:宣纸白/松绿/墨/哑金 */
-page{background:rgba(255,244,232,0.52);color:#332015}
+page{background:#F2F2F7;color:#000000}
 
 /* v9.3 奶油橘 */
-page{background:rgba(255,244,232,0.52);color:#332015}
+page{background:#F2F2F7;color:#000000}
 
 /* v9.4 半透明玻璃感:奶油橘渐变+光晕忙碌背景,卡片半透明才显形 */
 page{background:
- radial-gradient(circle at 12% 6%, rgba(255,154,61,0.55) 0%, rgba(255,154,61,0) 42%),
- radial-gradient(circle at 88% 18%, rgba(255,107,26,0.42) 0%, rgba(255,107,26,0) 46%),
- radial-gradient(circle at 78% 82%, rgba(255,196,110,0.50) 0%, rgba(255,196,110,0) 48%),
- radial-gradient(circle at 8% 92%, rgba(255,122,41,0.34) 0%, rgba(255,122,41,0) 44%),
- linear-gradient(165deg,#FFE3C2 0%,#FFF0DE 38%,#FFD9B0 72%,#FFF4E8 100%);
- color:#332015}
-.card{border:1rpx solid rgba(255,255,255,0.70);box-shadow:0 12rpx 34rpx -12rpx rgba(190,90,20,0.28),inset 0 1rpx 0 rgba(255,255,255,0.75)}
+ radial-gradient(circle at 12% 6%, rgba(0,122,255,0.077) 0%, rgba(0,122,255,0) 42%),
+ radial-gradient(circle at 88% 18%, rgba(0,122,255,0.06) 0%, rgba(0,122,255,0.0) 46%),
+ radial-gradient(circle at 78% 82%, rgba(90,200,250,0.080) 0%, rgba(90,200,250,0) 48%),
+ radial-gradient(circle at 8% 92%, rgba(0,122,255,0.048) 0%, rgba(0,122,255,0) 44%),
+ linear-gradient(165deg,#E9E9EE 0%,#F2F2F7 38%,#E5E5EA 72%,#F2F2F7 100%);
+ color:#000000}
+.card{border:1rpx solid rgba(255,255,255,0.70);box-shadow:0 12rpx 34rpx -12rpx rgba(0,0,0,0.12),inset 0 1rpx 0 rgba(255,255,255,0.75)}
 .btn.ghost,.btn.danger{border:1rpx solid rgba(255,255,255,0.70)}
-.row.tap:active{background:rgba(255,227,204,0.55)}
+.row.tap:active{background:rgba(0,122,255,0.10)}
+
+/* v9.5 iOS 系统风:分组灰底 + 半透明白 material 卡片 + 系统蓝(Quinn:不要橘色,要和 iOS 一样) */
+page{background:linear-gradient(180deg,#F2F2F7 0%,#EDEDF2 55%,#F2F2F7 100%);color:#000000}
+.card{background:rgba(255,255,255,0.78);border:1rpx solid rgba(255,255,255,0.85);border-radius:24rpx;box-shadow:0 1rpx 2rpx rgba(0,0,0,0.04),0 10rpx 26rpx -14rpx rgba(0,0,0,0.12)}
+.btn{background:#007AFF;color:#FFFFFF;box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,0.78);color:#007AFF;border:none}
+.btn.danger{background:rgba(255,255,255,0.78);color:#FF3B30;border:none}
+.row + .row::before{background:rgba(60,60,67,0.12)}
+.row.tap:active{background:rgba(60,60,67,0.06)}

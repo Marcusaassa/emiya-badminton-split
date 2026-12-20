@@ -26,7 +26,7 @@
 
 /* 卡片 */
 .card {
-  background: #FFFFFF;
+  background: rgba(255,255,255,0.58);
   border-radius: 20rpx;
   margin: 24rpx 32rpx 0;
   overflow: hidden;
@@ -177,7 +177,7 @@
 }
 .eqpanel {
   padding: 20rpx 20rpx 24rpx;
-  background: #FFF4E8;
+  background: rgba(255,244,232,0.52);
   border-radius: 20rpx;
 }
 .eqhead {
@@ -209,7 +209,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #FFFFFF;
+  background: rgba(255,255,255,0.58);
   border: 2rpx solid #E4E8EF;
   border-radius: 18rpx;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -304,7 +304,7 @@
 .hb.off {
   color: rgba(60, 60, 67, 0.76);
   font-weight: 400;
-  background: #FFF4E8;
+  background: rgba(255,244,232,0.52);
 }
 .hb:active {
   opacity: 0.7;
@@ -493,7 +493,7 @@
   width: 78rpx;
   height: 78rpx;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: rgba(255,255,255,0.58);
   border: 2rpx solid #E3E8F0;
   display: flex;
   align-items: center;
@@ -541,7 +541,7 @@
   min-width: 0;
   height: 116rpx;
   border-radius: 18rpx;
-  background: #FFFFFF;
+  background: rgba(255,255,255,0.58);
   border: 2rpx solid #E3E8F0;
   display: flex;
   flex-direction: column;
@@ -632,7 +632,7 @@
   right: 132rpx;
   top: 4rpx;
   max-width: 340rpx;
-  background: #FFFFFF;
+  background: rgba(255,255,255,0.58);
   color: #1F2430;
   font-size: 24rpx;
   line-height: 1.4;
@@ -649,7 +649,7 @@
   top: 26rpx;
   width: 16rpx;
   height: 16rpx;
-  background: #FFFFFF;
+  background: rgba(255,255,255,0.58);
   transform: rotate(45deg);
   border-radius: 3rpx;
 }
@@ -663,3 +663,12 @@
   text-align: center; color: #FF6B1A; font-size: 30rpx; font-weight: 600;
   padding: 26rpx 0 8rpx;
 }
+
+/* v9.4 半透明玻璃感:奶油橘渐变+光晕忙碌背景,卡片半透明才显形 */
+page{background:
+ radial-gradient(circle at 12% 6%, rgba(255,154,61,0.55) 0%, rgba(255,154,61,0) 42%),
+ radial-gradient(circle at 88% 18%, rgba(255,107,26,0.42) 0%, rgba(255,107,26,0) 46%),
+ radial-gradient(circle at 78% 82%, rgba(255,196,110,0.50) 0%, rgba(255,196,110,0) 48%),
+ radial-gradient(circle at 8% 92%, rgba(255,122,41,0.34) 0%, rgba(255,122,41,0) 44%),
+ linear-gradient(165deg,#FFE3C2 0%,#FFF0DE 38%,#FFD9B0 72%,#FFF4E8 100%);
+ color:#332015}

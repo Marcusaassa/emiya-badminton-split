@@ -19,7 +19,7 @@
 
 .grid { display: flex; gap: 16rpx; margin-top: 20rpx; }
 .cell {
-  flex: 1; background: #fff; border-radius: 24rpx; padding: 24rpx 0 18rpx;
+  flex: 1; background: rgba(255,255,255,0.58); border-radius: 24rpx; padding: 24rpx 0 18rpx;
   display: flex; flex-direction: column; align-items: center;
   opacity: 0; transform: translateY(30rpx);
   transition: all .45s ease;
@@ -29,7 +29,7 @@
 .cellNum { font-size: 44rpx; font-weight: 700; margin-top: 8rpx; }
 .cellLab { font-size: 22rpx; color: rgba(60,60,67,.6); margin-top: 2rpx; }
 
-.card { background: #fff; border-radius: 24rpx; padding: 28rpx; margin-top: 20rpx; }
+.card { background: rgba(255,255,255,0.58); border-radius: 24rpx; padding: 28rpx; margin-top: 20rpx; }
 .cardtitle { font-size: 30rpx; font-weight: 600; margin-bottom: 20rpx; }
 
 .donutwrap { display: flex; align-items: center; }
@@ -39,7 +39,7 @@
   flex-shrink: 0;
 }
 .donuthole {
-  width: 168rpx; height: 168rpx; border-radius: 50%; background: #fff;
+  width: 168rpx; height: 168rpx; border-radius: 50%; background: rgba(255,255,255,0.58);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .holeamt { font-size: 34rpx; font-weight: 700; }
@@ -72,11 +72,20 @@
 .actions { display: flex; gap: 20rpx; margin: 28rpx 0 12rpx; }
 .btn {
   flex: 1; text-align: center; padding: 26rpx 0; border-radius: 24rpx;
-  background: #fff; color: #FF6B1A; font-size: 30rpx; font-weight: 600;
+  background: rgba(255,255,255,0.58); color: #FF6B1A; font-size: 30rpx; font-weight: 600;
 }
 .btn.primary { background: #FF6B1A; color: #fff; }
 
 .segbar { display: flex; background: #E9E9EE; border-radius: 16rpx; padding: 6rpx; margin-bottom: 8rpx; }
 .seg { flex: 1; text-align: center; padding: 14rpx 0; font-size: 28rpx; color: rgba(60,60,67,.7); border-radius: 12rpx; }
-.seg.on { background: #fff; color: #000; font-weight: 600; box-shadow: 0 2rpx 8rpx rgba(0,0,0,.08); }
+.seg.on { background: rgba(255,255,255,0.58); color: #000; font-weight: 600; box-shadow: 0 2rpx 8rpx rgba(0,0,0,.08); }
 .shift.off { color: rgba(60,60,67,.25); }
+
+/* v9.4 半透明玻璃感:奶油橘渐变+光晕忙碌背景,卡片半透明才显形 */
+page{background:
+ radial-gradient(circle at 12% 6%, rgba(255,154,61,0.55) 0%, rgba(255,154,61,0) 42%),
+ radial-gradient(circle at 88% 18%, rgba(255,107,26,0.42) 0%, rgba(255,107,26,0) 46%),
+ radial-gradient(circle at 78% 82%, rgba(255,196,110,0.50) 0%, rgba(255,196,110,0) 48%),
+ radial-gradient(circle at 8% 92%, rgba(255,122,41,0.34) 0%, rgba(255,122,41,0) 44%),
+ linear-gradient(165deg,#FFE3C2 0%,#FFF0DE 38%,#FFD9B0 72%,#FFF4E8 100%);
+ color:#332015}

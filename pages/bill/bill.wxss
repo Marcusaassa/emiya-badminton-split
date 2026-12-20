@@ -21,7 +21,7 @@
 
 /* 卡片 */
 .card {
-  background: #FFFFFF;
+  background: rgba(255,255,255,0.58);
   border-radius: 20rpx;
   margin: 24rpx 32rpx 0;
   overflow: hidden;
@@ -254,7 +254,7 @@
   height: 52rpx;
   text-align: center;
   font-size: 28rpx;
-  background: #FFF4E8;
+  background: rgba(255,244,232,0.52);
   border-radius: 10rpx;
 }
 .rhunit {
@@ -307,7 +307,7 @@
   top: 18rpx;
   width: 16rpx;
   height: 16rpx;
-  background: #FFF0E2;
+  background: rgba(255,240,226,0.52);
   border-right: 2rpx solid rgba(0, 122, 255, 0.12);
   border-bottom: 2rpx solid rgba(0, 122, 255, 0.12);
   transform: rotate(-45deg);
@@ -332,7 +332,7 @@
 }
 .datecard { padding-bottom: 10rpx; }
 .dateval {
-  background: #FFF4E8; border-radius: 12rpx; padding: 10rpx 18rpx;
+  background: rgba(255,244,232,0.52); border-radius: 12rpx; padding: 10rpx 18rpx;
   font-size: 29rpx; font-weight: 600; color: #FF6B1A; margin-left: 12rpx;
 }
 .shiftrow { display: flex; align-items: center; gap: 12rpx; padding: 8rpx 0 14rpx 64rpx; }
@@ -341,3 +341,12 @@
   padding: 8rpx 20rpx; border-radius: 999rpx;
 }
 .shifthint { font-size: 23rpx; color: rgba(60,60,67,.5); margin-left: 6rpx; }
+
+/* v9.4 半透明玻璃感:奶油橘渐变+光晕忙碌背景,卡片半透明才显形 */
+page{background:
+ radial-gradient(circle at 12% 6%, rgba(255,154,61,0.55) 0%, rgba(255,154,61,0) 42%),
+ radial-gradient(circle at 88% 18%, rgba(255,107,26,0.42) 0%, rgba(255,107,26,0) 46%),
+ radial-gradient(circle at 78% 82%, rgba(255,196,110,0.50) 0%, rgba(255,196,110,0) 48%),
+ radial-gradient(circle at 8% 92%, rgba(255,122,41,0.34) 0%, rgba(255,122,41,0) 44%),
+ linear-gradient(165deg,#FFE3C2 0%,#FFF0DE 38%,#FFD9B0 72%,#FFF4E8 100%);
+ color:#332015}

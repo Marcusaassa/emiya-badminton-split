@@ -1,5 +1,5 @@
-.page{padding:36rpx 32rpx 64rpx;min-height:100vh;background:#FFF4E8;box-sizing:border-box}
-.menucard{background:#fff;border-radius:30rpx;padding:10rpx 0;box-shadow:0 2rpx 12rpx rgba(0,0,0,.04)}
+.page{padding:36rpx 32rpx 64rpx;min-height:100vh;background:transparent;box-sizing:border-box}
+.menucard{background:rgba(255,255,255,0.58);border-radius:30rpx;padding:10rpx 0;box-shadow:0 2rpx 12rpx rgba(0,0,0,.04)}
 .mrow{display:flex;align-items:center;padding:36rpx 34rpx;border-bottom:1rpx solid #f0f0f3}
 .mrow:last-child{border-bottom:none}
 .micon{font-size:40rpx;margin-right:28rpx}
@@ -10,3 +10,13 @@
 .chevron{font-size:34rpx;color:#C9CFC9}
 .verfoot{text-align:center;color:#b6bac2;font-size:24rpx;margin-top:48rpx}
 .tip{position:fixed;left:60rpx;right:60rpx;bottom:120rpx;background:rgba(0,0,0,.82);color:#fff;padding:26rpx 32rpx;border-radius:24rpx;font-size:28rpx;text-align:center}
+
+/* v9.4 半透明玻璃感:奶油橘渐变+光晕忙碌背景,卡片半透明才显形 */
+page{background:
+ radial-gradient(circle at 12% 6%, rgba(255,154,61,0.55) 0%, rgba(255,154,61,0) 42%),
+ radial-gradient(circle at 88% 18%, rgba(255,107,26,0.42) 0%, rgba(255,107,26,0) 46%),
+ radial-gradient(circle at 78% 82%, rgba(255,196,110,0.50) 0%, rgba(255,196,110,0) 48%),
+ radial-gradient(circle at 8% 92%, rgba(255,122,41,0.34) 0%, rgba(255,122,41,0) 44%),
+ linear-gradient(165deg,#FFE3C2 0%,#FFF0DE 38%,#FFD9B0 72%,#FFF4E8 100%);
+ color:#332015}
+.menucard{background:rgba(255,255,255,0.56);border:1rpx solid rgba(255,255,255,0.72);box-shadow:0 14rpx 36rpx -14rpx rgba(190,90,20,0.30),inset 0 1rpx 0 rgba(255,255,255,0.80);overflow:hidden}

@@ -1,12 +1,13 @@
 <view class="page">
 
   <view class="head">
-    <view class="h1">排行榜</view>
-    <view class="sub">比分和鸽子，随手记一笔</view>
+    <view class="h1">榜单</view>
+    <view class="sub">比分、出勤和鸽子，随手记一笔</view>
   </view>
 
   <view class="segs">
     <view class="seg {{kind === 'score' ? 'on' : ''}}" data-k="score" bindtap="onKind">比分榜</view>
+    <view class="seg {{kind === 'attend' ? 'on' : ''}}" data-k="attend" bindtap="onKind">出勤榜</view>
     <view class="seg {{kind === 'pigeon' ? 'on' : ''}}" data-k="pigeon" bindtap="onKind">鸽子榜</view>
   </view>
 
@@ -134,8 +135,35 @@
     <view class="foot" wx:if="{{matches.length > 0}}">{{matches.length}} 场 · 点任意一行可删除</view>
   </block>
 
+  <!-- ================= 出勤榜 ================= -->
+  <block wx:if="{{kind === 'attend'}}">
+    <view class="sheader">出勤榜 · 按打过的场次排</view>
+    <view class="empty" wx:if="{{attendance.length === 0}}">
+      <view class="etitle">还没有出勤记录</view>
+      <view class="esub">在比分榜记一场，这里自动统计谁来得勤</view>
+    </view>
+    <view class="card" wx:else>
+      <view class="brow" wx:for="{{attendance}}" wx:key="name">
+        <text class="brank">{{item.medal || item.rank}}</text>
+        <view class="pavatar sm2" data-name="{{item.name}}" catchtap="uploadAvatar">
+          <image wx:if="{{item.avatar}}" class="pavatarimg" src="{{item.avatar}}" mode="aspectFill" />
+          <text wx:else>{{item.initial}}</text>
+        </view>
+        <view class="bmain">
+          <text class="bname">{{item.name}}</text>
+          <text class="bsub">{{item.wins}}胜{{item.losses}}负 · 最近 {{item.lastText}}</text>
+        </view>
+        <view class="bright">
+          <text class="belo">{{item.games}}</text>
+          <text class="bdelta">场</text>
+        </view>
+      </view>
+    </view>
+    <view class="foot" wx:if="{{attendance.length}}">出勤按比分记录统计，记一场算一次</view>
+  </block>
+
   <!-- ================= 鸽子榜 ================= -->
-  <block wx:else>
+  <block wx:if="{{kind === 'pigeon'}}">
 
     <view class="card formcard">
       <view class="frow">

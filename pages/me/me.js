@@ -665,10 +665,6 @@ Page({
     wx.navigateTo({ url: '/pages/moments/moments' })
   },
 
-  goShopping() {
-    wx.navigateTo({ url: '/pages/shopping/shopping' })
-  },
-
   goHistory() {
     wx.switchTab({ url: '/pages/history/history' })
   },

@@ -30,6 +30,7 @@ Page({
     newName: '',
     /* Elo 榜 + K线 */
     board: [],
+    attendance: [],
     podium: [],
     selected: '',
     selPlayer: null
@@ -83,13 +84,32 @@ Page({
       ? this.data.selected
       : (decorated[0] ? decorated[0].name : '')
     const selPlayer = decorated.filter(pl => pl.name === selected)[0] || null
+    const attMap = {}
+    store.loadMatches().forEach(m => {
+      ;[m.a, m.b].forEach((name, i) => {
+        if (!name) return
+        const row = attMap[name] || (attMap[name] = { name, games: 0, wins: 0, losses: 0, last: 0 })
+        row.games += 1
+        const won = (i === 0 && m.win === 'a') || (i === 1 && m.win === 'b')
+        if (m.win) { if (won) row.wins += 1; else row.losses += 1 }
+        row.last = Math.max(row.last, m.playedAt || m.createdAt || 0)
+      })
+    })
+    const attendance = Object.values(attMap)
+      .sort((x, y) => y.games - x.games || y.last - x.last)
+      .map((row, i) => Object.assign({}, row, {
+        rank: i + 1, medal: MEDALS[i] || '',
+        initial: (row.name || '?').slice(0, 1),
+        avatar: avatars[row.name] || '',
+        lastText: row.last ? this.stamp(row.last) : '—'
+      }))
     this._board = decorated
     this.setData({
       matches: matches.map(m => Object.assign({}, m, {
         avatarA: avatars[m.a] || '', avatarB: avatars[m.b] || '',
         initialA: (m.a || '?').slice(0, 1), initialB: (m.b || '?').slice(0, 1)
       })),
-      wins, pigeons,
+      wins, pigeons, attendance,
       board: decorated,
       podium: decorated.slice(0, 3),
       selected, selPlayer

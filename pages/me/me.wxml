@@ -1,5 +1,4 @@
 <view class="page">
-  <view class="blob blob1"></view><view class="blob blob2"></view><view class="blob blob3"></view><view class="courtline"></view><view class="courtline2"></view>
 
   <!-- 未登录 -->
   <block wx:if="{{!user}}">
@@ -32,104 +31,82 @@
     </view>
   </block>
 
-  <!-- 已登录 -->
+  <!-- 已登录：iOS 设置风 -->
   <block wx:else>
-    <view class="qhero">
-      <view class="qsettings" bindtap="goSettings">⚙️ 设置</view>
-      <view class="qavatarwrap" bindtap="pickAvatar">
-        <image class="qavatar2" wx:if="{{avatarImg}}" src="{{avatarImg}}" mode="aspectFill" />
-        <text class="qavatarEmoji" wx:else>{{avatarEmoji}}</text>
-        <text class="qavatarBadge">📷</text>
-      </view>
-      <view class="qnick">{{user.nick}} <text class="verbadge">v{{appVersion}}</text></view>
+    <view class="largetitle">我的</view>
 
-      <view class="qstats">
-        <view class="qstat">
-          <text class="qsn">{{teams.length}}</text>
-          <text class="qsl">团队</text>
+    <view class="group profile">
+      <view class="prow">
+        <view class="pavatarwrap" bindtap="pickAvatar">
+          <image class="pavatar" wx:if="{{avatarImg}}" src="{{avatarImg}}" mode="aspectFill" />
+          <text class="pavatarEmoji" wx:else>{{avatarEmoji}}</text>
         </view>
-        <view class="qdiv"></view>
-        <view class="qstat">
-          <text class="qsn">{{adminCount}}</text>
-          <text class="qsl">管理员</text>
+        <view class="pmain">
+          <view class="pnick">{{user.nick}}</view>
+          <view class="psub">{{teams.length}} 个团队 · {{adminCount}} 个管理员 · v{{appVersion}}</view>
         </view>
-        <view class="qdiv"></view>
-        <view class="qstat" bindtap="rename">
-          <text class="qsn">✎</text>
-          <text class="qsl">改名</text>
-        </view>
+        <view class="pedit" bindtap="rename">改名</view>
       </view>
     </view>
 
-    <view class="sechead">
-      <text>我的团队</text>
-      <text class="secnum">{{teams.length}}</text>
-    </view>
-
-    <view class="teamcard" wx:for="{{teams}}" wx:key="code"
-          data-code="{{item.code}}" data-name="{{item.name}}" data-admin="{{item.isAdmin}}" bindtap="tapTeam">
-      <view class="trow">
-        <view class="tavatar {{item.tint}}">{{item.emoji}}</view>
-        <view class="tinfo">
-          <view class="tname">{{item.name}}</view>
-          <view class="tmeta">{{item.memberCount}} 人 · {{item.code}}</view>
+    <view class="grouphead">我的团队</view>
+    <view class="group">
+      <view class="row teamrow" wx:for="{{teams}}" wx:key="code"
+            data-code="{{item.code}}" data-name="{{item.name}}" data-admin="{{item.isAdmin}}" bindtap="tapTeam">
+        <view class="ricon teamicon">{{item.emoji}}</view>
+        <view class="rmain">
+          <view class="rtitle">{{item.name}}</view>
+          <view class="rsub">{{item.memberCount}} 人 · {{item.code}}{{item.isAdmin && item.pendingCount ? ' · ' + item.pendingCount + ' 人待审核' : ''}}</view>
         </view>
-        <text class="trole {{item.isAdmin ? 'adm' : ''}} {{item.pending ? 'pend' : ''}}">{{item.pending ? '待审核' : item.isAdmin ? '管理员' : '成员'}}</text>
+        <text class="rvalue">{{item.pending ? '待审核' : item.isAdmin ? '管理员' : '成员'}}</text>
+        <text class="chevron">›</text>
       </view>
-      <view class="trow2">
-        <text class="pendbadge" wx:if="{{item.isAdmin && item.pendingCount}}">🔔 {{item.pendingCount}} 人待审核，点卡片处理</text>
-        <text class="thint" wx:else>{{item.pending ? '等管理员通过后可看团队账单' : '点卡片切换 / 管理'}}</text>
-        <button class="invitebtn" wx:if="{{!item.pending}}" open-type="share" data-code="{{item.code}}" data-name="{{item.name}}" catchtap="noop">邀请球友</button>
+      <view class="row" bindtap="openCreate">
+        <view class="ricon blue">＋</view>
+        <view class="rmain"><view class="rtitle blue">创建团队</view></view>
       </view>
-    </view>
-
-    <view class="actions">
-      <view class="acard create" bindtap="openCreate">
-        <text class="aicon">＋</text>
-        <text class="atext">创建团队</text>
-      </view>
-      <view class="acard join" bindtap="openJoin">
-        <text class="aicon">⇢</text>
-        <text class="atext">加入团队</text>
+      <view class="row" bindtap="openJoin">
+        <view class="ricon green">⇢</view>
+        <view class="rmain"><view class="rtitle blue">加入团队</view></view>
       </view>
     </view>
 
-    <view class="menucard">
-      <view class="mrow" bindtap="goShopping">
-        <text class="micon">🛒</text>
-        <view class="mleft">
-          <view class="mtitle">小造比价助手</view>
-          <view class="msub">算整单应付 · 判断买点</view>
+    <view class="grouphead">功能</view>
+    <view class="group">
+      <view class="row" bindtap="goMoments">
+        <view class="ricon orange">📸</view>
+        <view class="rmain">
+          <view class="rtitle">精彩时刻</view>
+          <view class="rsub">记录打球的美好画面</view>
         </view>
         <text class="chevron">›</text>
       </view>
-      <view class="mrow" bindtap="goMoments">
-        <text class="micon">📸</text>
-        <view class="mleft">
-          <view class="mtitle">精彩时刻</view>
-          <view class="msub">记录打球的美好画面</view>
-        </view>
-        <text class="chevron">›</text>
-      </view>
-      <view class="mrow" bindtap="goPoster">
-        <text class="micon">🏆</text>
-        <view class="mleft">
-          <view class="mtitle">年度海报 / 鸽王通缉令</view>
-          <view class="msub">生成图片发群里</view>
-        </view>
-        <text class="chevron">›</text>
-      </view>
-      <view class="mrow" bindtap="goSettings">
-        <text class="micon">⚙️</text>
-        <view class="mleft">
-          <view class="mtitle">设置</view>
-          <view class="msub">ID / 密码 · 缓存 · 版本</view>
+      <view class="row" bindtap="goPoster">
+        <view class="ricon gold">🏆</view>
+        <view class="rmain">
+          <view class="rtitle">年度海报 / 鸽王通缉令</view>
+          <view class="rsub">生成图片发群里</view>
         </view>
         <text class="chevron">›</text>
       </view>
     </view>
 
-    <view class="logout" bindtap="logout">退出登录</view>
+    <view class="group">
+      <view class="row" bindtap="goSettings">
+        <view class="ricon gray">⚙️</view>
+        <view class="rmain">
+          <view class="rtitle">设置</view>
+          <view class="rsub">ID / 密码 · 缓存 · 版本</view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+
+    <view class="group">
+      <view class="row logoutrow" bindtap="logout">
+        <view class="logouttext">退出登录</view>
+      </view>
+    </view>
 
     <view class="avmask" wx:if="{{avatarPicker}}" bindtap="closeAvatarPicker">
       <view class="avsheet" catchtap="noop">

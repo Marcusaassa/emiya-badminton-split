@@ -95,6 +95,14 @@
     </view>
 
     <view class="menucard">
+      <view class="mrow" bindtap="goShopping">
+        <text class="micon">🛒</text>
+        <view class="mleft">
+          <view class="mtitle">小造比价助手</view>
+          <view class="msub">算整单应付 · 判断买点</view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
       <view class="mrow" bindtap="goMoments">
         <text class="micon">📸</text>
         <view class="mleft">

@@ -9,7 +9,8 @@
     "pages/report/report",
     "pages/grouping/grouping",
     "pages/poster/poster",
-    "pages/settings/settings"
+    "pages/settings/settings",
+    "pages/shopping/shopping"
   ],
   "window": {
     "navigationBarTitleText": "Emiya专属记账平台❤",

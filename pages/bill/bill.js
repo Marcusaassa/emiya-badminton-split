@@ -10,7 +10,9 @@ Page({
     editDate: '',
     editTime: '',
     billLine: '不知道俺算的对不对',
-    billPop: false
+    billPop: false,
+    /* 个人账单本人可管；团队账单仅管理员。普通成员不露出改日期/删除入口 */
+    canManage: false
   },
 
   onLoad(query) {
@@ -25,6 +27,7 @@ Page({
     this.record = rec
     const parts = String(rec.time || '').split(' ')
     this.setData({
+      canManage: perm.canManageRecord(rec),
       editDate: parts[0] || '',
       editTime: parts[1] || '20:00',
       billLine: '不知道俺算的对不对',

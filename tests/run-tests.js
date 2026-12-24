@@ -42,6 +42,21 @@ cloud.updateBill = (ts, patch) => {
 }
 cloud.clearBills = () => { remoteBills = []; return Promise.resolve({ ok: true }) }
 
+/* ---- 删除入口可见性：个人账单可管，团队账单仅管理员 ---- */
+const account = require('../utils/account.js')
+const perm = require('../utils/perm.js')
+account.setCurrentTeam('')
+perm.setTeamRole('', false)
+assert.strictEqual(perm.canManageRecord({ teamCode: '' }), true, '个人账单本人可删')
+account.setCurrentTeam('TEAM1')
+perm.setTeamRole('TEAM1', false)
+assert.strictEqual(perm.canManageRecord({ teamCode: 'TEAM1' }), false, '团队普通成员看不到删除')
+perm.setTeamRole('TEAM1', true)
+assert.strictEqual(perm.canManageRecord({ teamCode: 'TEAM1' }), true, '团队管理员可删')
+account.setCurrentTeam('')
+perm.setTeamRole('', false)
+console.log('删除入口权限 ok')
+
 const sync = require('../utils/sync.js')
 
 async function main() {

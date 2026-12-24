@@ -52,8 +52,11 @@ Page({
     teamNames: ['我的'],
     teamIndex: 0,
     curTeamName: '我的',
-    /* 权限 */
+    /* 权限：isAdmin 是团队角色；canManageBills 决定删除/清空/导入入口是否露出
+       （个人空间本人可管，团队空间仅管理员，普通成员完全看不到删除） */
     isAdmin: false,
+    canManageBills: true,
+    isTeamSpace: false,
     /* 云同步 */
     cloudOn: false,
     cloudState: 'off',
@@ -218,6 +221,7 @@ Page({
       .slice()
       .sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')))
 
+    const canManageBills = !cur || perm.isAdmin()
     const selMap = this.data.selMap
     const thisYear = new Date().getFullYear()
     const bills = raw.map(b => {
@@ -229,7 +233,8 @@ Page({
 
       return {
         ts: b.ts,
-        swipeX: String(b.ts) === String(this.data.openTs) ? -80 : 0,
+        canDelete: canManageBills,
+        swipeX: canManageBills && String(b.ts) === String(this.data.openTs) ? -80 : 0,
         time: t,
         dateBig,
         dateText: s.dateText || '',
@@ -259,6 +264,9 @@ Page({
     const ym = this.data.reportYm || report.currentYm()
     this.setData({
       bills,
+      canManageBills,
+      isTeamSpace: !!cur,
+      openTs: canManageBills ? this.data.openTs : '',
       sum,
       quip: sum.count > 0 ? quip.pick(sum, this.data.mode) : '',
       reportYm: ym,
@@ -361,7 +369,7 @@ Page({
       return
     }
 
-    if (!perm.isAdmin()) {
+    if (!perm.canManageRecord(rec)) {
       wx.navigateTo({ url: '/pages/bill/bill?ts=' + rec.ts })
       return
     }
@@ -380,7 +388,7 @@ Page({
 
   /* ---------------- 左滑删除 ---------------- */
   onTouchStart(e) {
-    if (this.data.exporting) return
+    if (this.data.exporting || !this.data.canManageBills) return
     const i = Number(e.currentTarget.dataset.i)
     const rec = (this.rawList || [])[i]
     const t = e.touches && e.touches[0]
@@ -426,6 +434,7 @@ Page({
   },
 
   onSwipeDelete(e) {
+    if (!this.data.canManageBills) return
     const i = Number(e.currentTarget.dataset.i)
     const rec = (this.rawList || [])[i]
     if (!rec) return

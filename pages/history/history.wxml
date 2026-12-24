@@ -93,7 +93,7 @@
   <!-- 账单列表（左滑露出删除） -->
   <view class="group" wx:else>
     <view class="swipe" wx:for="{{bills}}" wx:key="ts">
-      <view class="swipe-del" wx:if="{{!exporting}}" data-i="{{index}}" catchtap="onSwipeDelete">删除</view>
+      <view class="swipe-del" wx:if="{{!exporting && item.canDelete}}" data-i="{{index}}" catchtap="onSwipeDelete">删除</view>
       <view class="row {{exporting && item.checked ? 'picked' : ''}}"
             style="transform: translateX({{item.swipeX}}px)"
             data-i="{{index}}" bindtap="onTap"
@@ -112,15 +112,15 @@
     </view>
   </view>
 
-  <view class="clear" wx:if="{{isAdmin && bills.length > 0}}" bindtap="clearAll">清空全部历史</view>
+  <view class="clear" wx:if="{{canManageBills && bills.length > 0}}" bindtap="clearAll">清空全部历史</view>
 
   <!-- 导入导出 -->
   <view class="toolbar" wx:if="{{!exporting}}">
     <view class="tool" bindtap="startExport">导出账单</view>
-    <view class="tool" wx:if="{{isAdmin}}" bindtap="openImport">导入账单</view>
+    <view class="tool" wx:if="{{canManageBills}}" bindtap="openImport">导入账单</view>
   </view>
 
-  <view class="readonly" wx:if="{{!isAdmin && bills.length > 0}}">
+  <view class="readonly" wx:if="{{isTeamSpace && !canManageBills && bills.length > 0}}">
     团队账单只有管理员能改；你记的单只存本机
   </view>
 

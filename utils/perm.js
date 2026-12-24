@@ -24,6 +24,13 @@ function isLogged() {
   return !!account.current()
 }
 
+/* 这条账单当前用户能不能管理（改日期/删除）：个人账单本人可管，团队账单仅管理员。
+   只判断、不弹提示，专门给界面决定要不要露出删除等入口。 */
+function canManageRecord(rec) {
+  if (!rec || !rec.teamCode) return true
+  return isAdmin()
+}
+
 function canEdit(action) {
   if (!isLogged()) {
     wx.showToast({ title: '先去「我的」登录', icon: 'none' })
@@ -35,4 +42,4 @@ function canEdit(action) {
   return false
 }
 
-module.exports = { setTeamRole, isAdmin, isLogged, canEdit }
+module.exports = { setTeamRole, isAdmin, isLogged, canEdit, canManageRecord }

@@ -16,14 +16,17 @@
     <view class="row">
       <image class="ic" src="/images/ic-time.png" mode="aspectFit" />
       <text class="k">打球日期</text>
-      <picker mode="date" value="{{editDate}}" bindchange="onEditDate">
-        <view class="dateval">{{editDate}} ✏️</view>
-      </picker>
-      <picker mode="time" value="{{editTime}}" bindchange="onEditTime">
-        <view class="dateval">{{editTime}}</view>
-      </picker>
+      <block wx:if="{{canManage}}">
+        <picker mode="date" value="{{editDate}}" bindchange="onEditDate">
+          <view class="dateval">{{editDate}} ✏️</view>
+        </picker>
+        <picker mode="time" value="{{editTime}}" bindchange="onEditTime">
+          <view class="dateval">{{editTime}}</view>
+        </picker>
+      </block>
+      <view class="dateval" wx:else>{{editDate}} {{editTime}}</view>
     </view>
-    <view class="shiftrow">
+    <view class="shiftrow" wx:if="{{canManage}}">
       <view class="shiftbtn" data-d="-7" bindtap="shiftDay">−7天</view>
       <view class="shiftbtn" data-d="-1" bindtap="shiftDay">−1天</view>
       <view class="shiftbtn" data-d="1" bindtap="shiftDay">+1天</view>
@@ -83,7 +86,7 @@
     <view class="act" bindtap="goPoster">🖼️ 分享海报</view>
   </view>
 
-  <view class="delrow" bindtap="removeBill">删除这单</view>
+  <view class="delrow" wx:if="{{canManage}}" bindtap="removeBill">删除这单</view>
 
   <view class="foot">数据只存在本机，不上传</view>
 </view>

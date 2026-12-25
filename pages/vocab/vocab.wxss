@@ -1,0 +1,43 @@
+/* v9.9 背单词：iOS 设置风延续，分组灰底 + 白卡 + 系统蓝 */
+page{background:#F2F2F7;color:#000}
+.page{min-height:100vh;padding:48rpx 32rpx 80rpx;box-sizing:border-box}
+.largetitle{font-size:68rpx;font-weight:700;letter-spacing:-1rpx;margin:8rpx 4rpx 8rpx}
+.sub{font-size:27rpx;color:#8E8E93;margin:0 4rpx 32rpx}
+.group{background:#fff;border-radius:24rpx;overflow:hidden;margin-bottom:28rpx}
+.stats{display:flex;padding:28rpx 8rpx}
+.stat{flex:1;text-align:center;min-width:0}
+.statnum{font-size:36rpx;font-weight:700;color:#007AFF}
+.statlabel{font-size:24rpx;color:#8E8E93;margin-top:6rpx}
+.progress{height:12rpx;background:#E5E5EA;border-radius:999rpx;overflow:hidden;margin:-8rpx 4rpx 32rpx}
+.progressfill{height:100%;background:#007AFF;border-radius:999rpx}
+.segment{display:flex;background:#E5E5EA;border-radius:18rpx;padding:6rpx;margin-bottom:28rpx}
+.seg{flex:1;text-align:center;font-size:30rpx;color:#000;padding:16rpx;border-radius:14rpx}
+.seg.on{background:#fff;font-weight:600;box-shadow:0 2rpx 8rpx rgba(0,0,0,.08)}
+.card{padding:36rpx 32rpx 44rpx}
+.cardtop{display:flex;justify-content:space-between;align-items:center}
+.topic{font-size:25rpx;color:#007AFF;background:rgba(0,122,255,.1);padding:6rpx 18rpx;border-radius:999rpx}
+.pos{font-size:26rpx;color:#8E8E93}
+.word{font-size:76rpx;font-weight:700;text-align:center;margin-top:56rpx;word-break:break-word}
+.ipa-row{display:flex;justify-content:center;align-items:center;gap:24rpx;margin-top:16rpx}
+.ipa{font-size:32rpx;color:#8E8E93}
+.speak{font-size:28rpx;color:#007AFF;background:#F2F2F7;padding:10rpx 24rpx;border-radius:999rpx}
+.hint{font-size:28rpx;color:#C7C7CC;text-align:center;margin-top:64rpx}
+.meaning{font-size:40rpx;font-weight:600;text-align:center;margin-top:48rpx}
+.example{font-size:31rpx;color:#000;margin-top:40rpx;line-height:1.5}
+.examplezh{font-size:28rpx;color:#8E8E93;margin-top:10rpx;line-height:1.5}
+.options{margin-top:44rpx}
+.option{background:#F2F2F7;border-radius:18rpx;padding:26rpx 28rpx;font-size:32rpx;margin-bottom:18rpx}
+.option.right{background:rgba(52,199,89,.16);color:#1D7A3A;font-weight:600}
+.option.wrong{background:rgba(255,59,48,.12);color:#C81E14}
+.graderow{display:flex;gap:20rpx}
+.grade{flex:1;text-align:center;font-size:34rpx;font-weight:600;border-radius:22rpx;padding:30rpx 0;color:#fff}
+.grade.forgot{background:#FF3B30}
+.grade.fuzzy{background:#8E8E93}
+.grade.know{background:#34C759}
+.gradenote{font-size:24rpx;color:#8E8E93;text-align:center;margin-top:20rpx;line-height:1.5}
+.done{padding:56rpx 32rpx;text-align:center}
+.doneemoji{font-size:88rpx}
+.donetitle{font-size:42rpx;font-weight:700;margin-top:24rpx}
+.donesub{font-size:28rpx;color:#8E8E93;margin-top:14rpx;line-height:1.6}
+.morebtn{background:#007AFF;color:#fff;font-size:33rpx;font-weight:600;border-radius:22rpx;padding:28rpx;margin-top:40rpx}
+.foot{font-size:23rpx;color:#C7C7CC;text-align:center;margin-top:16rpx;line-height:1.6}

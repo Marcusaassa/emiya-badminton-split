@@ -57,6 +57,40 @@ account.setCurrentTeam('')
 perm.setTeamRole('', false)
 console.log('删除入口权限 ok')
 
+/* ---- 背单词：每日新词额度、间隔复习、选义选项 ---- */
+const vocab = require('../utils/vocab.js')
+const { WORDS } = require('../utils/words.js')
+assert.ok(WORDS.length >= 600, '词库至少600词: ' + WORDS.length)
+WORDS.forEach(w => assert.ok(w[0] && w[2] && w[3], '词条字段齐全: ' + w[0]))
+Object.keys(store).forEach(k => delete store[k])
+const now0 = new Date('2026-12-25T10:00:00').getTime()
+const q1 = vocab.buildQueue(now0)
+assert.strictEqual(q1.length, 20, '首日20个新词')
+assert.strictEqual(q1[0].word, 'Australia', 'WHV必备词优先')
+vocab.grade(q1[0].idx, 'know', now0)
+vocab.grade(q1[1].idx, 'fuzzy', now0)
+vocab.grade(q1[2].idx, 'forgot', now0)
+const st1 = vocab.stats(now0)
+assert.strictEqual(st1.learned, 3)
+assert.strictEqual(st1.todayNew, 3)
+assert.strictEqual(st1.streak, 1)
+assert.strictEqual(st1.queueLeft, 18, '17新词+1不认识重学')
+/* 次日：模糊到期复习，认识的1天后也到期，新词额度重置 */
+const now1 = now0 + 86400000
+const q2 = vocab.buildQueue(now1)
+assert.ok(q2.length >= 22, '次日含到期复习+20新词: ' + q2.length)
+assert.ok(q2.some(w => w.idx === q1[1].idx), '模糊次日复习')
+/* 认识多次间隔拉长 */
+let c = vocab.grade(q1[0].idx, 'know', now1)
+assert.strictEqual(c.level, 2)
+assert.strictEqual(c.due, now1 + 3 * 86400000)
+const opts = vocab.quizOptions(0, () => 0.42)
+assert.strictEqual(opts.length, 4)
+assert.ok(opts.includes(WORDS[0][2]), '选项含正确答案')
+assert.strictEqual(new Set(opts).size, 4, '选项不重复')
+Object.keys(store).forEach(k => delete store[k])
+console.log('背单词 ok')
+
 const sync = require('../utils/sync.js')
 
 async function main() {

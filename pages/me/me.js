@@ -2,6 +2,7 @@ const bill = require('../../utils/bill.js')
 const account = require('../../utils/account.js')
 const perm = require('../../utils/perm.js')
 const version = require('../../utils/version.js')
+const vocab = require('../../utils/vocab.js')
 
 const TINTS = ['blue', 'green', 'orange', 'purple', 'teal']
 
@@ -23,6 +24,7 @@ Page({
     avatarPresets: ['🏸','🦊','🐼','🐯','🐰','🐸','🦁','🐨'],
     hasPwd: false,
     adminCount: 0,
+    vocabSub: '每天 20 个新词，冲雅思 4.5',
     busy: false,
     tipShow: false,
     tipText: '',
@@ -35,6 +37,14 @@ Page({
 
   onShow() {
     this.load()
+    try {
+      const s = vocab.stats(Date.now())
+      this.setData({
+        vocabSub: s.queueLeft > 0
+          ? '今日待学 ' + s.queueLeft + ' 个 · 已学 ' + s.learned + '/' + s.total
+          : '今日已完成 🎉 · 已学 ' + s.learned + '/' + s.total
+      })
+    } catch (e) {}
   },
 
   noop() {},
@@ -656,6 +666,8 @@ Page({
   /* ---------------- 其他 ---------------- */
 
   goSettings() { wx.navigateTo({ url: '/pages/settings/settings' }) },
+
+  goVocab() { wx.navigateTo({ url: '/pages/vocab/vocab' }) },
 
   goPoster() {
     wx.navigateTo({ url: '/pages/poster/poster' })

@@ -49,6 +49,17 @@
       </view>
     </view>
 
+    <view class="group">
+      <view class="row" bindtap="goVocab">
+        <view class="ricon blue">📚</view>
+        <view class="rmain">
+          <view class="rtitle">背单词</view>
+          <view class="rsub">{{vocabSub}}</view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+
     <view class="grouphead">我的团队</view>
     <view class="group">
       <view class="row teamrow" wx:for="{{teams}}" wx:key="code"

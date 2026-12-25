@@ -1,0 +1,83 @@
+<view class="page">
+  <view class="largetitle">背单词</view>
+  <view class="sub">WHV 基础词 · 每天 20 个新词 + 到期复习</view>
+
+  <view class="group stats" wx:if="{{stats}}">
+    <view class="stat">
+      <view class="statnum">{{stats.queueLeft}}</view>
+      <view class="statlabel">今日待学</view>
+    </view>
+    <view class="stat">
+      <view class="statnum">{{stats.learned}}/{{stats.total}}</view>
+      <view class="statlabel">已学单词</view>
+    </view>
+    <view class="stat">
+      <view class="statnum">{{stats.streak}} 天</view>
+      <view class="statlabel">连续学习</view>
+    </view>
+    <view class="stat">
+      <view class="statnum">{{stats.mastered}}</view>
+      <view class="statlabel">已掌握</view>
+    </view>
+  </view>
+  <view class="progress" wx:if="{{stats}}">
+    <view class="progressfill" style="width: {{stats.total ? stats.learned * 100 / stats.total : 0}}%"></view>
+  </view>
+
+  <view class="segment">
+    <view class="seg {{mode === 'card' ? 'on' : ''}}" data-mode="card" bindtap="switchMode">单词卡片</view>
+    <view class="seg {{mode === 'quiz' ? 'on' : ''}}" data-mode="quiz" bindtap="switchMode">选义测验</view>
+  </view>
+
+  <block wx:if="{{cur}}">
+    <view class="group card" bindtap="reveal">
+      <view class="cardtop">
+        <text class="topic">{{cur.topicZh}}</text>
+        <text class="pos">{{pos + 1}} / {{queue.length}}</text>
+      </view>
+      <view class="word">{{cur.word}}</view>
+      <view class="ipa-row">
+        <text class="ipa">{{cur.ipa}}</text>
+        <view class="speak" catchtap="speak">🔊 发音</view>
+      </view>
+
+      <block wx:if="{{mode === 'card'}}">
+        <view class="hint" wx:if="{{!revealed}}">先在心里想意思，点卡片看答案</view>
+        <block wx:else>
+          <view class="meaning">{{cur.meaning}}</view>
+          <view class="example">{{cur.example}}</view>
+          <view class="examplezh">{{cur.exampleZh}}</view>
+        </block>
+      </block>
+
+      <block wx:if="{{mode === 'quiz'}}">
+        <view class="options">
+          <view wx:for="{{options}}" wx:key="*this"
+                class="option {{picked && item === cur.meaning ? 'right' : ''}} {{picked === item && item !== cur.meaning ? 'wrong' : ''}}"
+                data-m="{{item}}" catchtap="pickOption">{{item}}</view>
+        </view>
+        <block wx:if="{{picked}}">
+          <view class="example">{{cur.example}}</view>
+          <view class="examplezh">{{cur.exampleZh}}</view>
+        </block>
+      </block>
+    </view>
+
+    <view class="graderow" wx:if="{{mode === 'card'}}">
+      <view class="grade forgot" data-g="forgot" bindtap="grade">不认识</view>
+      <view class="grade fuzzy" data-g="fuzzy" bindtap="grade">模糊</view>
+      <view class="grade know" data-g="know" bindtap="grade">认识</view>
+    </view>
+    <view class="gradenote" wx:if="{{mode === 'card'}}">认识 = 按间隔复习（1→3→7→14 天…）· 模糊 = 明天再见 · 不认识 = 今天重学</view>
+  </block>
+
+  <view class="group done" wx:if="{{finished}}">
+    <view class="doneemoji">🎉</view>
+    <view class="donetitle">今日任务完成</view>
+    <view class="donesub" wx:if="{{stats}}">今天学了 {{stats.todayNew}} 个新词，复习 {{stats.todayReview}} 个 · 已学 {{stats.learned}}/{{stats.total}}</view>
+    <view class="morebtn" bindtap="learnMore">再学 10 个新词</view>
+  </view>
+
+  <view class="foot">词库来源：Word Atlas 词光开源数据集（CC BY 4.0，Word Atlas contributors）</view>
+  <view class="foot">发音需在小程序后台将 dict.youdao.com 加入 downloadFile 合法域名后生效</view>
+</view>
